@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "8a49e8a7-00ce-4263-938d-07bda67ae02c",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://example.org/fhir/identifiers",
+      "value": "26-HOB-Excluded-Set-Matches-COB"
+    }
+  ],
+  "name": [
+    {
+      "family": "HOB",
+      "given": [
+        "26-HOB-Excluded-Set-Matches-COB"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

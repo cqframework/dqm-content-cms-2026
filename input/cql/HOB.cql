@@ -12,19 +12,29 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 
 include CQMConcepts version '0.5.000' called CQMConcepts
 include CQMElements version '0.5.000' called CQMElements
-include HOBOrganismTaxonomy
+include HOBOrganismTaxonomy version '0.2.000'
 
-valueset "Bacteria and Fungi - HOB Specific": 'https://example.org/fhir/ValueSet/bacteria-and-fungi-hob-specific'
-valueset "Bacterial Skin Commensals": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281' version '20240918' // Was 20241003, verify
-valueset "Community-associated Organisms - HOB Specific": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1170' version '20250930'
-valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.63' version '20220721'
-valueset "Enteral Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.74' version '20240618'
-valueset "Intravenous Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.75' version '20240618'
-valueset "Specimen Type - Blood": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.315' version '20250929'
-valueset "Absolute Neutrophils": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1173' version '20250913'
-valueset "Antimicrobial Medications - I.V Antibacterials": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1220' version '20260122'
-valueset "Antimicrobial Medications - Oral Antibacterials": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1220' version '20250813'
-valueset "Antimicrobials for Bacteremia and Fungemia Surveillance Module": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1220' version '20260205'
+codesystem SNOMEDCT: 'http://snomed.info/sct'
+
+code "Specimen Type - Blood": '119297000' from SNOMEDCT display 'Blood specimen (specimen)'
+
+valueset "Bacterial Skin Commensals": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281' // version '20240918' // Was 20241003, verify
+//valueset "Community-associated Organisms - HOB Specific": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1170' // version '20250930'
+// TODO: This value set is not yet available in VSAC
+//valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1231' // version '20220721'
+valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.63' // version '20220721'
+valueset "Enteral Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.74' // version '20240618'
+valueset "Intravenous Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.75' // version '20240618'
+// TODO: This value set is not yet available in VSAC - Using a direct-reference code as a stand-in
+//valueset "Specimen Type - Blood": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.315' // version '20250929'
+// TODO: This value set is not yet available in VSAC
+//valueset "Absolute Neutrophils": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1173' // version '20250913'
+// TODO: This value set is not yet available in VSAC
+//valueset "Antimicrobial Medications - I.V Antibacterials": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1215' // version '20260122'
+// TODO: This value set is not yet available in VSAC
+//valueset "Antimicrobial Medications - Oral Antibacterials": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1214' // version '20250813'
+// TODO: This value set is not yet available in VSAC
+//valueset "Antimicrobials for Bacteremia and Fungemia Surveillance Module": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1220' //version '20260205'
 
 parameter "Measurement Period" Interval<DateTime> 
   default Interval[@2026-01-01T00:00:00.0, @2026-01-31T23:59:59.999]
@@ -41,7 +51,7 @@ define "Blood Specimen":
 
 define "Bacteremia or Fungemia Result":
   "Bacterial and Fungal Blood Culture Test Results" R
-    where ((R.value as CodeableConcept) in "Bacteria and Fungi - HOB Specific")
+    where ((R.value as CodeableConcept) in HOBOrganismTaxonomy."Bacteria and Fungi - HOB Specific")
       and not ((R.value as CodeableConcept) in "Bacterial Skin Commensals")
 
 define "Bacteremia or Fungemia Result With Specimen":
@@ -66,6 +76,27 @@ define fluent function collectionTime(
     resultWithSpecimen.specimen.collection.collected.toInterval(), 
     resultWithSpecimen.result.effective.toInterval()
   )
+
+/*
+@description: Returns the results in the same blood culture set as the given result: every
+result from the same blood specimen. When either result has no specimen, results with the same
+collection time are taken to be from the same set.
+@comment: A shared specimen is preferred to a shared collection time, because separate sets
+(from different sites) are often drawn at the same time.
+*/
+define fluent function cultureSet(
+  resultWithSpecimen Tuple {
+    result USQualityCore.LaboratoryResultObservation,
+    specimen USCore.SpecimenProfile
+  }
+):
+  "Bacteremia or Fungemia Result With Specimen" RS
+    where RS.result.id = resultWithSpecimen.result.id
+      or RS.specimen.id = resultWithSpecimen.specimen.id
+      or (
+        (RS.specimen is null or resultWithSpecimen.specimen is null)
+          and start of RS.collectionTime() same as start of resultWithSpecimen.collectionTime()
+      )
 
 // TODO: Consider this IP:
 // https://measures-ci.nhsnlink.org/Library-NHSNAcuteCareHospitalMonthlyInitialPopulation.html
@@ -119,7 +150,7 @@ define "COB Event":
   "Inpatient Encounter" E
     let results: (
       "Bacteremia or Fungemia Result With Specimen" RS
-        where RS.collectionTime() during E.hospitalization().hospitalDays(1, 3)
+        where RS.collectionTime() during E.communityOnsetWindow()
     )
     where exists (results)
     return {
@@ -132,25 +163,31 @@ define "COB Event":
 @description: Returns the hospital onset window, hospital day 4 to the end of the hospitalization
 */
 define fluent function hospitalOnsetWindow(encounter USQualityCore.Encounter):
-  (encounter.hospitalization()) H
-    let day4Start: DateTimeWithSamePrecision(date from start of H + 3 days, start of H)
-    return if day4Start <= H.high then Interval[start of H.hospitalDay(4), H.high] else null
+  encounter.hospitalization().hospitalDays(4, null)
   
 /*
 An HOB event occurs when a patient has a bacterial or fungal organism identified from a blood
 culture performed on a blood specimen collected on Hospital Stay day 4 or later of a Hospital 
 Stay that includes an inpatient admission.
+
+Previous matching COB: if at least one organism in a blood culture set matches an organism from
+the COB event of the same Hospital Stay, the entire set is excluded from HOB event determination.
+A blood culture set is the results from one blood specimen (its aerobic and anaerobic bottles,
+one accession number); without a specimen, the results with the same collection time.
 */
 define "HOB Event":
   "Inpatient Encounter" E
-    let 
+    let
       COB: singleton from ("COB Event" COBEvent where E.id = COBEvent.encounter.id),
       results: (
         "Bacteremia or Fungemia Result With Specimen" RS
           where RS.collectionTime() during E.hospitalOnsetWindow()
             and not exists (
-              COB.organisms O
-                where O.organismMatches(RS.result.value as CodeableConcept)
+              (RS.cultureSet()) SetResult
+                where exists (
+                  COB.organisms O
+                    where O.organismMatches(SetResult.result.value as CodeableConcept)
+                )
             )
     )
     where exists (results)
@@ -163,8 +200,10 @@ define "HOB Event":
 /*
 Metric: O-COB Prevalence Rate
 Scoring: Proportion
+Initial Population: All encounters for patients of any age in an ED/Observation-only 
+Hospital Stay during the measurement period that does not include an inpatient admission.
 Numerator: Number of outpatient O-COB events occurring within the measurement period
-Denominator: Number of outpatient (ED/OBS) encounters occurring within the measurement period
+Denominator: Number ED/OBS-only Hospital Stays occurring within the measurement period
 */
 
 define "Outpatient Encounter During Measurement Period":
@@ -183,10 +222,11 @@ define "O-COB Prevlanece Rate Numerator":
     return OCOBEvent.encounter
 
 /*
-Metric: Inpatient COB Prevalence Rate
+Metric: COB Prevalence Rate
 Scoring: Proportion
-Numerator: Number of inpatient COB events occurring within the measurement period
-Denominator: Number of inpatient stays where at least one of the first three inpatient calendar days falls within the measurement period
+Initial Population: Patients on Hospital Stay days 1 – 3 during the measurement period whose Hospital Stay includes an inpatient admission
+Numerator: Number of COB events occurring within the measurement period
+Denominator: Number of Hospital stays that include an inpatient admission where at least one of Hospital Stay days 1-3 falls within the measurement period 
 */
 
 define "Community Eligible Inpatient Encounter During Measurement Period":
@@ -207,11 +247,11 @@ define "COB Prevalence Rate Numerator":
 /*
 Metric: HOB Crude Risk
 Scoring: Proportion
-Numerator: Number of inpatient stays with at least one HOB event occurring within the measurement period
-Denominator: Number of inpatient stays where there are any inpatient days eligible for a hosptial-onset event during the measurement period
-Notes: The denominator for HOB admission risk will include only those inpatient stays who were eligible for an HOB event in the measurement period:  
-  1. Stays where day 4 (or later) of their admission occurred during the measurement period.  
-  2. If an event occurs, then a stay will not be included in the denominator of subsequent measurement periods.
+Initial Population: Patients on Hospital Stay day 4 or later during the measurement period whose Hospital Stay includes an inpatient admission.
+Numerator: Number of Hospital Stays with an HOB event occurring within the measurement period
+Denominator: Number of Hospital Stays that include an inpatient admission where Hospital Stay day 4 or later falls within the measurement period
+The denominator for HOB crude risk includes Hospital stays eligible for an HOB event during measurement period:
+* If an event occurs, the Hospital Stay will not be included in the denominator of subsequent measurement periods. 
 */
 
 define "Hospital Eligible Inpatient Encounter During Measurement Period":
@@ -238,8 +278,11 @@ define "HOB Crude Risk Numerator":
 Metric: HOB Incidence Density
 Scoring: Ratio /100.d
 Numerator: Number of HOB events
-Denominator: Number of inpatient days eligible for a hospital-onset event during the measurement period
-Notes: Eligible patient days are defined as: Inpatient day 4 until discharge or index HOB event date
+Denominator: Number of Hospital Stay days eligible for a hospital-onset event during the measurement period
+Notes: Eligible Hospital Stay days are defined as:
+* Hospital Stay day 4 through discharge or index HOB event date.
+The denominator observation counts those days as calendar hospital days, including both the first
+and the last, limited to the measurement period.
 */
 
 define "HOB Incidence Density Initial Population":
@@ -249,11 +292,14 @@ define "HOB Incidence Density Denominator":
   "Hospital Eligible Inpatient Encounter During Measurement Period"
 
 define function "HOB Incidence Density Denominator Observation"(encounter USQualityCore.Encounter):
-  days between start of encounter.hospitalOnsetWindow()
-    and Min({
-      ("HOB Event" HOBEvent where HOBEvent.encounter.id = encounter.id).single().indexDate,
-      end of encounter.period
-    })
+  (encounter.hospitalization()) H
+    let
+      eligible: encounter.hospitalOnsetWindow() intersect "Measurement Period",
+      lastEligible: Min({
+        ("HOB Event" HOBEvent where HOBEvent.encounter.id = encounter.id).single().indexDate,
+        end of eligible
+      })
+    return H.hospitalDayNumber(lastEligible) - H.hospitalDayNumber(start of eligible) + 1
 
 define "HOB Incidence Density Numerator":
   "HOB Event" HOBEvent
@@ -265,10 +311,11 @@ define function "HOB Incidence Density Numerator Observation"(encounter USQualit
   1
 
 /*
-@description: Returns a DateTime constructed with the same precision as
-the given date time. This is effectively a ToDateTime operation but setting
-the time components to 0 (i.e. starting at midnight on the given date)
-@comment: Proposed for inclusion in CQMConcepts
+@description: Returns midnight at the start of the given date, as a DateTime with the
+precision and timezone offset of the given date time
+@comment: Hospital days are counted in the timezone of the hospitalization start, so
+midnight takes its offset, not the evaluation's.
+NOTE: Proposed for inclusion in CQMConcepts
 */
 define function DateTimeWithSamePrecision(_date Date, _dateTime DateTime):
   DateTime(
@@ -277,44 +324,52 @@ define function DateTimeWithSamePrecision(_date Date, _dateTime DateTime):
     day from _date,
     if hour from _dateTime is not null then 0 else null,
     if minute from _dateTime is not null then 0 else null,
-    if second from _dateTime is not null then 0 else null
+    if second from _dateTime is not null then 0 else null,
+    if millisecond from _dateTime is not null then 0 else null,
+    timezoneoffset from _dateTime
   )
 
 /*
-@description: Returns the interval of time covering the given hospital day
-@comment: The interval will be a full day unless it is the first or last day
-of the hospital stay, in which case it will start or end with the hospitalization
-start or end.
-
-NOTE: Proposed for inclusion in CQMConcepts
-*/
-define fluent function hospitalDay(hospitalization Interval<DateTime>, dayNumber Integer):
-  hospitalization H
-    let 
-      hospitalDate: date from start of H + ((dayNumber - 1) * 1 day),
-      hospitalDateTime: DateTimeWithSamePrecision(hospitalDate, start of H)
-    return Interval[
-      Max({ start of H, hospitalDateTime }),
-      Min({ hospitalDateTime + 1 day, H.high })
-    )
-
-/*
-@description: Returns the interval of time covering the given hospital days
-@comment: The interval will start at midnight on the starting day, unless it is
-the first day, in which case it will start with the hospitalization start. The
-interval will end just before midnight on the ending day, unless it is the last
-day or later, in which case it will end with the hospitalization end.
+@description: Returns the interval of time covering the given hospital days, or null
+if the starting day begins after the hospitalization ends
+@comment: Hospital day 1 is the date the hospitalization starts, and each day starts at
+midnight. The interval starts at midnight on the starting day, or at the start of the
+hospitalization if that is later. It ends just before midnight after the ending day, or
+at the end of the hospitalization (inclusive) if that is earlier. A null endDayNumber
+means through the end of the hospitalization.
 
 NOTE: Proposed for inclusion in CQMConcepts
 */
 define fluent function hospitalDays(hospitalization Interval<DateTime>, startDayNumber Integer, endDayNumber Integer):
   hospitalization H
-    let 
-      hospitalDate: date from start of H + ((startDayNumber - 1) * 1 day),
-      hospitalDateTime: DateTimeWithSamePrecision(hospitalDate, start of H),
-      numberOfDays: (endDayNumber - startDayNumber) + 1
-    return Interval[
-      Max({ start of H, hospitalDateTime }),
-      Min({ hospitalDateTime + (numberOfDays * 1 day), H.high })
-    )
+    let
+      dayOne: DateTimeWithSamePrecision(date from start of H, start of H),
+      daysStart: dayOne + ((startDayNumber - 1) * 1 day),
+      daysEnd: dayOne + (endDayNumber * 1 day)
+    return
+      if daysStart > H.high then null
+      else if daysEnd is null or H.high < daysEnd then Interval[Max({ start of H, daysStart }), H.high]
+      else Interval[Max({ start of H, daysStart }), daysEnd)
+
+/*
+@description: Returns the interval of time covering the given hospital day, or null if
+the day begins after the hospitalization ends
+@comment: See hospitalDays.
+
+NOTE: Proposed for inclusion in CQMConcepts
+*/
+define fluent function hospitalDay(hospitalization Interval<DateTime>, dayNumber Integer):
+  hospitalization.hospitalDays(dayNumber, dayNumber)
+
+/*
+@description: Returns the hospital day number of the given date time: 1 on the date the
+hospitalization starts, 2 from the following midnight, and so on
+@comment: Days are counted in the timezone of the hospitalization start (see
+DateTimeWithSamePrecision). Subtracting two day numbers and adding 1 gives the number of
+calendar hospital days from one to the other, inclusive.
+
+NOTE: Proposed for inclusion in CQMConcepts
+*/
+define fluent function hospitalDayNumber(hospitalization Interval<DateTime>, dateTime DateTime):
+  (days between DateTimeWithSamePrecision(date from start of hospitalization, start of hospitalization) and dateTime) + 1
     

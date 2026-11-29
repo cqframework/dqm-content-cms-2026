@@ -1,0 +1,31 @@
+{
+  "resourceType": "Specimen",
+  "id": "sp-28-1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://example.org/fhir/identifiers",
+      "value": "sp-28-1"
+    }
+  ],
+  "status": "available",
+  "type": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "119297000",
+        "display": "Blood specimen (specimen)"
+      }
+    ]
+  },
+  "collection": {
+    "collectedDateTime": "2026-01-06T12:00:00.000+00:00"
+  },
+  "subject": {
+    "reference": "Patient/7bf58fb9-6088-49d6-b9eb-106054a53302"
+  }
+}

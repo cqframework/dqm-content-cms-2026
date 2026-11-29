@@ -7,7 +7,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOBOrgan
 NOTE: This library is currently released in MADiE; this is the development copy
 https://madie.cms.gov/cql-libraries/6ae9ecdc420d45ce089c0e76/edit/details
 */
-library HOBOrganismTaxonomy version 0.1.000
+library HOBOrganismTaxonomy version '0.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -22,7 +22,7 @@ context Patient
 @description: Organism species and genus information
 @comment: This definition is a subset of the complete organism taxonomy for the
 HOB measure for illustration purposes. For the complete taxonomy, refer to the
-HOB measure guidance.
+HOB measure guidance: https://www.cdc.gov/nhsn/fhirportal/dqm/hob.html
 */
 define "OrganismTaxonomy":
 {
@@ -96,6 +96,27 @@ define "OrganismTaxonomy":
   { "snomed_preferred_term": 'Staphylococcus aureus ss aureus', "snomed_concept_id": '113961008', "roll_up_genus_level": '1', "roll_up_genus_name": 'Staphylococcus', "roll_up_genus_conceptid": '65119002', "roll_up_species_level": '1', "roll_up_species_name": 'Staphylococcus aureus', "roll_up_species_conceptid": '3092008', "nhsn_community_associated": '0', "nhsn_skin_commensal": '0', "snomed_status": '1', "L": null as String },
   { "snomed_preferred_term": 'Staphylococcus aureus ss. anaerobius', "snomed_concept_id": '50269000', "roll_up_genus_level": '1', "roll_up_genus_name": 'Staphylococcus', "roll_up_genus_conceptid": '65119002', "roll_up_species_level": '1', "roll_up_species_name": 'Staphylococcus aureus', "roll_up_species_conceptid": '3092008', "nhsn_community_associated": '0', "nhsn_skin_commensal": '0', "snomed_status": '1', "L": null as String }
 }
+
+/*
+@description: The organisms identified at the genus level or more specifically, as codes
+@comment: The protocol requires final organism identification at the genus level or more
+specific, so organisms that don't roll up to a genus (roll_up_genus_level '0') are left out.
+Every entry in the current data set is at the genus level or more specific, so the filter has
+no effect on it (and no test case can exercise it); it guards against future versions of the
+data set that include entries above the genus level.
+*/
+define "Bacteria and Fungi - HOB Specific":
+  OrganismTaxonomy T
+    where T.roll_up_genus_level = '1'
+    return System.Concept {
+      "codes": {
+        System.Code {
+          "code": T."snomed_concept_id",
+          "system": 'http://snomed.info/sct',
+          "display": T."snomed_preferred_term"
+        }
+      }
+    } 
 
 define fluent function species(organism Concept):
   OrganismTaxonomy T
