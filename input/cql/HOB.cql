@@ -221,7 +221,7 @@ define "O-COB Prevalence Rate Initial Population":
 define "O-COB Prevalence Rate Denominator":
   "Outpatient Encounter During Measurement Period"
 
-define "O-COB Prevlanece Rate Numerator":
+define "O-COB Prevalence Rate Numerator":
   "O-COB Event" OCOBEvent
     where OCOBEvent.indexDate during "Measurement Period"
     return OCOBEvent.encounter

@@ -96,7 +96,7 @@
           "description": "Number of outpatient O-COB events occurring within the measurement period",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "Numerator"
+            "expression": "O-COB Prevalence Rate Numerator"
           }
         }
       ]
@@ -190,7 +190,7 @@
           "description": "Inpatient COB events occurring within the measurement period",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "Numerator"
+            "expression": "COB Prevalence Rate Numerator"
           }
         }
       ]
@@ -284,7 +284,7 @@
           "description": "Number of inpatient stays with at least one HOB event occurring within the measurement period",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "Numerator"
+            "expression": "HOB Crude Risk Numerator"
           }
         }
       ]
@@ -342,7 +342,7 @@
           "description": "Inpatient stay with days eligible for a hospital-onset event during the measurement period",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "HOB Incidence Initial Population"
+            "expression": "HOB Incidence Density Initial Population"
           }
         },
         {
@@ -369,7 +369,7 @@
           "description": "Inpatient stay with days eligible for a hospital-onset event during the measurement period",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "Denominator"
+            "expression": "HOB Incidence Density Denominator"
           }
         },
         {
@@ -406,7 +406,7 @@
           "description": "Number of inipatient days eligible for a hospital-onset event during the measurement period",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "HOB Incidence Denominator Observation"
+            "expression": "HOB Incidence Density Denominator Observation"
           }
         },
         {
@@ -433,7 +433,7 @@
           "description": "HOB Event",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "HOB Incidence Numerator"
+            "expression": "HOB Incidence Density Numerator"
           }
         },
         {
@@ -470,7 +470,7 @@
           "description": "Number of HOB Events",
           "criteria": {
             "language": "text/cql-identifier",
-            "expression": "HOB Incidence Numerator Observation"
+            "expression": "HOB Incidence Density Numerator Observation"
           }
         }
       ]

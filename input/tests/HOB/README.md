@@ -20,7 +20,7 @@ the ones MADiE gives a measure's groups (`Group_1`, `InitialPopulation_1`, `Deno
 
 | Group | Metric | Populations (defines) |
 |-------|--------|-----------------------|
-| 1 | O-COB Prevalence Rate | `O-COB Prevalence Rate Initial Population` / `Denominator` / `O-COB Prevlanece Rate Numerator` |
+| 1 | O-COB Prevalence Rate | `O-COB Prevalence Rate Initial Population` / `Denominator` / `O-COB Prevalence Rate Numerator` |
 | 2 | COB Prevalence Rate | `COB Prevalence Rate Initial Population` / `Denominator` / `Numerator` |
 | 3 | HOB Crude Risk | `HOB Crude Risk Initial Population` / `Denominator` / `Numerator` |
 | 4 | HOB Incidence Density | `HOB Incidence Density Initial Population` / `Denominator` / `Numerator` |
