@@ -51,7 +51,12 @@ define "Blood Specimen":
 
 define "Bacteremia or Fungemia Result":
   "Bacterial and Fungal Blood Culture Test Results" R
-    where ((R.value as CodeableConcept) in HOBOrganismTaxonomy."Bacteria and Fungi - HOB Specific")
+    // Equivalence (~) compares codes by code and system only; equality (and so `in` a list)
+    // would also require the coding's display to match the taxonomy's.
+    where exists (
+        HOBOrganismTaxonomy."Bacteria and Fungi - HOB Specific" Organism
+          where Organism ~ (R.value as CodeableConcept)
+      )
       and not ((R.value as CodeableConcept) in "Bacterial Skin Commensals")
 
 define "Bacteremia or Fungemia Result With Specimen":
@@ -363,13 +368,16 @@ define fluent function hospitalDay(hospitalization Interval<DateTime>, dayNumber
 
 /*
 @description: Returns the hospital day number of the given date time: 1 on the date the
-hospitalization starts, 2 from the following midnight, and so on
-@comment: Days are counted in the timezone of the hospitalization start (see
-DateTimeWithSamePrecision). Subtracting two day numbers and adding 1 gives the number of
-calendar hospital days from one to the other, inclusive.
+hospitalization starts, 2 on the following date, and so on
+@comment: Uses difference in days between, which counts calendar dates, so a date time on
+the date before the hospitalization starts has a day number of 0. As the CQL specification
+defines for calculations at day precision, each date is taken in the timezone offset of its
+own value, so the result agrees with hospitalDay when the date time has the same timezone
+offset as the start of the hospitalization. Subtracting two day numbers and adding 1 gives
+the number of calendar hospital days from one to the other, inclusive.
 
 NOTE: Proposed for inclusion in CQMConcepts
 */
 define fluent function hospitalDayNumber(hospitalization Interval<DateTime>, dateTime DateTime):
-  (days between DateTimeWithSamePrecision(date from start of hospitalization, start of hospitalization) and dateTime) + 1
+  (difference in days between start of hospitalization and dateTime) + 1
     

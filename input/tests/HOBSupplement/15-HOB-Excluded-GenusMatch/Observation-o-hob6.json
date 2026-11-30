@@ -3,7 +3,7 @@
   "id": "o-hob6",
   "meta": {
     "profile": [
-      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-observation-lab"
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
     ]
   },
   "status": "final",

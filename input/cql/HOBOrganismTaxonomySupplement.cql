@@ -31,6 +31,28 @@ define function "OrganismTaxonomySupplement"():
       where C.url = 'https://example.org/fhir/CodeSystem/hob-organism-taxonomy'
   )
 
+/*
+@description: The organisms identified at the genus level or more specifically, as codes
+@comment: The protocol requires final organism identification at the genus level or more
+specific, so organisms without a genus roll-up (no roll-up-genus property) are left out.
+Every concept in the current supplement has a genus roll-up, so the filter has no effect on
+it (and no test case can exercise it); it guards against future versions of the supplement
+that include concepts above the genus level. Mirrors HOBOrganismTaxonomy."Bacteria and Fungi -
+HOB Specific".
+*/
+define "Bacteria and Fungi - HOB Specific":
+  ("OrganismTaxonomySupplement"().concept) C
+    where exists (C.property P where P.code = 'roll-up-genus')
+    return System.Concept {
+      codes: {
+        System.Code {
+          code: C.code.value,
+          system: 'http://snomed.info/sct',
+          display: C.display.value
+        }
+      }
+    }
+
 // Returns the code of a Coding-valued rollup property ('roll-up-genus' /
 // 'roll-up-species') for the taxonomy concept matching the given organism.
 // Mirrors the inline-table version: a list with one entry per matching concept,
