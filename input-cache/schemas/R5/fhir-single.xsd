@@ -47,7 +47,7 @@
   POSSIBILITY OF SUCH DAMAGE.
   
 
-  Generated on Sun, Oct 11, 2026 21:24+0000 for FHIR v6.0.0-snapshot1 
+  Generated on Wed, Oct 21, 2026 19:40+0000 for FHIR v6.0.0-snapshot1 
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://hl7.org/fhir" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xml="http://www.w3.org/XML/1998/namespace" targetNamespace="http://hl7.org/fhir" elementFormDefault="qualified" version="6.0.0-snapshot1">
   <!-- Note: When using this schema with some tools, it may also be necessary to declare xmlns:xml="http://www.w3.org/XML/1998/namespace", however this causes performance issues with other tools and thus is not in the base schemas. -->
@@ -111,9 +111,9 @@
           <xs:documentation xml:lang="en">DosageCondition</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="DosageDetails">
+      <xs:enumeration value="DosageInstruction">
         <xs:annotation>
-          <xs:documentation xml:lang="en">DosageDetails</xs:documentation>
+          <xs:documentation xml:lang="en">DosageInstruction</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="DosageSafety">
@@ -2471,9 +2471,9 @@
           <xs:documentation xml:lang="en">DosageCondition</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="DosageDetails">
+      <xs:enumeration value="DosageInstruction">
         <xs:annotation>
-          <xs:documentation xml:lang="en">DosageDetails</xs:documentation>
+          <xs:documentation xml:lang="en">DosageInstruction</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
       <xs:enumeration value="DosageSafety">
@@ -13292,6 +13292,75 @@ If a pattern[x] is declared on a repeating element, the pattern applies to all r
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
+  <xs:complexType name="DosageInstruction">
+    <xs:annotation>
+      <xs:documentation xml:lang="en">Indicates how the medication is/was taken or should be taken by the patient.</xs:documentation>
+      <xs:documentation xml:lang="en">If the element is present, it must have a value for at least one of the defined elements, an @id referenced from the Narrative, or extensions</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="BackboneType">
+        <xs:sequence>
+          <xs:element name="renderedInstruction" type="markdown" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">The full representation of the dosage instructions, as text for display to and use by humans.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="repeatCycle" type="Duration" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">The duration after which the whole dosage course (all its steps) starts again, measured from the start of the course. For example, 28 days for a contraceptive taken daily for 21 days followed by 7 days without tablets.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="step" type="DosageInstruction.Step" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">One step in a sequence of steps that comprise the dosage course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="safety" type="DosageSafety" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">Safety Information about the combined dose course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="DosageInstruction.Step">
+    <xs:annotation>
+      <xs:documentation xml:lang="en">Indicates how the medication is/was taken or should be taken by the patient.</xs:documentation>
+      <xs:documentation xml:lang="en">If the element is present, it must have a value for at least one of the defined elements, an @id referenced from the Narrative, or extensions</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="BackboneType">
+        <xs:sequence>
+          <xs:element name="start" type="RelativeTime" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">When the step starts. In the absence of a linked event, the step is assumed to start immediately (or after the previous step).</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="end" type="RelativeTime" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">When the step ends. In the absence of a linked event, the step is assumed to end when the internal timing schedule termnates.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="count" type="integer" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">How many times to do this step (if not 1).</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="component" type="Dosage" minOccurs="1" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">A dosage details that is part of this step.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="safety" type="DosageSafety" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">Safety Information about this step of the dose course.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
   <xs:complexType name="VirtualServiceDetail">
     <xs:annotation>
       <xs:documentation xml:lang="en">The set of values required to describe a virtual service's connection details, including some limitations of the service.</xs:documentation>
@@ -13913,7 +13982,7 @@ The type is the Canonical URL of Resource Definition that is the type this refer
           </xs:element>
         <xs:choice minOccurs="0" maxOccurs="1">
            <xs:annotation>
-             <xs:documentation xml:lang="en">The value for this critera.</xs:documentation>
+             <xs:documentation xml:lang="en">The value for this criteria.</xs:documentation>
            </xs:annotation>
            <xs:element name="valueBase64Binary" type="base64Binary"/>
            <xs:element name="valueBoolean" type="boolean"/>
@@ -14478,75 +14547,6 @@ Normal practice is to use the 'mo' code as a calendar month when calculating the
           <xs:element name="period" type="Period" minOccurs="0" maxOccurs="1">
             <xs:annotation>
               <xs:documentation xml:lang="en">Period that this contact was valid for usage.</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="DosageDetails">
-    <xs:annotation>
-      <xs:documentation xml:lang="en">Indicates how the medication is/was taken or should be taken by the patient.</xs:documentation>
-      <xs:documentation xml:lang="en">If the element is present, it must have a value for at least one of the defined elements, an @id referenced from the Narrative, or extensions</xs:documentation>
-    </xs:annotation>
-    <xs:complexContent>
-      <xs:extension base="BackboneType">
-        <xs:sequence>
-          <xs:element name="renderedInstruction" type="markdown" minOccurs="0" maxOccurs="1">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">The full representation of the dose of the medication included in all dosage instructions. The renderedInstructions element must always be present to ensure the full dosage intent is communicated in every case.</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-          <xs:element name="repeatCycle" type="Duration" minOccurs="0" maxOccurs="1">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">The duration after which the whole dosage course (all its steps) starts again, measured from the start of the course. For example, 28 days for a contraceptive taken daily for 21 days followed by 7 days without tablets.</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-          <xs:element name="step" type="DosageDetails.Step" minOccurs="0" maxOccurs="unbounded">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">One step in a sequence of steps that comprise the dosage course.</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-          <xs:element name="safety" type="DosageSafety" minOccurs="0" maxOccurs="1">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">Safety Information about the combined dose course.</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="DosageDetails.Step">
-    <xs:annotation>
-      <xs:documentation xml:lang="en">Indicates how the medication is/was taken or should be taken by the patient.</xs:documentation>
-      <xs:documentation xml:lang="en">If the element is present, it must have a value for at least one of the defined elements, an @id referenced from the Narrative, or extensions</xs:documentation>
-    </xs:annotation>
-    <xs:complexContent>
-      <xs:extension base="BackboneType">
-        <xs:sequence>
-          <xs:element name="start" type="RelativeTime" minOccurs="0" maxOccurs="1">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">When the step starts. In the absence of a linked event, the step is assumed to start immediately (or after the previous step).</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-          <xs:element name="end" type="RelativeTime" minOccurs="0" maxOccurs="1">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">When the step ends. In the absence of a linked event, the step is assumed to end when the internal timing schedule termnates.</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-          <xs:element name="count" type="integer" minOccurs="0" maxOccurs="1">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">How many times to do this step (if not 1).</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-          <xs:element name="component" type="Dosage" minOccurs="1" maxOccurs="unbounded">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">A dosage details that is part of this step.</xs:documentation>
-            </xs:annotation>
-          </xs:element>
-          <xs:element name="safety" type="DosageSafety" minOccurs="0" maxOccurs="1">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">Safety Information about this step of the dose course.</xs:documentation>
             </xs:annotation>
           </xs:element>
         </xs:sequence>
@@ -15270,7 +15270,7 @@ A coverage may only be responsible for specific types of charges, and the sequen
               <xs:documentation xml:lang="en">Identifies the quantity expected to be consumed at once (per dose, per meal, etc.).</xs:documentation>
            </xs:annotation>
           </xs:element>
-          <xs:element name="dosageInstruction" minOccurs="0" maxOccurs="1" type="DosageDetails">
+          <xs:element name="dosageInstruction" minOccurs="0" maxOccurs="1" type="DosageInstruction">
             <xs:annotation>
               <xs:documentation xml:lang="en">Provides detailed dosage instructions in the same way that they are described for MedicationRequest resources.</xs:documentation>
            </xs:annotation>
@@ -16266,7 +16266,7 @@ A coverage may only be responsible for specific types of charges, and the sequen
               <xs:documentation xml:lang="en">The source of the information about the allergy that is recorded.</xs:documentation>
            </xs:annotation>
           </xs:element>
-          <xs:element name="lastOccurrence" minOccurs="0" maxOccurs="1" type="dateTime">
+          <xs:element name="lastReactionOccurrence" minOccurs="0" maxOccurs="1" type="dateTime">
             <xs:annotation>
               <xs:documentation xml:lang="en">Represents the date and/or time of the last known occurrence of a reaction event.</xs:documentation>
            </xs:annotation>
@@ -17947,7 +17947,7 @@ into another (possibly the same) biological entity.</xs:documentation>
         <xs:sequence>
           <xs:element name="collector" minOccurs="0" maxOccurs="1" type="Reference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Healthcare professional who is performing the collection.</xs:documentation>
+              <xs:documentation xml:lang="en">The practitioner or device that performed the collection.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="sourcePatient" minOccurs="0" maxOccurs="1" type="Reference">
@@ -18030,6 +18030,11 @@ into another (possibly the same) biological entity.</xs:documentation>
               <xs:documentation xml:lang="en">Whether this body structure is in active use.</xs:documentation>
            </xs:annotation>
           </xs:element>
+          <xs:element name="morphology" minOccurs="0" maxOccurs="1" type="CodeableConcept">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">A single morphologic entity that spans multiple anatomical entries in the included structures.</xs:documentation>
+           </xs:annotation>
+          </xs:element>
           <xs:element name="includedStructure" type="BodyStructure.IncludedStructure" minOccurs="1" maxOccurs="unbounded">
             <xs:annotation>
               <xs:documentation xml:lang="en">The anatomical location(s) or region(s) of the specimen, lesion, or body structure.</xs:documentation>
@@ -18037,7 +18042,12 @@ into another (possibly the same) biological entity.</xs:documentation>
           </xs:element>
           <xs:element name="excludedStructure" type="BodyStructure.IncludedStructure" minOccurs="0" maxOccurs="unbounded">
             <xs:annotation>
-              <xs:documentation xml:lang="en">The anatomical location(s) or region(s) not occupied or represented by the specimen, lesion, or body structure.</xs:documentation>
+              <xs:documentation xml:lang="en">The anatomical location(s) or region(s) not occupied or represented by the body structure, morphologic entity, or specimen.</xs:documentation>
+           </xs:annotation>
+          </xs:element>
+          <xs:element name="predecessor" minOccurs="0" maxOccurs="unbounded" type="CodeableReference">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">BodyStructure that is a predecessor to this bodyStructure (e.g. the two lesions that merged into this single lesion, or the lesion from which this lesion split off).</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="description" minOccurs="0" maxOccurs="1" type="markdown">
@@ -18073,7 +18083,7 @@ into another (possibly the same) biological entity.</xs:documentation>
           </xs:element>
           <xs:element name="laterality" minOccurs="0" maxOccurs="1" type="CodeableConcept">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Code that represents the included structure laterality.</xs:documentation>
+              <xs:documentation xml:lang="en">Code that distinguishes the side of a paired included structure.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="bodyLandmarkOrientation" type="BodyStructure.BodyLandmarkOrientation" minOccurs="0" maxOccurs="unbounded">
@@ -18093,7 +18103,7 @@ into another (possibly the same) biological entity.</xs:documentation>
           </xs:element>
           <xs:element name="qualifier" minOccurs="0" maxOccurs="unbounded" type="CodeableConcept">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Code that represents the included structure qualifier.</xs:documentation>
+              <xs:documentation xml:lang="en">Code that describes a part or region of the included structure.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="morphology" minOccurs="0" maxOccurs="unbounded" type="CodeableConcept">
@@ -23170,7 +23180,7 @@ of the resource representation.</xs:documentation>
           </xs:element>
           <xs:element name="uri" minOccurs="0" maxOccurs="1" type="uri">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Reference to the formal meaning of the property. One possible source of meaning is the [Concept Properties](codesystem-concept-properties.html) code system.</xs:documentation>
+              <xs:documentation xml:lang="en">Reference to the formal meaning of the property. The URIs used here SHOULD be drawn from the [Concept Properties](codesystem-concept-properties.html) code system, where the URI string consists of \[code system URL]#\[code].</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="description" minOccurs="0" maxOccurs="1" type="string">
@@ -26734,7 +26744,7 @@ The actual author of the section when it is not the author of the composition. I
           </xs:element>
           <xs:element name="additive" type="Device.Additive" minOccurs="0" maxOccurs="unbounded">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Material added to a container device (typically used in specimen collection or initial processing).  The material may be added by the device manufacturer or by a different party subsequent to manufacturing.</xs:documentation>
+              <xs:documentation xml:lang="en">Substance added to a container device (typically used in specimen collection or initial processing). The material may be added by the device manufacturer or by a different party subsequent to manufacturing.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="contact" minOccurs="0" maxOccurs="unbounded" type="ContactPoint">
@@ -27551,7 +27561,7 @@ The actual author of the section when it is not the author of the composition. I
           </xs:element>
           <xs:element name="additive" type="DeviceDefinition.Additive" minOccurs="0" maxOccurs="unbounded">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Material added to a container device (typically used in specimen collection or initial processing).  The material may be added by the device manufacturer or by a different party subsequent to manufacturing.</xs:documentation>
+              <xs:documentation xml:lang="en">Substance added to a container device (typically used in specimen collection or initial processing). The material may be added by the device manufacturer or by a different party subsequent to manufacturing.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="productionIdentifierInUDI" minOccurs="0" maxOccurs="unbounded" type="CodeableConcept">
@@ -27916,7 +27926,7 @@ RegisteredName | UserFriendlyName | PatientReportedName.</xs:documentation>
         <xs:sequence>
           <xs:element name="substance" minOccurs="1" maxOccurs="1" type="CodeableConcept">
             <xs:annotation>
-              <xs:documentation xml:lang="en">A substance that the device contains, may contain, or is made of - for example latex - to be used to determine patient compatibility. This is not intended to represent the composition of the device, only the clinically relevant materials.</xs:documentation>
+              <xs:documentation xml:lang="en">A substance that the device is made of or manufactured from - for example latex - to be used to determine patient compatibility. This is not intended to represent the composition of the device, only the clinically relevant materials.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="alternate" minOccurs="0" maxOccurs="1" type="boolean">
@@ -28376,10 +28386,10 @@ RegisteredName | UserFriendlyName | PatientReportedName.</xs:documentation>
           </xs:element>
           <xs:element name="asNeeded" minOccurs="0" maxOccurs="1" type="boolean">
             <xs:annotation>
-              <xs:documentation xml:lang="en">This status is to indicate whether the request is a PRN or may be given as needed.</xs:documentation>
+              <xs:documentation xml:lang="en">This status is to indicate whether the request is for a device to be used as needed (a.k.a. PRN or *pro re nata*).</xs:documentation>
            </xs:annotation>
           </xs:element>
-          <xs:element name="asNeededFor" minOccurs="0" maxOccurs="1" type="CodeableConcept">
+          <xs:element name="asNeededFor" minOccurs="0" maxOccurs="unbounded" type="CodeableConcept">
             <xs:annotation>
               <xs:documentation xml:lang="en">The reason for using the device.</xs:documentation>
            </xs:annotation>
@@ -28515,7 +28525,7 @@ RegisteredName | UserFriendlyName | PatientReportedName.</xs:documentation>
           </xs:element>
           <xs:element name="resultsInterpreter" minOccurs="0" maxOccurs="unbounded" type="Reference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">The practitioner or organization that is responsible for the report's conclusions and interpretations.</xs:documentation>
+              <xs:documentation xml:lang="en">The party responsible for the report's conclusions and interpretations.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="specimen" minOccurs="0" maxOccurs="unbounded" type="Reference">
@@ -34453,7 +34463,7 @@ For example, it is possible for a 'family' Group to be a performer of an Observa
           </xs:element>
           <xs:element name="referencedContentItemIdentifier" minOccurs="0" maxOccurs="unbounded" type="positiveInt">
             <xs:annotation>
-              <xs:documentation xml:lang="en">A list of Referenced Content Item Identifier values selected from a DICOM SR or other structured document SOP Instance (See [DICOM PS3.3 C.17.3.2.5](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.17.3.2.5.html)).</xs:documentation>
+              <xs:documentation xml:lang="en">A sequence of positive integers that identify a single Referenced Content Item selected from a DICOM SR or other structured document SOP Instance (See [DICOM PS3.3 C.17.3.2.5](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.17.3.2.5.html)).</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="segmentNumber" minOccurs="0" maxOccurs="unbounded" type="positiveInt">
@@ -39912,9 +39922,9 @@ The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel 
               <xs:documentation xml:lang="en">A code specifying the state of the set of dispense events.</xs:documentation>
            </xs:annotation>
           </xs:element>
-          <xs:element name="notPerformedReason" minOccurs="0" maxOccurs="1" type="CodeableReference">
+          <xs:element name="statusReason" minOccurs="0" maxOccurs="1" type="CodeableReference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Indicates the reason why a dispense was not performed.</xs:documentation>
+              <xs:documentation xml:lang="en">Captures the reason for the current status of the dispense, for example why it was not performed, put on hold, or resumed.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="statusChanged" minOccurs="0" maxOccurs="1" type="dateTime">
@@ -40012,7 +40022,7 @@ The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel 
               <xs:documentation xml:lang="en">Extra information about the dispense that could not be conveyed in the other attributes.</xs:documentation>
            </xs:annotation>
           </xs:element>
-          <xs:element name="dosageInstruction" minOccurs="0" maxOccurs="1" type="DosageDetails">
+          <xs:element name="dosageInstruction" minOccurs="0" maxOccurs="1" type="DosageInstruction">
             <xs:annotation>
               <xs:documentation xml:lang="en">Indicates how the medication is to be used by the patient.</xs:documentation>
            </xs:annotation>
@@ -40193,7 +40203,7 @@ The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel 
           </xs:element>
           <xs:element name="statusChanged" minOccurs="0" maxOccurs="1" type="dateTime">
             <xs:annotation>
-              <xs:documentation xml:lang="en">The date (and perhaps time) when the status was changed.</xs:documentation>
+              <xs:documentation xml:lang="en">The date (and perhaps time) when the status of the MedicationRequest was last changed.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="intent" minOccurs="1" maxOccurs="1" type="MedicationRequestIntent">
@@ -40228,7 +40238,7 @@ The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel 
           </xs:element>
           <xs:element name="informationSource" minOccurs="0" maxOccurs="unbounded" type="Reference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">The person, organization, or device who provided the information about this request, if the source is someone other than the requestor. The informationSource element is generally used when details of a prescription are being reported by someone who is not the requestor, e.g., I indicate that I received a prescription for a med out of my jurisdiction and the details are recorded in the system as a MedicationRequest. Normally when this element is populated, the .isRecordOfRequest element would be set to &quot;true&quot;.</xs:documentation>
+              <xs:documentation xml:lang="en">The person, organization, or device who provided the information about this request, if the source is someone other than the requestor. The informationSource element is generally used when details of a prescription are being reported by someone who is not the requestor, e.g., I indicate that I received a prescription for a med out of my jurisdiction and the details are recorded in the system as a MedicationRequest.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="encounter" minOccurs="0" maxOccurs="1" type="Reference">
@@ -40249,11 +40259,6 @@ The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel 
           <xs:element name="requester" minOccurs="0" maxOccurs="1" type="Reference">
             <xs:annotation>
               <xs:documentation xml:lang="en">The individual, organization, or device that initiated the request and has responsibility for its activation.</xs:documentation>
-           </xs:annotation>
-          </xs:element>
-          <xs:element name="isRecordOfRequest" minOccurs="0" maxOccurs="1" type="boolean">
-            <xs:annotation>
-              <xs:documentation xml:lang="en">The information in this instance is a record of the Medication Request and is not request or order itself and should not be considered as such, i.e. the information should not be used for medication dispense | supply and administration.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="performerType" minOccurs="0" maxOccurs="1" type="CodeableConcept">
@@ -40304,7 +40309,7 @@ The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel 
             <xs:element name="effectiveTimingRange" type="Range"/>
             <xs:element name="effectiveTimingPeriod" type="Period"/>
           </xs:choice>
-          <xs:element name="dosageInstruction" minOccurs="0" maxOccurs="1" type="DosageDetails">
+          <xs:element name="dosageInstruction" minOccurs="0" maxOccurs="1" type="DosageInstruction">
             <xs:annotation>
               <xs:documentation xml:lang="en">Specific instructions for how the medication is to be used by the patient.</xs:documentation>
            </xs:annotation>
@@ -40552,14 +40557,14 @@ The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel 
     <xs:annotation>
       <xs:documentation xml:lang="en">A record of a medication that is being consumed by a patient.   A MedicationStatement may indicate that the patient may be taking the medication now or has taken the medication in the past or will be taking the medication in the future.  The source of this information can be the patient, significant other (such as a family member or spouse), or a clinician.  A common scenario where this information is captured is during the history taking process during a patient visit or stay.   The medication information may come from sources such as the patient's memory, from a prescription bottle,  or from a list of medications the patient, clinician or other party maintains. 
 
-The primary difference between a medicationstatement and a medicationadministration is that the medication administration has complete administration information and is based on actual administration information from the person who administered the medication.  A medicationstatement is often, if not always, less specific.  There is no required date/time when the medication was administered, in fact we only know that a source has reported the patient is taking this medication, where details such as time, quantity, or rate or even medication product may be incomplete or missing or less precise.  As stated earlier, the Medication Statement information may come from the patient's memory, from a prescription bottle or from a list of medications the patient, clinician or other party maintains.  Medication administration is more formal and is not missing detailed information.</xs:documentation>
+The primary difference between a MedicationStatement and a MedicationAdministration is that the medication administration has complete administration information and is based on actual administration information from the person who administered the medication.  A MedicationStatement is often, if not always, less specific.  There is no required date/time when the medication was administered, in fact we only know that a source has reported the patient is taking this medication, where details such as time, quantity, or rate or even medication product may be incomplete or missing or less precise.  As stated earlier, the Medication Statement information may come from the patient's memory, from a prescription bottle or from a list of medications the patient, clinician or other party maintains.  Medication administration is more formal and is not missing detailed information. A MedicationStatement can also be used to state that the patient has no known medications (see Scope and Usage).</xs:documentation>
     </xs:annotation>
   </xs:element>
   <xs:complexType name="MedicationStatement">
     <xs:annotation>
       <xs:documentation xml:lang="en">A record of a medication that is being consumed by a patient.   A MedicationStatement may indicate that the patient may be taking the medication now or has taken the medication in the past or will be taking the medication in the future.  The source of this information can be the patient, significant other (such as a family member or spouse), or a clinician.  A common scenario where this information is captured is during the history taking process during a patient visit or stay.   The medication information may come from sources such as the patient's memory, from a prescription bottle,  or from a list of medications the patient, clinician or other party maintains. 
 
-The primary difference between a medicationstatement and a medicationadministration is that the medication administration has complete administration information and is based on actual administration information from the person who administered the medication.  A medicationstatement is often, if not always, less specific.  There is no required date/time when the medication was administered, in fact we only know that a source has reported the patient is taking this medication, where details such as time, quantity, or rate or even medication product may be incomplete or missing or less precise.  As stated earlier, the Medication Statement information may come from the patient's memory, from a prescription bottle or from a list of medications the patient, clinician or other party maintains.  Medication administration is more formal and is not missing detailed information.</xs:documentation>
+The primary difference between a MedicationStatement and a MedicationAdministration is that the medication administration has complete administration information and is based on actual administration information from the person who administered the medication.  A MedicationStatement is often, if not always, less specific.  There is no required date/time when the medication was administered, in fact we only know that a source has reported the patient is taking this medication, where details such as time, quantity, or rate or even medication product may be incomplete or missing or less precise.  As stated earlier, the Medication Statement information may come from the patient's memory, from a prescription bottle or from a list of medications the patient, clinician or other party maintains.  Medication administration is more formal and is not missing detailed information. A MedicationStatement can also be used to state that the patient has no known medications (see Scope and Usage).</xs:documentation>
       <xs:documentation xml:lang="en">If the element is present, it must have either a @value, an @id, or extensions</xs:documentation>
     </xs:annotation>
     <xs:complexContent>
@@ -40594,7 +40599,7 @@ The committee will revisit these codes, expecting to use a codesystem from [term
           </xs:element>
           <xs:element name="medication" minOccurs="1" maxOccurs="1" type="CodeableReference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Identifies the medication taken (or not taken). This is either a link to a resource representing the details of the medication or a simple attribute carrying a code that identifies the medication from a known list of medications.</xs:documentation>
+              <xs:documentation xml:lang="en">Identifies the medication taken (or not taken), or states that there are no known medications. This is either a link to a resource representing the details of the medication or a code that identifies the medication from a known list of medications, or a code such as SNOMED CT 787481004 |No known medications|.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="subject" minOccurs="1" maxOccurs="1" type="Reference">
@@ -40650,7 +40655,7 @@ The committee will revisit these codes, expecting to use a codesystem from [term
               <xs:documentation xml:lang="en">Link to information that is relevant to a medication statement, for example, illicit drug use, gestational age, etc. This is normally not the actual indication for the medication being used - that indication would be represented with .reason.</xs:documentation>
            </xs:annotation>
           </xs:element>
-          <xs:element name="dosage" minOccurs="0" maxOccurs="1" type="DosageDetails">
+          <xs:element name="dosage" minOccurs="0" maxOccurs="1" type="DosageInstruction">
             <xs:annotation>
               <xs:documentation xml:lang="en">Indicates how the medication is/was or should be taken by the patient.</xs:documentation>
            </xs:annotation>
@@ -40668,7 +40673,7 @@ The committee will revisit these codes, expecting to use a codesystem from [term
     <xs:annotation>
       <xs:documentation xml:lang="en">A record of a medication that is being consumed by a patient.   A MedicationStatement may indicate that the patient may be taking the medication now or has taken the medication in the past or will be taking the medication in the future.  The source of this information can be the patient, significant other (such as a family member or spouse), or a clinician.  A common scenario where this information is captured is during the history taking process during a patient visit or stay.   The medication information may come from sources such as the patient's memory, from a prescription bottle,  or from a list of medications the patient, clinician or other party maintains. 
 
-The primary difference between a medicationstatement and a medicationadministration is that the medication administration has complete administration information and is based on actual administration information from the person who administered the medication.  A medicationstatement is often, if not always, less specific.  There is no required date/time when the medication was administered, in fact we only know that a source has reported the patient is taking this medication, where details such as time, quantity, or rate or even medication product may be incomplete or missing or less precise.  As stated earlier, the Medication Statement information may come from the patient's memory, from a prescription bottle or from a list of medications the patient, clinician or other party maintains.  Medication administration is more formal and is not missing detailed information.</xs:documentation>
+The primary difference between a MedicationStatement and a MedicationAdministration is that the medication administration has complete administration information and is based on actual administration information from the person who administered the medication.  A MedicationStatement is often, if not always, less specific.  There is no required date/time when the medication was administered, in fact we only know that a source has reported the patient is taking this medication, where details such as time, quantity, or rate or even medication product may be incomplete or missing or less precise.  As stated earlier, the Medication Statement information may come from the patient's memory, from a prescription bottle or from a list of medications the patient, clinician or other party maintains.  Medication administration is more formal and is not missing detailed information. A MedicationStatement can also be used to state that the patient has no known medications (see Scope and Usage).</xs:documentation>
     </xs:annotation>
     <xs:complexContent>
       <xs:extension base="BackboneElement">
@@ -42807,6 +42812,7 @@ The primary difference between a medicationstatement and a medicationadministrat
             <xs:element name="valueDateTime" type="dateTime"/>
             <xs:element name="valuePeriod" type="Period"/>
             <xs:element name="valueAttachment" type="Attachment"/>
+            <xs:element name="valueReference" type="Reference"/>
           </xs:choice>
           <xs:element name="dataAbsentReason" minOccurs="0" maxOccurs="1" type="CodeableConcept">
             <xs:annotation>
@@ -42983,6 +42989,7 @@ Reflex | Repeat | Re-run.</xs:documentation>
             <xs:element name="valueDateTime" type="dateTime"/>
             <xs:element name="valuePeriod" type="Period"/>
             <xs:element name="valueAttachment" type="Attachment"/>
+            <xs:element name="valueReference" type="Reference"/>
           </xs:choice>
           <xs:element name="dataAbsentReason" minOccurs="0" maxOccurs="1" type="CodeableConcept">
             <xs:annotation>
@@ -43481,6 +43488,11 @@ Reflex | Repeat | Re-run.</xs:documentation>
       <xs:enumeration value="Period">
         <xs:annotation>
           <xs:documentation xml:lang="en">Period</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Reference">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">Reference</xs:documentation>
         </xs:annotation>
       </xs:enumeration>
     </xs:restriction>
@@ -51555,7 +51567,7 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
         <xs:sequence>
           <xs:element name="collector" minOccurs="0" maxOccurs="1" type="Reference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">Person who collected the specimen.</xs:documentation>
+              <xs:documentation xml:lang="en">The person, organization, or device that collected the specimen.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:choice minOccurs="0" maxOccurs="1" >
@@ -54453,7 +54465,7 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
           </xs:element>
           <xs:element name="statusReason" minOccurs="0" maxOccurs="unbounded" type="CodeableReference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">An explanation as to why this task is held, failed, was refused, etc.</xs:documentation>
+              <xs:documentation xml:lang="en">An explanation of the current status of the Task (depending on a combination of Task.status, Task.businessStatus, Task.input, and Task.output).</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="businessStatus" minOccurs="0" maxOccurs="1" type="CodeableConcept">
@@ -55200,7 +55212,7 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
         <xs:sequence>
           <xs:element name="value" minOccurs="0" maxOccurs="1" type="string">
             <xs:annotation>
-              <xs:documentation xml:lang="en">For version-less code systems, there should be a single version with no identifier.</xs:documentation>
+              <xs:documentation xml:lang="en">Code system business version. For version-less code systems, there should be a single version with no identifier.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="isDefault" minOccurs="0" maxOccurs="1" type="boolean">
@@ -56049,7 +56061,12 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
           </xs:element>
           <xs:element name="prescriber" minOccurs="1" maxOccurs="1" type="Reference">
             <xs:annotation>
-              <xs:documentation xml:lang="en">The healthcare professional responsible for authorizing the prescription.</xs:documentation>
+              <xs:documentation xml:lang="en">The practitioner, practitioner role, or device responsible for authorizing the prescription.</xs:documentation>
+           </xs:annotation>
+          </xs:element>
+          <xs:element name="characteristics" minOccurs="0" maxOccurs="unbounded" type="Reference">
+            <xs:annotation>
+              <xs:documentation xml:lang="en">A visual or ocular characteristic of the patient that is relevant to the vision prescription, fitting, or selection of corrective lenses.</xs:documentation>
            </xs:annotation>
           </xs:element>
           <xs:element name="lensSpecification" type="VisionPrescription.LensSpecification" minOccurs="1" maxOccurs="unbounded">
