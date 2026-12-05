@@ -2,6 +2,7 @@
   "id": "HOBExample",
   "resourceType": "Measure",
   "url": "https://madie.cms.gov/Measure/HOBExample",
+  "name": "HOBExample",
   "library": [
     "https://madie.cms.gov/Library/HOB"
   ],
@@ -314,9 +315,9 @@
           "valueCodeableConcept": {
             "coding": [{
               "system": "http://unitsofmeasure.org",
-              "code": "/100.d",
-              "display": "per 100 eligible patient days"
-            }]
+              "code": "/100.d"
+            }],
+            "text": "per 100 eligible patient days"
           }
         }
       ],
@@ -385,13 +386,7 @@
             },
             {
               "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
-              "valueCodeableConcept": {
-                "coding": [{
-                  "system": "http://terminology.hl7.org/CodeSystem/measure-aggregate-method",
-                  "code": "sum",
-                  "display": "Sum"
-                }]
-              }
+              "valueCode": "sum"
             }
           ],
           "code": {
@@ -449,13 +444,7 @@
             },
             {
               "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
-              "valueCodeableConcept": {
-                "coding": [{
-                  "system": "http://terminology.hl7.org/CodeSystem/measure-aggregate-method",
-                  "code": "sum",
-                  "display": "Sum"
-                }]
-              }
+              "valueCode": "sum"
             }
           ],
           "code": {

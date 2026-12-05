@@ -2,6 +2,7 @@
   "id": "CAUTISIRExample",
   "resourceType": "Measure",
   "url": "https://madie.cms.gov/Measure/CAUTISIRExample",
+  "name": "CAUTISIRExample",
   "library": [
     "https://madie.cms.gov/Library/CAUTISIR"
   ],
@@ -90,13 +91,7 @@
             },
             {
               "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
-              "valueCodeableConcept": {
-                "coding": [{
-                  "system": "http://terminology.hl7.org/CodeSystem/measure-aggregate-method",
-                  "code": "sum",
-                  "display": "Sum"
-                }]
-              }
+              "valueCode": "sum"
             }
           ],
           "code": {
@@ -174,13 +169,7 @@
             },
             {
               "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
-              "valueCodeableConcept": {
-                "coding": [{
-                  "system": "http://terminology.hl7.org/CodeSystem/measure-aggregate-method",
-                  "code": "sum",
-                  "display": "Sum"
-                }]
-              }
+              "valueCode": "sum"
             }
           ],
           "code": {

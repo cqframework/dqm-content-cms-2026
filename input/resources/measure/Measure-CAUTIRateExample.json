@@ -2,6 +2,7 @@
   "id": "CAUTIRateExample",
   "resourceType": "Measure",
   "url": "https://madie.cms.gov/Measure/CAUTIRateExample",
+  "name": "CAUTIRateExample",
   "library": [
     "https://madie.cms.gov/Library/CAUTIRate"
   ],
@@ -32,9 +33,9 @@
           "valueCodeableConcept": {
             "coding": [{
               "system": "http://unitsofmeasure.org",
-              "code": "/1000.d",
-              "display": "per 1000 urinary catheter days"
-            }]
+              "code": "/1000.d"
+            }],
+            "text": "per 1000 urinary catheter days"
           }
         }
       ],
@@ -100,13 +101,7 @@
             },
             {
               "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
-              "valueCodeableConcept": {
-                "coding": [{
-                  "system": "http://terminology.hl7.org/CodeSystem/measure-aggregate-method",
-                  "code": "sum",
-                  "display": "Sum"
-                }]
-              }
+              "valueCode": "sum"
             }
           ],
           "code": {
@@ -184,13 +179,7 @@
             },
             {
               "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
-              "valueCodeableConcept": {
-                "coding": [{
-                  "system": "http://terminology.hl7.org/CodeSystem/measure-aggregate-method",
-                  "code": "sum",
-                  "display": "Sum"
-                }]
-              }
+              "valueCode": "sum"
             }
           ],
           "code": {

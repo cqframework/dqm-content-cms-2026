@@ -182,7 +182,7 @@
           <value value="input/cql"/>
         </parameter>
         <parameter>
-          <code value="path-liquid-ig"/>
+          <code value="path-liquid"/>
           <value value="templates\liquid"/>
         </parameter>
 
@@ -197,10 +197,6 @@
         <parameter>
           <code value="pin-manifest"/>
           <value value="manifest"/>
-        </parameter>
-        <parameter>
-          <code value="pin-external"/>
-          <value value="true"/>
         </parameter>
 
         <!-- Uncomment one or more of these if you want to limit which syntaxes are supported or want to disable the display of mappings
