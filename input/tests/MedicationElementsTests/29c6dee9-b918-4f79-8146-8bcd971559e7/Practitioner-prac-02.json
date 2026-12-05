@@ -12,7 +12,7 @@
       "value": "1245319599"
     },
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/practitioner-identifiers",
       "value": "prac-02"
     }
   ],

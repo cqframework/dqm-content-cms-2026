@@ -23,7 +23,7 @@
   ],
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationadministration-identifiers",
       "value": "ma-03-contained"
     }
   ],

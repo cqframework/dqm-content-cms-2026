@@ -3,16 +3,33 @@
   "id": "ma-05-not-done",
   "meta": {
     "profile": [
-      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministrationnotdone"
     ]
   },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2026-03-01T12:00:00.000+00:00"
+    }
+  ],
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationadministration-identifiers",
       "value": "ma-05-not-done"
     }
   ],
   "status": "not-done",
+  "statusReason": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "183966005",
+          "display": "Drug treatment not indicated"
+        }
+      ]
+    }
+  ],
   "medicationCodeableConcept": {
     "coding": [
       {

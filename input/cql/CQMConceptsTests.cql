@@ -11,12 +11,15 @@ fail instead of being reproduced in the fixture. The exceptions are:
 * The profile tests run the functions over retrieved US Quality Core resources. They check that the
   FHIR-typed overloads resolve for profiled inputs, and are invariants that must hold for whatever data
   is loaded. With no data loaded they are vacuously true.
-* The TESTING SUPPORT tests check the CQMConcepts retrieves by value set, so they need patient data:
-  `input/tests/CQMConceptsTests/<patient id>/`, one folder per case (see the README there). Patient ids
-  are GUIDs, as MADiE expects, so each case is identified by its label, the patient's given name, and
-  resources by a readable key in an identifier, since MADiE replaces resource ids. These are case tests,
-  `true` for any case they don't cover. Every other test is evaluated, with the same result, for every
-  case.
+* The TESTING SUPPORT tests check the CQMConcepts retrieves by value set, so they need patient data.
+* The Condition and AllergyIntolerance tests read their resources from patient data, by key: the
+  functions test the type of the onset and abatement, which MADiE's engine can't do for a value built
+  in CQL.
+The patient data is in `input/tests/CQMConceptsTests/<patient id>/`, one folder per case (see the README
+there). Patient ids are GUIDs, as MADiE expects, so each case is identified by its label, the patient's
+given name, and resources by a readable key in an identifier, since MADiE replaces resource ids. The
+tests that use patient data are case tests, `true` for any case they don't cover. Every other test is
+evaluated, with the same result, for every case.
 
 `TestDiagnosticReportHasCategoryCodeCase` is expected to fail until an engine issue is fixed, and is
 left out of `_Passed` until then; see the comment on that test.
@@ -46,18 +49,19 @@ codesystem "SNOMEDCT": 'http://snomed.info/sct'
 codesystem "LOINC": 'http://loinc.org'
 codesystem "ActCode": 'http://terminology.hl7.org/CodeSystem/v3-ActCode'
 codesystem "RoleCode": 'http://terminology.hl7.org/CodeSystem/v3-RoleCode'
-codesystem "Industry CDC Census 2010": 'urn:oid:2.16.840.1.114222.4.11.7900'
-// NOTE: Codesystems not found in MADiE:
+// NOTE: Codesystems not found in MADiE (MADiE rejects a codesystem declaration it doesn't support, so
+// the codes from these systems are built with Code selectors below, or the tests are commented out):
+//codesystem "Industry CDC Census 2010": 'urn:oid:2.16.840.1.114222.4.11.7900'
 //codesystem "DiagnosticServiceSectionCodes": 'http://terminology.hl7.org/CodeSystem/v2-0074'
 //codesystem "USCoreCarePlanCategoryCodes": 'http://hl7.org/fhir/us/core/CodeSystem/careplan-category'
 codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
-codesystem "ConditionClinicalStatusCodes": 'http://terminology.hl7.org/CodeSystem/condition-clinical'
-codesystem "AllergyIntoleranceClinicalStatusCodes": 'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical'
 
-// Code systems that are deliberately not the ones the CQMConcepts terminology uses
-codesystem "Example CarePlan Category": 'http://example.org/careplan-category'
-codesystem "Example Section": 'http://example.org/section'
-codesystem "Example Codes": 'http://example.org/codes'
+// Code systems that are deliberately not the ones the CQMConcepts terminology uses. MADiE doesn't
+// support these declarations: "Example Code" builds codes in the example.org/codes system with a Code
+// selector, and the other two are used only by the CarePlan and DiagnosticReport tests commented out below.
+//codesystem "Example CarePlan Category": 'http://example.org/careplan-category'
+//codesystem "Example Section": 'http://example.org/section'
+//codesystem "Example Codes": 'http://example.org/codes'
 
 // Category codes
 // NOTE: Codesystems not found in MADiE (see above):
@@ -74,16 +78,6 @@ code "Admission to observation unit": '448951000124107' from "SNOMEDCT" display 
 code "Ambulatory surgery": '110468005' from "SNOMEDCT" display 'Ambulatory surgery' // "Outpatient Surgery Service"
 code "Medical Critical Care": '1027-2' from "HSLOC" display 'Medical Critical Care' // "Intensive Care Unit"
 
-// Clinical status codes
-code "Condition Active": 'active' from "ConditionClinicalStatusCodes"
-code "Condition Recurrence": 'recurrence' from "ConditionClinicalStatusCodes"
-code "Condition Relapse": 'relapse' from "ConditionClinicalStatusCodes"
-code "Condition Inactive": 'inactive' from "ConditionClinicalStatusCodes"
-code "Condition Resolved": 'resolved' from "ConditionClinicalStatusCodes"
-code "Allergy Active": 'active' from "AllergyIntoleranceClinicalStatusCodes"
-code "Allergy Inactive": 'inactive' from "AllergyIntoleranceClinicalStatusCodes"
-code "Allergy Resolved": 'resolved' from "AllergyIntoleranceClinicalStatusCodes"
-
 context Patient
 
 /*
@@ -94,14 +88,16 @@ context Patient
 // the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.
 define "Case": FHIRHelpers.ToString(First(Patient.name.given))
 
-// Resources are identified by a readable key (e.g. `inp-01`) in an identifier with this system, not by
-// their ids: MADiE replaces resource ids that aren't GUIDs with new GUIDs on import
-define "Key System": 'http://example.org/fhir/identifiers'
+// Resources are identified by a readable key (e.g. `inp-01`) in an identifier, not by their ids:
+// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
+// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.
+define function "Key System"(resourceType String):
+  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'
 
 define function "EncounterKey"(encounter FHIR.Encounter):
   singleton from (
     encounter.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('Encounter')
       return I.value.value
   )
 
@@ -173,58 +169,38 @@ define function "Values"(values List<FHIR.string>):
   values V
     return V.value
 
-define function "Asserted Date Extensions"(assertedDate DateTime):
-  if assertedDate is null then List<FHIR.Extension>{}
-  else {
-    FHIR.Extension {
-      url: Build.uri('http://hl7.org/fhir/StructureDefinition/condition-assertedDate'),
-      value: Build.dateTime(assertedDate)
-    }
-  }
+// The Condition and AllergyIntolerance tests read resources from case 03 rather than building them in
+// CQL: the functions call FHIRCommon's toInterval() and abatementInterval(), which test the type of the
+// onset and abatement with `is`, and MADiE's engine (cql-execution) can't test the type of a value built
+// with an instance selector (https://github.com/cqframework/cql-execution/issues/391). Each resource has
+// a key saying what it has, e.g. `cond-resolved-periods`; the dates are the ones defined below.
+define "Periods Case": "Case" = '03-Condition-Allergy-Periods'
 
-define function "Allergy Abatement Extensions"(abatement Choice<FHIR.dateTime, FHIR.Period>):
-  if abatement is null then List<FHIR.Extension>{}
-  else {
-    FHIR.Extension {
-      url: Build.uri('http://hl7.org/fhir/StructureDefinition/allergyintolerance-abatement'),
-      value: abatement
-    }
-  }
+define function "ConditionKey"(condition FHIR.Condition):
+  singleton from (
+    condition.identifier I
+      where I.system = "Key System"('Condition')
+      return I.value.value
+  )
 
-// Pass null for any element the fixture should not have
-define function "Test Condition"(
-  clinicalStatus System.Code,
-  onset Choice<FHIR.dateTime, FHIR.Period>,
-  abatement Choice<FHIR.dateTime, FHIR.Period>,
-  assertedDate DateTime,
-  recordedDate DateTime
-):
-  FHIR.Condition {
-    id: Build.id('test-condition'),
-    extension: "Asserted Date Extensions"(assertedDate),
-    clinicalStatus: Build.CodeableConcept(clinicalStatus),
-    onset: onset,
-    abatement: abatement,
-    recordedDate: Build.dateTime(recordedDate),
-    subject: Build.Reference('Patient/test-patient')
-  }
+define function "AllergyIntoleranceKey"(allergyIntolerance FHIR.AllergyIntolerance):
+  singleton from (
+    allergyIntolerance.identifier I
+      where I.system = "Key System"('AllergyIntolerance')
+      return I.value.value
+  )
 
-// AllergyIntolerance has no abatement element; FHIRCommon reads it from the allergyintolerance-abatement extension
-define function "Test AllergyIntolerance"(
-  clinicalStatus System.Code,
-  onset Choice<FHIR.dateTime, FHIR.Period>,
-  abatement Choice<FHIR.dateTime, FHIR.Period>,
-  assertedDate DateTime,
-  recordedDate DateTime
-):
-  FHIR.AllergyIntolerance {
-    id: Build.id('test-allergyintolerance'),
-    extension: "Asserted Date Extensions"(assertedDate) union "Allergy Abatement Extensions"(abatement),
-    clinicalStatus: Build.CodeableConcept(clinicalStatus),
-    onset: onset,
-    recordedDate: Build.dateTime(recordedDate),
-    patient: Build.Reference('Patient/test-patient')
-  }
+define function "Find Condition"(key String):
+  singleton from (
+    [USQualityCore.ConditionProblemsHealthConcerns] C
+      where "ConditionKey"(C) = key
+  )
+
+define function "Find AllergyIntolerance"(key String):
+  singleton from (
+    [USQualityCore.AllergyIntolerance] A
+      where "AllergyIntoleranceKey"(A) = key
+  )
 
 // A closed null end boundary: the period is ongoing, so end of returns the maximum DateTime
 define function "Is Ongoing From"(period Interval<DateTime>, start DateTime):
@@ -241,6 +217,13 @@ define function "Has Unknown End From"(period Interval<DateTime>, start DateTime
 /*
  * Fixtures
  */
+
+// A code from a code system that is not the one the CQMConcepts terminology uses
+define function "Example Code"(code String):
+  Code { code: code, system: 'http://example.org/codes' }
+
+// An industry code (CDC Census 2010), the value of the occupation's industry component
+define "Industry Code": Code { code: '621111', system: 'urn:oid:2.16.840.1.114222.4.11.7900' }
 
 define "Concept Without Codings": FHIR.CodeableConcept { coding: List<FHIR.Coding>{} }
 define "No Categories": List<FHIR.CodeableConcept>{}
@@ -269,7 +252,7 @@ define "Pulse Oximetry Without Components":
 define "Industry Component":
   FHIR.Observation.Component {
     code: Build.CodeableConcept(Code '86188-0' from "LOINC"),
-    value: Build.CodeableConcept(Code '621111' from "Industry CDC Census 2010")
+    value: Build.CodeableConcept("Industry Code")
   }
 
 define "Occupation":
@@ -300,19 +283,16 @@ define "Practitioner With Identifiers":
     Build.Identifier("CLIA System", '12D4567890')
   })
 
-// Dates for the Condition and AllergyIntolerance fixtures. Each is distinct, so a test can tell which
-// one a function picked.
+// Dates of the Condition and AllergyIntolerance resources in case 03, also used by the Period tests.
+// Each is distinct, so a test can tell which one a function picked. An onset Period runs from
+// "Onset Date" to "Onset Period End", an abatement Period from "Abatement Period Start" to
+// "Abatement Date".
 define "Onset Date": @2024-01-10T12:00:00.000Z
 define "Onset Period End": @2024-01-20T12:00:00.000Z
 define "Asserted Date": @2024-01-12T12:00:00.000Z
 define "Recorded Date": @2024-01-15T12:00:00.000Z
 define "Abatement Period Start": @2024-05-01T12:00:00.000Z
 define "Abatement Date": @2024-06-01T12:00:00.000Z
-
-define "Onset": Build.dateTime("Onset Date")
-define "Onset Period": Build.Period(Interval["Onset Date", "Onset Period End"])
-define "Abatement": Build.dateTime("Abatement Date")
-define "Abatement Period": Build.Period(Interval["Abatement Period Start", "Abatement Date"])
 
 /*
  * toDateInterval
@@ -537,7 +517,7 @@ define TestFlowRateNoComponents:
 
 define TestFlowRateWrongSystem:
   "Test Observation"("Pulse Oximetry Code", {
-    "Component"(Build.CodeableConcept(Code '3151-8' from "Example Codes"), 2 'L/min')
+    "Component"(Build.CodeableConcept("Example Code"('3151-8')), 2 'L/min')
   }).flowRate() is null
 
 define TestConcentration:
@@ -561,7 +541,7 @@ define TestIndustry:
   "Occupation".industry().code ~ Code '86188-0' from "LOINC"
 
 define TestIndustryValue:
-  ("Occupation".industry().value as FHIR.CodeableConcept) ~ Code '621111' from "Industry CDC Census 2010"
+  ("Occupation".industry().value as FHIR.CodeableConcept) ~ "Industry Code"
 
 define TestIndustryMissing:
   "Pulse Oximetry".industry() is null
@@ -603,7 +583,7 @@ define TestIsPulseOximetryOtherCode:
 
 define TestIsPulseOximetryWrongSystem:
   not "Test Observation"(
-    Build.CodeableConcept(Concept { Code '59408-5' from "Example Codes", Code '2708-6' from "Example Codes" }),
+    Build.CodeableConcept(Concept { codes: { "Example Code"('59408-5'), "Example Code"('2708-6') } }),
     "No Components"
   ).isPulseOximetry()
 
@@ -702,165 +682,170 @@ define TestPeriodNullStart:
 
 /*
  * prevalencePeriod(Condition)
+ * These are case 03 tests, true for any other case. Data that doesn't conform to the profiles isn't
+ * tested, since the retrieve is expected to return conforming data: an active condition with an
+ * abatement (con-4), or a clinical status from another code system (a required binding).
  */
 
 define TestConditionPrevalencePeriodActive:
-  "Is Ongoing From"("Test Condition"("Condition Active", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
-
-// An active condition is ongoing even if it has an abatement. FHIRCommon 2.0.0's prevalenceInterval()
-// ends at the abatement instead (FHIR-59708).
-define TestConditionPrevalencePeriodActiveIgnoresAbatement:
-  "Is Ongoing From"("Test Condition"("Condition Active", "Onset", "Abatement", null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies "Is Ongoing From"("Find Condition"('cond-active').prevalencePeriod(), "Onset Date")
 
 define TestConditionPrevalencePeriodRecurrence:
-  "Is Ongoing From"("Test Condition"("Condition Recurrence", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies "Is Ongoing From"("Find Condition"('cond-recurrence').prevalencePeriod(), "Onset Date")
 
 define TestConditionPrevalencePeriodRelapse:
-  "Is Ongoing From"("Test Condition"("Condition Relapse", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies "Is Ongoing From"("Find Condition"('cond-relapse').prevalencePeriod(), "Onset Date")
 
 define TestConditionPrevalencePeriodResolved:
-  "Test Condition"("Condition Resolved", "Onset", "Abatement", null, null).prevalencePeriod()
-    = Interval["Onset Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find Condition"('cond-resolved').prevalencePeriod() = Interval["Onset Date", "Abatement Date"]
 
 define TestConditionPrevalencePeriodInactive:
-  "Test Condition"("Condition Inactive", "Onset", "Abatement", null, null).prevalencePeriod()
-    = Interval["Onset Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find Condition"('cond-inactive').prevalencePeriod() = Interval["Onset Date", "Abatement Date"]
 
 // Period-valued onset and abatement contribute their start and end respectively
 define TestConditionPrevalencePeriodPeriods:
-  "Test Condition"("Condition Resolved", "Onset Period", "Abatement Period", null, null).prevalencePeriod()
-    = Interval["Onset Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find Condition"('cond-resolved-periods').prevalencePeriod() = Interval["Onset Date", "Abatement Date"]
 
 define TestConditionPrevalencePeriodResolvedUnknownAbatement:
-  "Has Unknown End From"("Test Condition"("Condition Resolved", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies
+    "Has Unknown End From"("Find Condition"('cond-resolved-no-abatement').prevalencePeriod(), "Onset Date")
 
+// With no clinical status the condition isn't active (and has no abatement: con-4 allows one only with
+// an inactive, resolved or remission status)
 define TestConditionPrevalencePeriodNoClinicalStatus:
-  "Test Condition"(null, "Onset", "Abatement", null, null).prevalencePeriod() = Interval["Onset Date", "Abatement Date"]
-    and "Has Unknown End From"("Test Condition"(null, "Onset", null, null, null).prevalencePeriod(), "Onset Date")
-
-// The clinical status is matched by system as well as code
-define TestConditionPrevalencePeriodStatusWrongSystem:
-  "Has Unknown End From"("Test Condition"(Code 'active' from "Example Codes", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies
+    "Has Unknown End From"("Find Condition"('cond-no-status').prevalencePeriod(), "Onset Date")
 
 // The prevalence period starts at onset only; the asserted and recorded dates are not used, so with no
 // onset the start is unbounded
 define TestConditionPrevalencePeriodOnsetOnly:
-  start of "Test Condition"("Condition Resolved", null, "Abatement", "Asserted Date", "Recorded Date").prevalencePeriod()
-    = minimum DateTime
+  "Periods Case" implies
+    start of "Find Condition"('cond-resolved-asserted').prevalencePeriod() = minimum DateTime
 
 /*
  * relevantDate(Condition)
  */
 
 define TestConditionRelevantDateOnset:
-  "Test Condition"("Condition Active", "Onset", null, "Asserted Date", "Recorded Date").relevantDate() = "Onset Date"
+  "Periods Case" implies "Find Condition"('cond-active-all-dates').relevantDate() = "Onset Date"
 
 define TestConditionRelevantDateOnsetPeriod:
-  "Test Condition"("Condition Active", "Onset Period", null, "Asserted Date", "Recorded Date").relevantDate() = "Onset Date"
+  "Periods Case" implies "Find Condition"('cond-active-onset-period').relevantDate() = "Onset Date"
 
 define TestConditionRelevantDateAsserted:
-  "Test Condition"("Condition Active", null, null, "Asserted Date", "Recorded Date").relevantDate() = "Asserted Date"
+  "Periods Case" implies "Find Condition"('cond-active-asserted').relevantDate() = "Asserted Date"
 
 define TestConditionRelevantDateRecorded:
-  "Test Condition"("Condition Active", null, null, null, "Recorded Date").relevantDate() = "Recorded Date"
+  "Periods Case" implies "Find Condition"('cond-active-recorded').relevantDate() = "Recorded Date"
 
 define TestConditionRelevantDateNone:
-  "Test Condition"("Condition Active", null, null, null, null).relevantDate() is null
+  "Periods Case" implies "Find Condition"('cond-active-no-dates').relevantDate() is null
 
 /*
  * relevantPeriod(Condition)
  */
 
 define TestConditionRelevantPeriodActive:
-  "Is Ongoing From"("Test Condition"("Condition Active", "Onset", "Abatement", null, null).relevantPeriod(), "Onset Date")
+  "Periods Case" implies "Is Ongoing From"("Find Condition"('cond-active').relevantPeriod(), "Onset Date")
 
 define TestConditionRelevantPeriodActiveFromRecorded:
-  "Is Ongoing From"("Test Condition"("Condition Active", null, null, null, "Recorded Date").relevantPeriod(), "Recorded Date")
+  "Periods Case" implies
+    "Is Ongoing From"("Find Condition"('cond-active-recorded').relevantPeriod(), "Recorded Date")
 
 define TestConditionRelevantPeriodResolved:
-  "Test Condition"("Condition Resolved", null, "Abatement", "Asserted Date", "Recorded Date").relevantPeriod()
-    = Interval["Asserted Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find Condition"('cond-resolved-asserted').relevantPeriod() = Interval["Asserted Date", "Abatement Date"]
 
 define TestConditionRelevantPeriodAbatementPeriod:
-  "Test Condition"("Condition Resolved", "Onset", "Abatement Period", null, null).relevantPeriod()
-    = Interval["Onset Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find Condition"('cond-resolved-abatement-period').relevantPeriod() = Interval["Onset Date", "Abatement Date"]
 
 define TestConditionRelevantPeriodResolvedUnknownAbatement:
-  "Has Unknown End From"("Test Condition"("Condition Resolved", "Onset", null, null, null).relevantPeriod(), "Onset Date")
+  "Periods Case" implies
+    "Has Unknown End From"("Find Condition"('cond-resolved-no-abatement').relevantPeriod(), "Onset Date")
 
 define TestConditionRelevantPeriodNoDates:
-  start of "Test Condition"("Condition Resolved", null, "Abatement", null, null).relevantPeriod() = minimum DateTime
-    and end of "Test Condition"("Condition Resolved", null, "Abatement", null, null).relevantPeriod() = "Abatement Date"
+  "Periods Case" implies (
+    start of "Find Condition"('cond-resolved-abatement-only').relevantPeriod() = minimum DateTime
+      and end of "Find Condition"('cond-resolved-abatement-only').relevantPeriod() = "Abatement Date"
+  )
 
 /*
  * prevalencePeriod(AllergyIntolerance)
+ * Case 03 tests, like the Condition ones. AllergyIntolerance has no abatement element; FHIRCommon reads
+ * it from the allergyintolerance-abatement extension.
  */
 
 define TestAllergyPrevalencePeriodActive:
-  "Is Ongoing From"("Test AllergyIntolerance"("Allergy Active", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies "Is Ongoing From"("Find AllergyIntolerance"('ai-active').prevalencePeriod(), "Onset Date")
 
+// An active allergy is ongoing even if it has an abatement. FHIRCommon 2.0.0's prevalenceInterval()
+// ends at the abatement instead (FHIR-59708).
 define TestAllergyPrevalencePeriodActiveIgnoresAbatement:
-  "Is Ongoing From"("Test AllergyIntolerance"("Allergy Active", "Onset", "Abatement", null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies
+    "Is Ongoing From"("Find AllergyIntolerance"('ai-active-abated').prevalencePeriod(), "Onset Date")
 
 define TestAllergyPrevalencePeriodResolved:
-  "Test AllergyIntolerance"("Allergy Resolved", "Onset", "Abatement", null, null).prevalencePeriod()
-    = Interval["Onset Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find AllergyIntolerance"('ai-resolved').prevalencePeriod() = Interval["Onset Date", "Abatement Date"]
 
 define TestAllergyPrevalencePeriodInactive:
-  "Test AllergyIntolerance"("Allergy Inactive", "Onset", "Abatement", null, null).prevalencePeriod()
-    = Interval["Onset Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find AllergyIntolerance"('ai-inactive').prevalencePeriod() = Interval["Onset Date", "Abatement Date"]
 
 define TestAllergyPrevalencePeriodPeriods:
-  "Test AllergyIntolerance"("Allergy Resolved", "Onset Period", "Abatement Period", null, null).prevalencePeriod()
-    = Interval["Onset Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find AllergyIntolerance"('ai-resolved-periods').prevalencePeriod() = Interval["Onset Date", "Abatement Date"]
 
 define TestAllergyPrevalencePeriodResolvedUnknownAbatement:
-  "Has Unknown End From"("Test AllergyIntolerance"("Allergy Resolved", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
-
-// An allergy's clinical status comes from the allergyintolerance-clinical code system; the condition
-// 'active' code does not make it active
-define TestAllergyPrevalencePeriodConditionStatus:
-  "Has Unknown End From"("Test AllergyIntolerance"("Condition Active", "Onset", null, null, null).prevalencePeriod(), "Onset Date")
+  "Periods Case" implies
+    "Has Unknown End From"("Find AllergyIntolerance"('ai-resolved-no-abatement').prevalencePeriod(), "Onset Date")
 
 define TestAllergyPrevalencePeriodOnsetOnly:
-  start of "Test AllergyIntolerance"("Allergy Resolved", null, "Abatement", "Asserted Date", "Recorded Date").prevalencePeriod()
-    = minimum DateTime
+  "Periods Case" implies
+    start of "Find AllergyIntolerance"('ai-resolved-asserted').prevalencePeriod() = minimum DateTime
 
 /*
  * relevantDate(AllergyIntolerance)
  */
 
 define TestAllergyRelevantDateOnset:
-  "Test AllergyIntolerance"("Allergy Active", "Onset", null, "Asserted Date", "Recorded Date").relevantDate() = "Onset Date"
+  "Periods Case" implies "Find AllergyIntolerance"('ai-active-all-dates').relevantDate() = "Onset Date"
 
 define TestAllergyRelevantDateOnsetPeriod:
-  "Test AllergyIntolerance"("Allergy Active", "Onset Period", null, "Asserted Date", "Recorded Date").relevantDate() = "Onset Date"
+  "Periods Case" implies "Find AllergyIntolerance"('ai-active-onset-period').relevantDate() = "Onset Date"
 
 define TestAllergyRelevantDateAsserted:
-  "Test AllergyIntolerance"("Allergy Active", null, null, "Asserted Date", "Recorded Date").relevantDate() = "Asserted Date"
+  "Periods Case" implies "Find AllergyIntolerance"('ai-active-asserted').relevantDate() = "Asserted Date"
 
 define TestAllergyRelevantDateRecorded:
-  "Test AllergyIntolerance"("Allergy Active", null, null, null, "Recorded Date").relevantDate() = "Recorded Date"
+  "Periods Case" implies "Find AllergyIntolerance"('ai-active-recorded').relevantDate() = "Recorded Date"
 
 define TestAllergyRelevantDateNone:
-  "Test AllergyIntolerance"("Allergy Active", null, null, null, null).relevantDate() is null
+  "Periods Case" implies "Find AllergyIntolerance"('ai-active-no-dates').relevantDate() is null
 
 /*
  * relevantPeriod(AllergyIntolerance)
  */
 
 define TestAllergyRelevantPeriodActive:
-  "Is Ongoing From"("Test AllergyIntolerance"("Allergy Active", "Onset", "Abatement", null, null).relevantPeriod(), "Onset Date")
+  "Periods Case" implies
+    "Is Ongoing From"("Find AllergyIntolerance"('ai-active-abated').relevantPeriod(), "Onset Date")
 
 define TestAllergyRelevantPeriodActiveFromRecorded:
-  "Is Ongoing From"("Test AllergyIntolerance"("Allergy Active", null, null, null, "Recorded Date").relevantPeriod(), "Recorded Date")
+  "Periods Case" implies
+    "Is Ongoing From"("Find AllergyIntolerance"('ai-active-recorded').relevantPeriod(), "Recorded Date")
 
 define TestAllergyRelevantPeriodResolved:
-  "Test AllergyIntolerance"("Allergy Resolved", null, "Abatement", "Asserted Date", "Recorded Date").relevantPeriod()
-    = Interval["Asserted Date", "Abatement Date"]
+  "Periods Case" implies
+    "Find AllergyIntolerance"('ai-resolved-asserted').relevantPeriod() = Interval["Asserted Date", "Abatement Date"]
 
 define TestAllergyRelevantPeriodResolvedUnknownAbatement:
-  "Has Unknown End From"("Test AllergyIntolerance"("Allergy Resolved", "Onset", null, null, null).relevantPeriod(), "Onset Date")
+  "Periods Case" implies
+    "Has Unknown End From"("Find AllergyIntolerance"('ai-resolved-no-abatement').relevantPeriod(), "Onset Date")
 
 /*
  * Terminology
@@ -984,7 +969,13 @@ define TestProfiledOrganizationNpi:
 define TestProfiledPractitionerNpi:
   AllTrue([USQualityCore.Practitioner] P return Count(P.npi()) <= Count(P.identifier))
 
-// Period() always returns an interval, even when every input is null
+// Period() always returns an interval, even when every input is null: Interval[null, null] is the
+// maximum interval, not null. The Java engine (5.5.0) evaluates Interval[null, null] to null instead, so
+// in VS Code these are false for an active resource with no start date (case 03's `cond-active-no-dates`,
+// `cond-active-asserted`, ...), and they are left out of _Passed until that is fixed
+// (https://github.com/cqframework/clinical_quality_language/issues/1850, fix in progress in
+// https://github.com/cqframework/clinical_quality_language/pull/1960). cql-execution (MADiE) returns the
+// maximum interval, and they pass there.
 define TestProfiledConditionPeriods:
   AllTrue([USQualityCore.ConditionProblemsHealthConcerns] C
     return C.prevalencePeriod() is not null and C.relevantPeriod() is not null
@@ -1096,7 +1087,6 @@ define _Passed:
     and TestPeriodNullIsActiveUnknownEnd
     and TestPeriodNullStart
     and TestConditionPrevalencePeriodActive
-    and TestConditionPrevalencePeriodActiveIgnoresAbatement
     and TestConditionPrevalencePeriodRecurrence
     and TestConditionPrevalencePeriodRelapse
     and TestConditionPrevalencePeriodResolved
@@ -1104,7 +1094,6 @@ define _Passed:
     and TestConditionPrevalencePeriodPeriods
     and TestConditionPrevalencePeriodResolvedUnknownAbatement
     and TestConditionPrevalencePeriodNoClinicalStatus
-    and TestConditionPrevalencePeriodStatusWrongSystem
     and TestConditionPrevalencePeriodOnsetOnly
     and TestConditionRelevantDateOnset
     and TestConditionRelevantDateOnsetPeriod
@@ -1123,7 +1112,6 @@ define _Passed:
     and TestAllergyPrevalencePeriodInactive
     and TestAllergyPrevalencePeriodPeriods
     and TestAllergyPrevalencePeriodResolvedUnknownAbatement
-    and TestAllergyPrevalencePeriodConditionStatus
     and TestAllergyPrevalencePeriodOnsetOnly
     and TestAllergyRelevantDateOnset
     and TestAllergyRelevantDateOnsetPeriod
@@ -1154,5 +1142,9 @@ define _Passed:
     and TestProfiledServiceRequestHasCategory
     and TestProfiledOrganizationNpi
     and TestProfiledPractitionerNpi
-    and TestProfiledConditionPeriods
-    and TestProfiledAllergyIntolerancePeriods
+    // Excluded: these fail in the Java engine, which evaluates Interval[null, null] to null rather than
+    // the maximum interval (see the comment on TestProfiledConditionPeriods). They pass in MADiE. Restore
+    // them here once the engine is fixed:
+    // https://github.com/cqframework/clinical_quality_language/issues/1850
+    // and TestProfiledConditionPeriods
+    // and TestProfiledAllergyIntolerancePeriods

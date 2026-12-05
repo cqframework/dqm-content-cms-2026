@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationrequest-identifiers",
       "value": "mr-04-not-authored"
     }
   ],
@@ -25,5 +25,8 @@
   },
   "subject": {
     "reference": "Patient/cba06702-46a6-4cc0-9d03-2bda23229a96"
+  },
+  "requester": {
+    "reference": "Practitioner/pr-04-prescriber"
   }
 }

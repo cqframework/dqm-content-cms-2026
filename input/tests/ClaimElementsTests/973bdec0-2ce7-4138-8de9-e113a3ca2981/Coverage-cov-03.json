@@ -1,0 +1,33 @@
+{
+  "resourceType": "Coverage",
+  "id": "cov-03",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/coverage-identifiers",
+      "value": "cov-03"
+    }
+  ],
+  "status": "active",
+  "subscriberId": "MBR-03",
+  "beneficiary": {
+    "reference": "Patient/973bdec0-2ce7-4138-8de9-e113a3ca2981"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "reference": "Organization/org-03-payer"
+    }
+  ]
+}

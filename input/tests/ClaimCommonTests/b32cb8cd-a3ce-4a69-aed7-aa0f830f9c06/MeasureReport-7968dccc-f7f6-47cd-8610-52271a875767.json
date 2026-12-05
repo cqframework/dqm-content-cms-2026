@@ -1,0 +1,65 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7968dccc-f7f6-47cd-8610-52271a875767",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "b32cb8cd-a3ce-4a69-aed7-aa0f830f9c06-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "b32cb8cd-a3ce-4a69-aed7-aa0f830f9c06"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#b32cb8cd-a3ce-4a69-aed7-aa0f830f9c06-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Claims for the element-level functions: type codings from another system, supporting info for discharge status and point of origin, diagnosis and procedure types, and item serviced dates and periods"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/ClaimCommonTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

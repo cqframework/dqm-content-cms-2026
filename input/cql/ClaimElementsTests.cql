@@ -14,14 +14,18 @@ covers means the assertion couldn't be evaluated, e.g. because an element it rea
 Because a case a test doesn't cover passes, a misspelled case name in a `when` clause would pass
 silently; `.claude/skills/cql/check_results.py` checks the names against the case labels.
 
-MADiE replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use
-resource ids. Each claim and encounter has a readable key (e.g. `clm-01`) in an identifier with the
-system `http://example.org/fhir/identifiers`, and the tests find resources by that key (`"ClaimKey"`, `"EncounterKey"`).
+MADiE replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use resource
+ids. Each claim and encounter has a readable key (e.g. `clm-01`) in an identifier with the system
+`http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase,
+e.g. `medicationrequest`), and the tests find resources by that key (`"ClaimKey"`, `"EncounterKey"`).
 
 Rows of the flattened expressions are identified by a key built from the claim's key and the sequence
 numbers, e.g. `clm-01:1` for item 1 of claim clm-01, and `clm-01:1:2` for diagnosis 2 of that item.
 
 No terminology is needed: the tests compare codes directly, not by value set membership.
+
+NOTE: This library is developed in the dqm-content-cms-2026 repository:
+https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/ClaimElementsTests.cql
 
 NOTE: This is in the process of being established as the measure ClaimElementsTests in MADiE:
 https://madie.cms.gov/measures/6ad8ccb11fbcbfc8d7e0c9b5/edit/details/
@@ -41,7 +45,7 @@ include ClaimElements version '0.5.000'
 codesystem "ICD10CM": 'http://hl7.org/fhir/sid/icd-10-cm'
 codesystem "ICD10PCS": 'http://www.cms.gov/Medicare/Coding/ICD10'
 codesystem "CPT": 'http://www.ama-assn.org/go/cpt'
-codesystem "POA": 'https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding'
+codesystem "PresentOnAdmission": 'https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding'
 
 context Patient
 
@@ -61,9 +65,11 @@ define function "Has Keys"(keys List<String>, expected List<String>):
   Count(keys) = Count(expected)
     and keys includes expected
 
-// Resources are identified by a readable key (e.g. `clm-01`) in an identifier with this system, not by
-// their ids: MADiE replaces resource ids that aren't GUIDs with new GUIDs on import
-define "Key System": 'http://example.org/fhir/identifiers'
+// Resources are identified by a readable key (e.g. `clm-01`) in an identifier, not by their ids:
+// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
+// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.
+define function "Key System"(resourceType String):
+  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'
 
 // The key functions are separate for each resource type, rather than one function over FHIR.Resource
 // with `is` / `as`, and are not overloads of one name: the MADiE engine resolves neither `is` nor
@@ -71,14 +77,14 @@ define "Key System": 'http://example.org/fhir/identifiers'
 define function "ClaimKey"(claim FHIR.Claim):
   singleton from (
     claim.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('Claim')
       return I.value.value
   )
 
 define function "EncounterKey"(encounter FHIR.Encounter):
   singleton from (
     encounter.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('Encounter')
       return I.value.value
   )
 
@@ -252,7 +258,7 @@ define TestClaimDiagnosisElements:
             and D.sequence = 1
             and "As Concept"(D.diagnosis) ~ Code 'I21.4' from "ICD10CM"
             and D.type.isPrincipalDiagnosis()
-            and FHIRHelpers.ToConcept(D.onAdmission) ~ Code 'Y' from "POA"
+            and FHIRHelpers.ToConcept(D.onAdmission) ~ Code 'Y' from "PresentOnAdmission"
       )
     else true
   end
@@ -278,11 +284,11 @@ define TestClaimItemDiagnosisElements:
     when '01-Inpatient-Claim' then
       "As Concept"("Item Diagnosis"('clm-01:1:1').diagnosis) ~ Code 'I21.4' from "ICD10CM"
         and "Item Diagnosis"('clm-01:1:1').diagnosisType.isPrincipalDiagnosis()
-        and FHIRHelpers.ToConcept("Item Diagnosis"('clm-01:1:1').onAdmission) ~ Code 'Y' from "POA"
+        and FHIRHelpers.ToConcept("Item Diagnosis"('clm-01:1:1').onAdmission) ~ Code 'Y' from "PresentOnAdmission"
         and "As Concept"("Item Diagnosis"('clm-01:1:2').diagnosis) ~ Code 'E11.9' from "ICD10CM"
         and "Item Diagnosis"('clm-01:1:2').diagnosisType.isAdmittingDiagnosis()
         and not "Item Diagnosis"('clm-01:1:2').diagnosisType.isPrincipalDiagnosis()
-        and FHIRHelpers.ToConcept("Item Diagnosis"('clm-01:1:2').onAdmission) ~ Code 'N' from "POA"
+        and FHIRHelpers.ToConcept("Item Diagnosis"('clm-01:1:2').onAdmission) ~ Code 'N' from "PresentOnAdmission"
         and "As Concept"("Item Diagnosis"('clm-01:2:1').diagnosis) ~ Code 'I21.4' from "ICD10CM"
     else true
   end

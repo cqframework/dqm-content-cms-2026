@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/claim-identifiers",
       "value": "clm-03-cancelled"
     }
   ],
@@ -31,7 +31,7 @@
   },
   "created": "2024-07-03",
   "provider": {
-    "reference": "Organization/provider-1"
+    "reference": "Organization/org-03-provider"
   },
   "priority": {
     "coding": [
@@ -46,7 +46,7 @@
       "sequence": 1,
       "focal": true,
       "coverage": {
-        "reference": "Coverage/coverage-1"
+        "reference": "Coverage/cov-03"
       }
     }
   ],

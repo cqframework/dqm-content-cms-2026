@@ -7,10 +7,11 @@ name**); results are written to
 
 MADiE expects patient ids to be GUIDs, so each case is identified by its **label**, kept in the
 Patient's given name. Every resource, the Patient included, has a readable **key** in an identifier
-with the system `http://example.org/fhir/identifiers` (the label for the Patient, the resource's id
-otherwise), because MADiE replaces ids that aren't GUIDs on import. The tests find resources, and
-compare the results of the list functions, by key. Each case also has a test case `MeasureReport`
-with its description and the Cohort group (`Group_1` / `InitialPopulation_1`, count 1).
+with the system `http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type
+in lowercase, e.g. `medicationrequest`) (the label for the Patient, the resource's id otherwise),
+because MADiE replaces ids that aren't GUIDs on import. The tests find resources, and compare the
+results of the list functions, by key. Each case also has a test case `MeasureReport` with its
+description and the Cohort group (`Group_1` / `InitialPopulation_1`, count 1).
 
 The resources are retrieved as US Quality Core profiles (`meta.profile` set accordingly), so every
 test runs the FHIR-typed MedicationCommon functions on profiled data. All medications are inline
@@ -35,6 +36,22 @@ MADiE rejects invalid resources, so every resource must conform to its profile, 
 the tests don't read: e.g. the `us-quality-core-recorded` extension the MedicationAdministrationNotDone
 and MedicationDispenseDeclined profiles require, and the negation reason on all three negation
 resources. A missing status or intent (both required) is therefore not tested.
+
+Other profile constraints the data has to meet:
+
+- Every MedicationRequest with an order intent (`order`, `original-order`, `reflex-order`,
+  `filler-order`, `instance-order`) has a `requester` (US Core `us-core-21`). It must resolve
+  within the bundle, so each case with such requests has a Practitioner, `pr-<NN>-prescriber`
+  (US Quality Core Practitioner, with the key identifier and an NPI), and the requesters
+  reference it.
+- A completed MedicationDispense has `whenHandedOver` (US Core `us-core-20`).
+- The positive profiles exclude the negation statuses, so `ma-05-not-done` is a
+  MedicationAdministrationNotDone and `md-07-declined` a MedicationDispenseDeclined, each with the
+  recorded extension and a status reason. The negation profiles are disjoint from the positive
+  ones, and a retrieve returns only resources tagged with its profile, so the status tests find
+  these two through the `MedicationAdministrationNotDone` and `MedicationDispenseDeclined`
+  retrieves, and check that the positive retrieves return no `not-done` or `declined` resource.
+  Case 08 likewise checks that the positive retrieves return none of its negation resources.
 
 ## Cases
 

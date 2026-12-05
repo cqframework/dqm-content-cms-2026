@@ -69,11 +69,12 @@ with `populations.json` mapping them to the defines in the `madie` skill's `--po
   case MeasureReport in MADiE's export form (Cohort group, count 1), and prints the GUID. `--list`
   lists the cases. For a measure, add `--populations input/tests/<Measure>/populations.json`, which
   writes the measure's groups without counts, then fill in each expected count.
-- **Add resources** as `<ResourceType>-<id>.json`, with `subject` / `patient` set to
-  `Patient/<guid>`, `meta.profile` set to the US Quality Core profile the logic retrieves, and a key
-  identifier with the system `http://example.org/fhir/identifiers` (usually the id, e.g. `mr-01-active`).
-  Keys are unique across the library's cases. Reference only resources that are in the case: MADiE
-  drops a resource whose reference doesn't resolve.
+- **Add resources** as `<ResourceType>-<id>.json`, with `subject` / `patient` set to `Patient/<guid>`,
+  `meta.profile` set to the US Quality Core profile the logic retrieves, and a key identifier (usually
+  the id, e.g. `mr-01-active`) with the system `http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers`,
+  `<type>` the resource type in lowercase (e.g. `medicationrequest`). Keys are unique across the
+  library's cases. Reference only resources that are in the case: MADiE drops a resource whose
+  reference doesn't resolve.
 - **Labels** are `NN-Short-Description`, numbered in order, and never changed once tests use them.
 - **In the test library:** `define "Case": FHIRHelpers.ToString(First(Patient.name.given))`, one key
   function per resource type (`"MedicationRequestKey"(FHIR.MedicationRequest)`; not overloads, and no

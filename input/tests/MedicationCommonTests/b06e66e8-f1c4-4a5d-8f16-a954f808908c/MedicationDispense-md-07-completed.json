@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationdispense-identifiers",
       "value": "md-07-completed"
     }
   ],
@@ -24,5 +24,6 @@
   },
   "subject": {
     "reference": "Patient/b06e66e8-f1c4-4a5d-8f16-a954f808908c"
-  }
+  },
+  "whenHandedOver": "2026-03-01T12:00:00.000+00:00"
 }

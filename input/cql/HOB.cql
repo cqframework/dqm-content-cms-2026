@@ -12,19 +12,17 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 
 include CQMConcepts version '0.5.000' called CQMConcepts
 include CQMElements version '0.5.000' called CQMElements
-include HOBOrganismTaxonomy version '0.2.000'
+include HOBOrganismTaxonomy version '0.3.000'
 
 codesystem SNOMEDCT: 'http://snomed.info/sct'
 
 code "Specimen Type - Blood": '119297000' from SNOMEDCT display 'Blood specimen (specimen)'
 
-valueset "Bacterial Skin Commensals": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281' // version '20240918' // Was 20241003, verify
-//valueset "Community-associated Organisms - HOB Specific": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1170' // version '20250930'
-// TODO: This value set is not yet available in VSAC
-//valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1231' // version '20220721'
-valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.63' // version '20220721'
-valueset "Enteral Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.74' // version '20240618'
-valueset "Intravenous Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.75' // version '20240618'
+valueset "Bacterial Skin Commensals": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281' // version '20240918' is released, Spreadsheet lists '20241003'
+//valueset "Community-associated Organisms - HOB Specific": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1170' // version '20250930', not available
+valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.63' // version '20220721', confirmed released
+valueset "Enteral Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.74' // version '20220720' is released, Spreadsheet lists '20240618', 
+valueset "Intravenous Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.75' // version '20220720' is released, Spreadsheet lists version '20240618'
 // TODO: This value set is not yet available in VSAC - Using a direct-reference code as a stand-in
 //valueset "Specimen Type - Blood": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.315' // version '20250929'
 // TODO: This value set is not yet available in VSAC

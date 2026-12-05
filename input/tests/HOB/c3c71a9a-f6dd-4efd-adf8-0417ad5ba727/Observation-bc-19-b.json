@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/observation-identifiers",
       "value": "bc-19-b"
     }
   ],

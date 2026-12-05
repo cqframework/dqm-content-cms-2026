@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "0c39e8da-4f42-4752-9911-e4db823a11f1",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "01-Inpatient-Timing"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMInferencesTests",
+      "given": [
+        "01-Inpatient-Timing"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

@@ -3,12 +3,18 @@
   "id": "md-07-declined",
   "meta": {
     "profile": [
-      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationdispense"
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationdispensedeclined"
     ]
   },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2026-03-01T12:00:00.000+00:00"
+    }
+  ],
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationdispense-identifiers",
       "value": "md-07-declined"
     }
   ],
@@ -24,5 +30,14 @@
   },
   "subject": {
     "reference": "Patient/b06e66e8-f1c4-4a5d-8f16-a954f808908c"
+  },
+  "statusReasonCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "183966005",
+        "display": "Drug treatment not indicated"
+      }
+    ]
   }
 }

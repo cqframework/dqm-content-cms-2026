@@ -7,9 +7,11 @@ written to [../results/HOB.txt](../results/HOB.txt).
 MADiE expects patient ids to be GUIDs, so the patient ids (and folder names) are GUIDs, and each case
 is identified by its **label**, kept in the Patient's given name (e.g. `04-ED-OBS-O-COB`). MADiE also
 replaces resource ids that aren't GUIDs on import, so every resource, the Patient included, has a
-readable **key** in an identifier with the system `http://example.org/fhir/identifiers`: the label for
-the Patient, and the resource's id (e.g. `ip-05`) otherwise. Locally the ids are unchanged, so the
-results show them (`Encounter(id=ip-05)`). A hospital stay has the id of its last encounter.
+readable **key** in an identifier with the system
+`http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase,
+e.g. `medicationrequest`): the label for the Patient, and the resource's id (e.g. `ip-05`) otherwise.
+Locally the ids are unchanged, so the results show them (`Encounter(id=ip-05)`). A hospital stay has
+the id of its last encounter.
 
 Each case has a test case `MeasureReport` (`isTestCase`) with the case's description (in
 `cqfm-testCaseDescription`) and its **expected populations**: one group per HOB metric, in the

@@ -2,21 +2,34 @@
 @description: Tests for the ClaimCommon library
 @comment: Each test expression is named `Test...` and evaluates to `true` when the test passes.
 
-The fixtures build their resources inline with FHIRBuilders, so most tests need neither patient data
-nor terminology. Fixture codings are built from code systems and codes declared in this library rather
-than from the ClaimCommon code declarations, so that a wrong system or code in ClaimCommon makes a test
-fail instead of being reproduced in the fixture. The code declarations are tested separately against
-independently declared codes. The exceptions are:
-* The value set tests check that the expected members are in the "Present on Admission or Clinically
-  Undetermined" value set, and that ClaimCommon's TESTING SUPPORT expression for it is true, so they
-  need the expansion of that value set.
-* The profile tests run the functions over retrieved US Quality Core claims. They check that the
-  FHIR-typed overloads resolve for profiled inputs, and are invariants that must hold for whatever data
-  is loaded. With no data loaded they are vacuously true.
+The test data is in `input/tests/ClaimCommonTests/<patient id>/`, one folder per patient. Patient ids
+are GUIDs, as MADiE expects, so each case is identified by its label, the patient's given name (e.g.
+`02-Claims`). See the README there for what each case contains. Every expression is evaluated once per
+case, so the case tests list the expected result for each case they cover, and are `true` for any other
+case. Every test must be `true` on every case: `false` or `null` is a failure.
+
+MADiE replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use resource
+ids. Each resource has a readable key (e.g. `clm-02-cancelled`) in an identifier with the system
+`http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase),
+and the tests find resources by that key.
+
+The claims are retrieved with the US Quality Core Claim profile. US Quality Core has no
+ExplanationOfBenefit profile, so explanations of benefit are retrieved as `[FHIR.ExplanationOfBenefit]`.
+Data that doesn't conform to the profiles isn't tested: a claim or explanation of benefit without a
+status or use, for example, since both are required.
+
+Expected codes are built from code systems and codes declared in this library rather than from the
+ClaimCommon code declarations, so that a wrong system or code in ClaimCommon makes a test fail instead
+of being reproduced in the test. The code declarations are tested separately against independently
+declared codes, and need no data, as do the value set tests, which need the expansion of the "Present
+on Admission or Clinically Undetermined" value set.
 
 `dischargeStatus()` and `pointOfOrigin()` use `single()`, which throws when more than one matching
 supporting info entry is present. That behavior cannot be expressed as a passing Boolean test, so it is
 not covered here.
+
+NOTE: This library is developed in the dqm-content-cms-2026 repository:
+https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/ClaimCommonTests.cql
 
 NOTE: This is in the process of being established as the measure ClaimCommonTests in MADiE:
 https://madie.cms.gov/measures/6ad8c9ff1fbcbfc8d7e0c9aa/edit/details/
@@ -30,161 +43,103 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
 include ClaimCommon version '0.5.000'
-include FHIRBuilders version '0.1.000' called Build
 
-codesystem "FMStatus": 'http://hl7.org/fhir/fm-status'
+// NOTE: MADiE checks each codesystem declaration against its list of supported code systems, by URL and by
+// name: the identifier must be MADiE's name for the code system (e.g. "ClaimTypeCodes", not "ClaimType"),
+// or MADiE reports "MADiE does not support the code system". The NUBC code systems aren't in MADiE's list,
+// so their declarations are commented out, and the functions of the same name below build their codes
+// with Code selectors, which MADiE doesn't check.
+codesystem "FinancialResourceStatusCodes": 'http://hl7.org/fhir/fm-status'
 codesystem "ExplanationOfBenefitStatus": 'http://hl7.org/fhir/explanationofbenefit-status'
-codesystem "ClaimUse": 'http://hl7.org/fhir/claim-use'
-codesystem "ClaimType": 'http://terminology.hl7.org/CodeSystem/claim-type'
+codesystem "Use": 'http://hl7.org/fhir/claim-use'
+codesystem "ClaimTypeCodes": 'http://terminology.hl7.org/CodeSystem/claim-type'
 codesystem "DiagnosisRole": 'http://terminology.hl7.org/CodeSystem/diagnosis-role'
-codesystem "DiagnosisType": 'http://terminology.hl7.org/CodeSystem/ex-diagnosistype'
-codesystem "ProcedureType": 'http://terminology.hl7.org/CodeSystem/ex-procedure-type'
-codesystem "POA": 'https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding'
+codesystem "ExampleDiagnosisTypeCodes": 'http://terminology.hl7.org/CodeSystem/ex-diagnosistype'
+codesystem "ExampleProcedureTypeCodes": 'http://terminology.hl7.org/CodeSystem/ex-procedure-type'
+codesystem "PresentOnAdmission": 'https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding'
 codesystem "C4BBInstitutionalClaimSubType": 'http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType'
 codesystem "C4BBSupportingInfoType": 'http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType'
-codesystem "NUBCPatientDischargeStatus": 'https://www.nubc.org/CodeSystem/PatDischargeStatus'
-codesystem "NUBCPointOfOrigin": 'https://www.nubc.org/CodeSystem/PointOfOrigin'
-
-// A code system that is deliberately not one the ClaimCommon terminology uses
-codesystem "Example Codes": 'http://example.org/codes'
+//codesystem "NUBCPatientDischargeStatus": 'https://www.nubc.org/CodeSystem/PatDischargeStatus'
+//codesystem "NUBCPointOfOrigin": 'https://www.nubc.org/CodeSystem/PointOfOrigin'
 
 context Patient
 
 /*
- * Fixture builders
+ * Codes from code systems MADiE doesn't support (see the note on the codesystem declarations)
  */
 
-define function "Test Claim"(id String, status String, use String, type System.Code, subType System.Code):
-  FHIR.Claim {
-    id: Build.id(id),
-    status: FHIR.ClaimStatus { value: status },
-    use: FHIR.Use { value: use },
-    type: Build.CodeableConcept(type),
-    subType: Build.CodeableConcept(subType),
-    patient: Build.Reference('Patient/test-patient')
-  }
+define function "NUBCPatientDischargeStatus"(code String):
+  Code { code: code, system: 'https://www.nubc.org/CodeSystem/PatDischargeStatus' }
 
-define function "Test ExplanationOfBenefit"(id String, status String, use String, type System.Code, subType System.Code):
-  FHIR.ExplanationOfBenefit {
-    id: Build.id(id),
-    status: FHIR.ExplanationOfBenefitStatus { value: status },
-    use: FHIR.Use { value: use },
-    type: Build.CodeableConcept(type),
-    subType: Build.CodeableConcept(subType),
-    patient: Build.Reference('Patient/test-patient')
-  }
-
-define function "Supporting Info"(sequence Integer, category System.Code, code System.Code):
-  FHIR.Claim.SupportingInfo {
-    sequence: FHIR.positiveInt { value: sequence },
-    category: Build.CodeableConcept(category),
-    code: Build.CodeableConcept(code)
-  }
-
-define function "Claim With Supporting Info"(supportingInfo List<FHIR.Claim.SupportingInfo>):
-  FHIR.Claim {
-    id: Build.id('test-claim-supporting-info'),
-    status: FHIR.ClaimStatus { value: 'active' },
-    use: FHIR.Use { value: 'claim' },
-    type: Build.CodeableConcept(Code 'institutional' from "ClaimType"),
-    patient: Build.Reference('Patient/test-patient'),
-    supportingInfo: supportingInfo
-  }
-
-define function "Ids"(resources List<FHIR.Resource>):
-  resources R
-    return R.id.value
-
-// True if the resources have exactly the given ids, in any order
-define function "Has Ids"(resources List<FHIR.Resource>, ids List<String>):
-  Count(resources) = Count(ids)
-    and "Ids"(resources) includes ids
+define function "NUBCPointOfOrigin"(code String):
+  Code { code: code, system: 'https://www.nubc.org/CodeSystem/PointOfOrigin' }
 
 /*
- * Fixtures
+ * Helpers
  */
 
-define "Institutional": Code 'institutional' from "ClaimType"
-define "Professional": Code 'professional' from "ClaimType"
-define "Pharmacy": Code 'pharmacy' from "ClaimType"
-define "Oral": Code 'oral' from "ClaimType"
-define "Vision": Code 'vision' from "ClaimType"
-define "Inpatient": Code 'inpatient' from "C4BBInstitutionalClaimSubType"
-define "Outpatient": Code 'outpatient' from "C4BBInstitutionalClaimSubType"
+// The case is the test case label, which is the patient's given name. The patient id (and the name of
+// the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.
+define "Case": FHIRHelpers.ToString(First(Patient.name.given))
 
-define "Active Institutional Claim": "Test Claim"('active-institutional', 'active', 'claim', "Institutional", "Inpatient")
-define "Active Professional Claim": "Test Claim"('active-professional', 'active', 'claim', "Professional", null)
-define "Cancelled Claim": "Test Claim"('cancelled', 'cancelled', 'claim', "Institutional", "Outpatient")
-define "Draft Claim": "Test Claim"('draft', 'draft', 'claim', "Professional", null)
-define "Entered In Error Claim": "Test Claim"('entered-in-error', 'entered-in-error', 'claim', "Pharmacy", null)
-define "Preauthorization Claim": "Test Claim"('preauthorization', 'active', 'preauthorization', "Oral", null)
-define "Predetermination Claim": "Test Claim"('predetermination', 'active', 'predetermination', "Vision", null)
-define "Claim Without Status Or Use": "Test Claim"('no-status', null, null, null, null)
+// Resources are identified by a readable key (e.g. `clm-02-cancelled`) in an identifier, not by their
+// ids: MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
+// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.
+define function "Key System"(resourceType String):
+  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'
 
-define "All Claims":
-  {
-    "Active Institutional Claim",
-    "Active Professional Claim",
-    "Cancelled Claim",
-    "Draft Claim",
-    "Entered In Error Claim",
-    "Preauthorization Claim",
-    "Predetermination Claim",
-    "Claim Without Status Or Use"
-  }
+define function "ClaimKey"(claim FHIR.Claim):
+  singleton from (
+    claim.identifier I
+      where I.system = "Key System"('Claim')
+      return I.value.value
+  )
 
-define "Active Institutional EOB": "Test ExplanationOfBenefit"('active-institutional', 'active', 'claim', "Institutional", "Inpatient")
-define "Active Professional EOB": "Test ExplanationOfBenefit"('active-professional', 'active', 'claim', "Professional", null)
-define "Cancelled EOB": "Test ExplanationOfBenefit"('cancelled', 'cancelled', 'claim', "Institutional", "Outpatient")
-define "Draft EOB": "Test ExplanationOfBenefit"('draft', 'draft', 'claim', "Professional", null)
-define "Entered In Error EOB": "Test ExplanationOfBenefit"('entered-in-error', 'entered-in-error', 'claim', "Pharmacy", null)
-define "Preauthorization EOB": "Test ExplanationOfBenefit"('preauthorization', 'active', 'preauthorization', "Oral", null)
-define "Predetermination EOB": "Test ExplanationOfBenefit"('predetermination', 'active', 'predetermination', "Vision", null)
-define "EOB Without Status Or Use": "Test ExplanationOfBenefit"('no-status', null, null, null, null)
+define function "ExplanationOfBenefitKey"(explanationOfBenefit FHIR.ExplanationOfBenefit):
+  singleton from (
+    explanationOfBenefit.identifier I
+      where I.system = "Key System"('ExplanationOfBenefit')
+      return I.value.value
+  )
 
-define "All EOBs":
-  {
-    "Active Institutional EOB",
-    "Active Professional EOB",
-    "Cancelled EOB",
-    "Draft EOB",
-    "Entered In Error EOB",
-    "Preauthorization EOB",
-    "Predetermination EOB",
-    "EOB Without Status Or Use"
-  }
+// True if the claims have exactly the given keys, in any order
+define function "HasClaimKeys"(claims List<FHIR.Claim>, keys List<String>):
+  Count(claims) = Count(keys)
+    and (claims C return all "ClaimKey"(C)) includes keys
 
-define "Discharged Home": Code '01' from "NUBCPatientDischargeStatus"
-define "Transfer From Hospital": Code '4' from "NUBCPointOfOrigin"
+// True if the explanations of benefit have exactly the given keys, in any order
+define function "HasExplanationOfBenefitKeys"(explanationsOfBenefit List<FHIR.ExplanationOfBenefit>, keys List<String>):
+  Count(explanationsOfBenefit) = Count(keys)
+    and (explanationsOfBenefit E return all "ExplanationOfBenefitKey"(E)) includes keys
 
-define "Claim With Discharge Status And Point Of Origin":
-  "Claim With Supporting Info"({
-    "Supporting Info"(1, Code 'admtype' from "C4BBSupportingInfoType", Code '1' from "Example Codes"),
-    "Supporting Info"(2, Code 'discharge-status' from "C4BBSupportingInfoType", "Discharged Home"),
-    "Supporting Info"(3, Code 'pointoforigin' from "C4BBSupportingInfoType", "Transfer From Hospital")
-  })
+define "Claims": [USQualityCore.Claim]
 
-define "Principal Type": { Build.CodeableConcept(Code 'principal' from "DiagnosisType") }
-define "Admitting Type": { Build.CodeableConcept(Code 'admitting' from "DiagnosisType") }
-define "Principal And Admitting Types":
-  {
-    Build.CodeableConcept(Code 'admitting' from "DiagnosisType"),
-    Build.CodeableConcept(Code 'principal' from "DiagnosisType")
-  }
-define "Principal Type Wrong System": { Build.CodeableConcept(Code 'principal' from "Example Codes") }
-define "Primary Procedure Type": { Build.CodeableConcept(Code 'primary' from "ProcedureType") }
-define "Secondary Procedure Type": { Build.CodeableConcept(Code 'secondary' from "ProcedureType") }
-define "No Types": List<FHIR.CodeableConcept>{}
+define "Explanations Of Benefit": [FHIR.ExplanationOfBenefit]
+
+define function "Find Claim"(key String):
+  singleton from ("Claims" C where "ClaimKey"(C) = key)
+
+define function "Find ExplanationOfBenefit"(key String):
+  singleton from ("Explanations Of Benefit" E where "ExplanationOfBenefitKey"(E) = key)
+
+define function "Diagnosis Type"(claimKey String, sequence Integer):
+  (singleton from (("Find Claim"(claimKey).diagnosis) D where D.sequence = sequence)).type
+
+define function "Procedure Type"(claimKey String, sequence Integer):
+  (singleton from (("Find Claim"(claimKey).procedure) P where P.sequence = sequence)).type
+
+define function "Item Serviced"(claimKey String, sequence Integer):
+  (singleton from (("Find Claim"(claimKey).item) I where I.sequence = sequence)).serviced
 
 /*
  * Code declarations
  */
 
 define TestClaimStatusDeclarations:
-  ClaimCommon."claim-active" ~ Code 'active' from "FMStatus"
-    and ClaimCommon."claim-cancelled" ~ Code 'cancelled' from "FMStatus"
-    and ClaimCommon."claim-draft" ~ Code 'draft' from "FMStatus"
-    and ClaimCommon."claim-entered-in-error" ~ Code 'entered-in-error' from "FMStatus"
+  ClaimCommon."claim-active" ~ Code 'active' from "FinancialResourceStatusCodes"
+    and ClaimCommon."claim-cancelled" ~ Code 'cancelled' from "FinancialResourceStatusCodes"
+    and ClaimCommon."claim-draft" ~ Code 'draft' from "FinancialResourceStatusCodes"
+    and ClaimCommon."claim-entered-in-error" ~ Code 'entered-in-error' from "FinancialResourceStatusCodes"
 
 define TestExplanationOfBenefitStatusDeclarations:
   ClaimCommon."eob-active" ~ Code 'active' from "ExplanationOfBenefitStatus"
@@ -193,16 +148,16 @@ define TestExplanationOfBenefitStatusDeclarations:
     and ClaimCommon."eob-entered-in-error" ~ Code 'entered-in-error' from "ExplanationOfBenefitStatus"
 
 define TestUseDeclarations:
-  ClaimCommon."use-claim" ~ Code 'claim' from "ClaimUse"
-    and ClaimCommon."use-preauthorization" ~ Code 'preauthorization' from "ClaimUse"
-    and ClaimCommon."use-predetermination" ~ Code 'predetermination' from "ClaimUse"
+  ClaimCommon."use-claim" ~ Code 'claim' from "Use"
+    and ClaimCommon."use-preauthorization" ~ Code 'preauthorization' from "Use"
+    and ClaimCommon."use-predetermination" ~ Code 'predetermination' from "Use"
 
 define TestTypeDeclarations:
-  ClaimCommon."type-institutional" ~ Code 'institutional' from "ClaimType"
-    and ClaimCommon."type-oral" ~ Code 'oral' from "ClaimType"
-    and ClaimCommon."type-pharmacy" ~ Code 'pharmacy' from "ClaimType"
-    and ClaimCommon."type-professional" ~ Code 'professional' from "ClaimType"
-    and ClaimCommon."type-vision" ~ Code 'vision' from "ClaimType"
+  ClaimCommon."type-institutional" ~ Code 'institutional' from "ClaimTypeCodes"
+    and ClaimCommon."type-oral" ~ Code 'oral' from "ClaimTypeCodes"
+    and ClaimCommon."type-pharmacy" ~ Code 'pharmacy' from "ClaimTypeCodes"
+    and ClaimCommon."type-professional" ~ Code 'professional' from "ClaimTypeCodes"
+    and ClaimCommon."type-vision" ~ Code 'vision' from "ClaimTypeCodes"
 
 define TestSubTypeDeclarations:
   ClaimCommon."subtype-inpatient" ~ Code 'inpatient' from "C4BBInstitutionalClaimSubType"
@@ -217,379 +172,650 @@ define TestDiagnosisRoleDeclarations:
 
 // The diagnosis type codes are declared twice, once with a diagnosistype- prefix and once by name
 define TestDiagnosisTypeDeclarations:
-  ClaimCommon."diagnosistype-principal" ~ Code 'principal' from "DiagnosisType"
-    and ClaimCommon."diagnosistype-admitting" ~ Code 'admitting' from "DiagnosisType"
-    and ClaimCommon."diagnosistype-discharge" ~ Code 'discharge' from "DiagnosisType"
-    and ClaimCommon."Principal Diagnosis" ~ Code 'principal' from "DiagnosisType"
-    and ClaimCommon."Admitting Diagnosis" ~ Code 'admitting' from "DiagnosisType"
-    and ClaimCommon."Discharge Diagnosis" ~ Code 'discharge' from "DiagnosisType"
-    and ClaimCommon."Clinical Diagnosis" ~ Code 'clinical' from "DiagnosisType"
-    and ClaimCommon."Differential Diagnosis" ~ Code 'differential' from "DiagnosisType"
-    and ClaimCommon."Laboratory Diagnosis" ~ Code 'laboratory' from "DiagnosisType"
-    and ClaimCommon."Nursing Diagnosis" ~ Code 'nursing' from "DiagnosisType"
-    and ClaimCommon."Prenatal Diagnosis" ~ Code 'prenatal' from "DiagnosisType"
-    and ClaimCommon."Radiology Diagnosis" ~ Code 'radiology' from "DiagnosisType"
-    and ClaimCommon."Remote Diagnosis" ~ Code 'remote' from "DiagnosisType"
-    and ClaimCommon."Retrospective Diagnosis" ~ Code 'retrospective' from "DiagnosisType"
-    and ClaimCommon."Self Diagnosis" ~ Code 'self' from "DiagnosisType"
+  ClaimCommon."diagnosistype-principal" ~ Code 'principal' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."diagnosistype-admitting" ~ Code 'admitting' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."diagnosistype-discharge" ~ Code 'discharge' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Principal Diagnosis" ~ Code 'principal' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Admitting Diagnosis" ~ Code 'admitting' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Discharge Diagnosis" ~ Code 'discharge' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Clinical Diagnosis" ~ Code 'clinical' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Differential Diagnosis" ~ Code 'differential' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Laboratory Diagnosis" ~ Code 'laboratory' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Nursing Diagnosis" ~ Code 'nursing' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Prenatal Diagnosis" ~ Code 'prenatal' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Radiology Diagnosis" ~ Code 'radiology' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Remote Diagnosis" ~ Code 'remote' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Retrospective Diagnosis" ~ Code 'retrospective' from "ExampleDiagnosisTypeCodes"
+    and ClaimCommon."Self Diagnosis" ~ Code 'self' from "ExampleDiagnosisTypeCodes"
 
 define TestProcedureTypeDeclarations:
-  ClaimCommon."proceduretype-primary" ~ Code 'primary' from "ProcedureType"
-    and ClaimCommon."proceduretype-secondary" ~ Code 'secondary' from "ProcedureType"
-    and ClaimCommon."Primary procedure" ~ Code 'primary' from "ProcedureType"
+  ClaimCommon."proceduretype-primary" ~ Code 'primary' from "ExampleProcedureTypeCodes"
+    and ClaimCommon."proceduretype-secondary" ~ Code 'secondary' from "ExampleProcedureTypeCodes"
+    and ClaimCommon."Primary procedure" ~ Code 'primary' from "ExampleProcedureTypeCodes"
 
 define TestPresentOnAdmissionDeclarations:
-  ClaimCommon."POA-Y" ~ Code 'Y' from "POA"
-    and ClaimCommon."POA-N" ~ Code 'N' from "POA"
-    and ClaimCommon."POA-W" ~ Code 'W' from "POA"
-    and ClaimCommon."POA-1" ~ Code '1' from "POA"
-    and ClaimCommon."POA-U" ~ Code 'U' from "POA"
+  ClaimCommon."POA-Y" ~ Code 'Y' from "PresentOnAdmission"
+    and ClaimCommon."POA-N" ~ Code 'N' from "PresentOnAdmission"
+    and ClaimCommon."POA-W" ~ Code 'W' from "PresentOnAdmission"
+    and ClaimCommon."POA-1" ~ Code '1' from "PresentOnAdmission"
+    and ClaimCommon."POA-U" ~ Code 'U' from "PresentOnAdmission"
 
 /*
  * Value sets
  */
 
 define TestPresentOnAdmissionOrClinicallyUndetermined:
-  Code 'Y' from "POA" in ClaimCommon."Present on Admission or Clinically Undetermined"
-    and Code 'W' from "POA" in ClaimCommon."Present on Admission or Clinically Undetermined"
-    and not (Code 'N' from "POA" in ClaimCommon."Present on Admission or Clinically Undetermined")
-    and not (Code 'U' from "POA" in ClaimCommon."Present on Admission or Clinically Undetermined")
+  Code 'Y' from "PresentOnAdmission" in ClaimCommon."Present on Admission or Clinically Undetermined"
+    and Code 'W' from "PresentOnAdmission" in ClaimCommon."Present on Admission or Clinically Undetermined"
+    and not (Code 'N' from "PresentOnAdmission" in ClaimCommon."Present on Admission or Clinically Undetermined")
+    and not (Code 'U' from "PresentOnAdmission" in ClaimCommon."Present on Admission or Clinically Undetermined")
 
 // POA-Y is a member of the value set (see the test above), so the expression is true
 define TestSupportPresentOnAdmissionOrClinicallyUndetermined:
   ClaimCommon."TESTING SUPPORT: Present on Admission or Clinically Undetermined"
 
 /*
+ * Test data
+ * Each case has exactly the claims and explanations of benefit the tests expect, so that a test of a
+ * resource found by its key (in particular one that expects a null result) isn't passing because the
+ * resource is missing.
+ */
+
+define TestCaseData:
+  case "Case"
+    when '01-No-Claims' then
+      not exists "Claims"
+        and not exists "Explanations Of Benefit"
+    when '02-Claims' then
+      "HasClaimKeys"("Claims", {
+        'clm-02-active-institutional', 'clm-02-active-professional', 'clm-02-cancelled', 'clm-02-draft',
+        'clm-02-entered-in-error', 'clm-02-preauthorization', 'clm-02-predetermination'
+      })
+        and not exists "Explanations Of Benefit"
+    when '03-Explanation-Of-Benefit' then
+      not exists "Claims"
+        and "HasExplanationOfBenefitKeys"("Explanations Of Benefit", {
+          'eob-03-active-institutional', 'eob-03-active-professional', 'eob-03-cancelled', 'eob-03-draft',
+          'eob-03-entered-in-error', 'eob-03-preauthorization', 'eob-03-predetermination'
+        })
+    when '04-Claim-Details' then
+      "HasClaimKeys"("Claims", {
+        'clm-04-type-other-system', 'clm-04-type-two-codings', 'clm-04-supporting-info',
+        'clm-04-discharge-status-only', 'clm-04-point-of-origin-only', 'clm-04-category-other-system',
+        'clm-04-no-supporting-info', 'clm-04-details'
+      })
+        and not exists "Explanations Of Benefit"
+    else false
+  end
+
+/*
  * Claim status
+ * Case 02 has seven claims: active institutional (inpatient) and professional claims, cancelled
+ * (institutional, outpatient), draft (professional) and entered-in-error (pharmacy) claims, and an
+ * active oral preauthorization and vision predetermination.
  */
 
 define TestClaimIsActive:
-  "Active Institutional Claim".isActive()
-    and not "Cancelled Claim".isActive()
-    and not "Draft Claim".isActive()
-    and not "Entered In Error Claim".isActive()
-
-define TestClaimIsActiveNoStatus:
-  not "Claim Without Status Or Use".isActive()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-active-institutional').isActive()
+        and not "Find Claim"('clm-02-cancelled').isActive()
+        and not "Find Claim"('clm-02-draft').isActive()
+        and not "Find Claim"('clm-02-entered-in-error').isActive()
+    else true
+  end
 
 define TestClaimActive:
-  "Has Ids"(
-    "All Claims".active(),
-    { 'active-institutional', 'active-professional', 'preauthorization', 'predetermination' }
-  )
+  case "Case"
+    when '01-No-Claims' then not exists "Claims".active()
+    when '02-Claims' then
+      "HasClaimKeys"(
+        "Claims".active(),
+        { 'clm-02-active-institutional', 'clm-02-active-professional', 'clm-02-preauthorization', 'clm-02-predetermination' }
+      )
+    else true
+  end
 
 define TestClaimActiveEmpty:
   not exists (List<FHIR.Claim>{}).active()
 
 define TestClaimIsCancelled:
-  "Cancelled Claim".isCancelled()
-    and not "Active Institutional Claim".isCancelled()
-    and not "Claim Without Status Or Use".isCancelled()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-cancelled').isCancelled()
+        and not "Find Claim"('clm-02-active-institutional').isCancelled()
+    else true
+  end
 
 define TestClaimIsDraft:
-  "Draft Claim".isDraft()
-    and not "Active Institutional Claim".isDraft()
-    and not "Claim Without Status Or Use".isDraft()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-draft').isDraft()
+        and not "Find Claim"('clm-02-active-institutional').isDraft()
+    else true
+  end
 
 define TestClaimIsEnteredInError:
-  "Entered In Error Claim".isEnteredInError()
-    and not "Active Institutional Claim".isEnteredInError()
-    and not "Claim Without Status Or Use".isEnteredInError()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-entered-in-error').isEnteredInError()
+        and not "Find Claim"('clm-02-active-institutional').isEnteredInError()
+    else true
+  end
 
 /*
  * Claim use
  */
 
 define TestClaimIsClaim:
-  "Active Institutional Claim".isClaim()
-    and not "Preauthorization Claim".isClaim()
-    and not "Predetermination Claim".isClaim()
-    and not "Claim Without Status Or Use".isClaim()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-active-institutional').isClaim()
+        and not "Find Claim"('clm-02-preauthorization').isClaim()
+        and not "Find Claim"('clm-02-predetermination').isClaim()
+    else true
+  end
 
 define TestClaimClaims:
-  "Has Ids"(
-    "All Claims".claims(),
-    { 'active-institutional', 'active-professional', 'cancelled', 'draft', 'entered-in-error' }
-  )
+  case "Case"
+    when '01-No-Claims' then not exists "Claims".claims()
+    when '02-Claims' then
+      "HasClaimKeys"(
+        "Claims".claims(),
+        { 'clm-02-active-institutional', 'clm-02-active-professional', 'clm-02-cancelled', 'clm-02-draft', 'clm-02-entered-in-error' }
+      )
+    else true
+  end
 
 define TestClaimIsPreauthorization:
-  "Preauthorization Claim".isPreauthorization()
-    and not "Active Institutional Claim".isPreauthorization()
-    and not "Predetermination Claim".isPreauthorization()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-preauthorization').isPreauthorization()
+        and not "Find Claim"('clm-02-active-institutional').isPreauthorization()
+        and not "Find Claim"('clm-02-predetermination').isPreauthorization()
+    else true
+  end
 
 define TestClaimIsPredetermination:
-  "Predetermination Claim".isPredetermination()
-    and not "Active Institutional Claim".isPredetermination()
-    and not "Preauthorization Claim".isPredetermination()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-predetermination').isPredetermination()
+        and not "Find Claim"('clm-02-active-institutional').isPredetermination()
+        and not "Find Claim"('clm-02-preauthorization').isPredetermination()
+    else true
+  end
 
 /*
  * Claim type
+ * Case 04 has claims with a type coding from another code system, alone and alongside a claim-type coding.
  */
 
 define TestClaimIsInstitutional:
-  "Active Institutional Claim".isInstitutional()
-    and not "Active Professional Claim".isInstitutional()
-    and not "Claim Without Status Or Use".isInstitutional()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-active-institutional').isInstitutional()
+        and not "Find Claim"('clm-02-active-professional').isInstitutional()
+    else true
+  end
 
-define TestClaimIsInstitutionalWrongSystem:
-  not "Test Claim"('wrong-system', 'active', 'claim', Code 'institutional' from "Example Codes", null).isInstitutional()
+define TestClaimIsInstitutionalOtherSystem:
+  case "Case"
+    when '04-Claim-Details' then not "Find Claim"('clm-04-type-other-system').isInstitutional()
+    else true
+  end
 
 // A type is matched by any of its codings
 define TestClaimIsInstitutionalMatchesAnyCoding:
-  (FHIR.Claim {
-    id: Build.id('two-codings'),
-    status: FHIR.ClaimStatus { value: 'active' },
-    use: FHIR.Use { value: 'claim' },
-    type: Build.CodeableConcept(Concept { Code '13' from "Example Codes", Code 'institutional' from "ClaimType" })
-  }).isInstitutional()
+  case "Case"
+    when '04-Claim-Details' then "Find Claim"('clm-04-type-two-codings').isInstitutional()
+    else true
+  end
 
 define TestClaimInstitutional:
-  "Has Ids"("All Claims".institutional(), { 'active-institutional', 'cancelled' })
+  case "Case"
+    when '01-No-Claims' then not exists "Claims".institutional()
+    when '02-Claims' then
+      "HasClaimKeys"("Claims".institutional(), { 'clm-02-active-institutional', 'clm-02-cancelled' })
+    else true
+  end
 
 define TestClaimIsProfessional:
-  "Active Professional Claim".isProfessional()
-    and not "Active Institutional Claim".isProfessional()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-active-professional').isProfessional()
+        and not "Find Claim"('clm-02-active-institutional').isProfessional()
+    else true
+  end
 
 define TestClaimProfessional:
-  "Has Ids"("All Claims".professional(), { 'active-professional', 'draft' })
+  case "Case"
+    when '01-No-Claims' then not exists "Claims".professional()
+    when '02-Claims' then
+      "HasClaimKeys"("Claims".professional(), { 'clm-02-active-professional', 'clm-02-draft' })
+    else true
+  end
 
 define TestClaimIsPharmacy:
-  "Entered In Error Claim".isPharmacy()
-    and not "Active Institutional Claim".isPharmacy()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-entered-in-error').isPharmacy()
+        and not "Find Claim"('clm-02-active-institutional').isPharmacy()
+    else true
+  end
 
 define TestClaimIsOral:
-  "Preauthorization Claim".isOral()
-    and not "Active Institutional Claim".isOral()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-preauthorization').isOral()
+        and not "Find Claim"('clm-02-active-institutional').isOral()
+    else true
+  end
 
 define TestClaimIsVision:
-  "Predetermination Claim".isVision()
-    and not "Active Institutional Claim".isVision()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-predetermination').isVision()
+        and not "Find Claim"('clm-02-active-institutional').isVision()
+    else true
+  end
 
 /*
  * ExplanationOfBenefit status
+ * Case 03 has seven explanations of benefit with the statuses, uses, types and subtypes of the claims
+ * in case 02.
  */
 
 define TestEOBIsActive:
-  "Active Institutional EOB".isActive()
-    and not "Cancelled EOB".isActive()
-    and not "Draft EOB".isActive()
-    and not "Entered In Error EOB".isActive()
-    and not "EOB Without Status Or Use".isActive()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-active-institutional').isActive()
+        and not "Find ExplanationOfBenefit"('eob-03-cancelled').isActive()
+        and not "Find ExplanationOfBenefit"('eob-03-draft').isActive()
+        and not "Find ExplanationOfBenefit"('eob-03-entered-in-error').isActive()
+    else true
+  end
 
 define TestEOBActive:
-  "Has Ids"(
-    "All EOBs".active(),
-    { 'active-institutional', 'active-professional', 'preauthorization', 'predetermination' }
-  )
+  case "Case"
+    when '01-No-Claims' then not exists "Explanations Of Benefit".active()
+    when '03-Explanation-Of-Benefit' then
+      "HasExplanationOfBenefitKeys"(
+        "Explanations Of Benefit".active(),
+        { 'eob-03-active-institutional', 'eob-03-active-professional', 'eob-03-preauthorization', 'eob-03-predetermination' }
+      )
+    else true
+  end
 
 define TestEOBIsCancelled:
-  "Cancelled EOB".isCancelled()
-    and not "Active Institutional EOB".isCancelled()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-cancelled').isCancelled()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isCancelled()
+    else true
+  end
 
 define TestEOBIsDraft:
-  "Draft EOB".isDraft()
-    and not "Active Institutional EOB".isDraft()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-draft').isDraft()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isDraft()
+    else true
+  end
 
 define TestEOBIsEnteredInError:
-  "Entered In Error EOB".isEnteredInError()
-    and not "Active Institutional EOB".isEnteredInError()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-entered-in-error').isEnteredInError()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isEnteredInError()
+    else true
+  end
 
 /*
  * ExplanationOfBenefit use
  */
 
 define TestEOBIsClaim:
-  "Active Institutional EOB".isClaim()
-    and not "Preauthorization EOB".isClaim()
-    and not "Predetermination EOB".isClaim()
-    and not "EOB Without Status Or Use".isClaim()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-active-institutional').isClaim()
+        and not "Find ExplanationOfBenefit"('eob-03-preauthorization').isClaim()
+        and not "Find ExplanationOfBenefit"('eob-03-predetermination').isClaim()
+    else true
+  end
 
 define TestEOBClaims:
-  "Has Ids"(
-    "All EOBs".claims(),
-    { 'active-institutional', 'active-professional', 'cancelled', 'draft', 'entered-in-error' }
-  )
+  case "Case"
+    when '01-No-Claims' then not exists "Explanations Of Benefit".claims()
+    when '03-Explanation-Of-Benefit' then
+      "HasExplanationOfBenefitKeys"(
+        "Explanations Of Benefit".claims(),
+        { 'eob-03-active-institutional', 'eob-03-active-professional', 'eob-03-cancelled', 'eob-03-draft', 'eob-03-entered-in-error' }
+      )
+    else true
+  end
 
 define TestEOBIsPreauthorization:
-  "Preauthorization EOB".isPreauthorization()
-    and not "Active Institutional EOB".isPreauthorization()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-preauthorization').isPreauthorization()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isPreauthorization()
+    else true
+  end
 
 define TestEOBIsPredetermination:
-  "Predetermination EOB".isPredetermination()
-    and not "Active Institutional EOB".isPredetermination()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-predetermination').isPredetermination()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isPredetermination()
+    else true
+  end
 
 /*
  * ExplanationOfBenefit type
  */
 
 define TestEOBIsInstitutional:
-  "Active Institutional EOB".isInstitutional()
-    and not "Active Professional EOB".isInstitutional()
-    and not "EOB Without Status Or Use".isInstitutional()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-active-institutional').isInstitutional()
+        and not "Find ExplanationOfBenefit"('eob-03-active-professional').isInstitutional()
+    else true
+  end
 
 define TestEOBInstitutional:
-  "Has Ids"("All EOBs".institutional(), { 'active-institutional', 'cancelled' })
+  case "Case"
+    when '01-No-Claims' then not exists "Explanations Of Benefit".institutional()
+    when '03-Explanation-Of-Benefit' then
+      "HasExplanationOfBenefitKeys"("Explanations Of Benefit".institutional(), { 'eob-03-active-institutional', 'eob-03-cancelled' })
+    else true
+  end
 
 define TestEOBIsProfessional:
-  "Active Professional EOB".isProfessional()
-    and not "Active Institutional EOB".isProfessional()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-active-professional').isProfessional()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isProfessional()
+    else true
+  end
 
 define TestEOBProfessional:
-  "Has Ids"("All EOBs".professional(), { 'active-professional', 'draft' })
+  case "Case"
+    when '01-No-Claims' then not exists "Explanations Of Benefit".professional()
+    when '03-Explanation-Of-Benefit' then
+      "HasExplanationOfBenefitKeys"("Explanations Of Benefit".professional(), { 'eob-03-active-professional', 'eob-03-draft' })
+    else true
+  end
 
 define TestEOBIsPharmacy:
-  "Entered In Error EOB".isPharmacy()
-    and not "Active Institutional EOB".isPharmacy()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-entered-in-error').isPharmacy()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isPharmacy()
+    else true
+  end
 
 define TestEOBIsOral:
-  "Preauthorization EOB".isOral()
-    and not "Active Institutional EOB".isOral()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-preauthorization').isOral()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isOral()
+    else true
+  end
 
 define TestEOBIsVision:
-  "Predetermination EOB".isVision()
-    and not "Active Institutional EOB".isVision()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-predetermination').isVision()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isVision()
+    else true
+  end
 
 /*
  * Claim supporting information
+ * Case 04 has a claim with admission type, discharge status and point of origin supporting info, claims
+ * with only one of the last two, a claim whose discharge status has the base FHIR category `discharge`
+ * (claiminformationcategory) rather than the CARIN Blue Button one,
+ * and a claim with no supporting info.
  */
 
 define TestDischargeStatus:
-  "Claim With Discharge Status And Point Of Origin".dischargeStatus() ~ Build.CodeableConcept("Discharged Home")
+  case "Case"
+    when '04-Claim-Details' then
+      "Find Claim"('clm-04-supporting-info').dischargeStatus() ~ "NUBCPatientDischargeStatus"('01')
+    else true
+  end
 
 define TestDischargeStatusMissing:
-  "Claim With Supporting Info"({ "Supporting Info"(1, Code 'pointoforigin' from "C4BBSupportingInfoType", "Transfer From Hospital") })
-    .dischargeStatus() is null
+  case "Case"
+    when '04-Claim-Details' then "Find Claim"('clm-04-point-of-origin-only').dischargeStatus() is null
+    else true
+  end
 
 define TestDischargeStatusNoSupportingInfo:
-  "Active Institutional Claim".dischargeStatus() is null
+  case "Case"
+    when '04-Claim-Details' then "Find Claim"('clm-04-no-supporting-info').dischargeStatus() is null
+    else true
+  end
 
-define TestDischargeStatusWrongSystem:
-  "Claim With Supporting Info"({ "Supporting Info"(1, Code 'discharge-status' from "Example Codes", "Discharged Home") })
-    .dischargeStatus() is null
+define TestDischargeStatusOtherSystem:
+  case "Case"
+    when '04-Claim-Details' then "Find Claim"('clm-04-category-other-system').dischargeStatus() is null
+    else true
+  end
 
 define TestPointOfOrigin:
-  "Claim With Discharge Status And Point Of Origin".pointOfOrigin() ~ Build.CodeableConcept("Transfer From Hospital")
+  case "Case"
+    when '04-Claim-Details' then
+      "Find Claim"('clm-04-supporting-info').pointOfOrigin() ~ "NUBCPointOfOrigin"('4')
+    else true
+  end
 
 define TestPointOfOriginMissing:
-  "Claim With Supporting Info"({ "Supporting Info"(1, Code 'discharge-status' from "C4BBSupportingInfoType", "Discharged Home") })
-    .pointOfOrigin() is null
+  case "Case"
+    when '04-Claim-Details' then "Find Claim"('clm-04-discharge-status-only').pointOfOrigin() is null
+    else true
+  end
 
 define TestPointOfOriginNoSupportingInfo:
-  "Active Institutional Claim".pointOfOrigin() is null
+  case "Case"
+    when '04-Claim-Details' then "Find Claim"('clm-04-no-supporting-info').pointOfOrigin() is null
+    else true
+  end
 
 /*
  * Claim diagnosis and procedure type
+ * Case 04's claim `clm-04-details` has diagnoses typed 1 principal, 2 admitting, 3 admitting and
+ * principal, 4 principal from another code system, and 5 with no type; and procedures typed 1 primary,
+ * 2 secondary, and 3 with no type.
  */
 
 define TestIsPrincipalDiagnosis:
-  "Principal Type".isPrincipalDiagnosis()
-    and "Principal And Admitting Types".isPrincipalDiagnosis()
-    and not "Admitting Type".isPrincipalDiagnosis()
+  case "Case"
+    when '04-Claim-Details' then
+      "Diagnosis Type"('clm-04-details', 1).isPrincipalDiagnosis()
+        and "Diagnosis Type"('clm-04-details', 3).isPrincipalDiagnosis()
+        and not "Diagnosis Type"('clm-04-details', 2).isPrincipalDiagnosis()
+    else true
+  end
 
-define TestIsPrincipalDiagnosisWrongSystem:
-  not "Principal Type Wrong System".isPrincipalDiagnosis()
+define TestIsPrincipalDiagnosisOtherSystem:
+  case "Case"
+    when '04-Claim-Details' then not "Diagnosis Type"('clm-04-details', 4).isPrincipalDiagnosis()
+    else true
+  end
 
-define TestIsPrincipalDiagnosisNoTypes:
-  not "No Types".isPrincipalDiagnosis()
+define TestIsPrincipalDiagnosisNoType:
+  case "Case"
+    when '04-Claim-Details' then not "Diagnosis Type"('clm-04-details', 5).isPrincipalDiagnosis()
+    else true
+  end
 
 define TestIsAdmittingDiagnosis:
-  "Admitting Type".isAdmittingDiagnosis()
-    and "Principal And Admitting Types".isAdmittingDiagnosis()
-    and not "Principal Type".isAdmittingDiagnosis()
-    and not "No Types".isAdmittingDiagnosis()
+  case "Case"
+    when '04-Claim-Details' then
+      "Diagnosis Type"('clm-04-details', 2).isAdmittingDiagnosis()
+        and "Diagnosis Type"('clm-04-details', 3).isAdmittingDiagnosis()
+        and not "Diagnosis Type"('clm-04-details', 1).isAdmittingDiagnosis()
+        and not "Diagnosis Type"('clm-04-details', 5).isAdmittingDiagnosis()
+    else true
+  end
 
 define TestIsPrimaryProcedure:
-  "Primary Procedure Type".isPrimaryProcedure()
-    and not "Secondary Procedure Type".isPrimaryProcedure()
-    and not "No Types".isPrimaryProcedure()
+  case "Case"
+    when '04-Claim-Details' then
+      "Procedure Type"('clm-04-details', 1).isPrimaryProcedure()
+        and not "Procedure Type"('clm-04-details', 2).isPrimaryProcedure()
+        and not "Procedure Type"('clm-04-details', 3).isPrimaryProcedure()
+    else true
+  end
 
 define TestIsSecondaryProcedure:
-  "Secondary Procedure Type".isSecondaryProcedure()
-    and not "Primary Procedure Type".isSecondaryProcedure()
-    and not "No Types".isSecondaryProcedure()
+  case "Case"
+    when '04-Claim-Details' then
+      "Procedure Type"('clm-04-details', 2).isSecondaryProcedure()
+        and not "Procedure Type"('clm-04-details', 1).isSecondaryProcedure()
+        and not "Procedure Type"('clm-04-details', 3).isSecondaryProcedure()
+    else true
+  end
 
 /*
  * Institutional claim subtype (US Realm)
  */
 
 define TestClaimIsInpatient:
-  "Active Institutional Claim".isInpatient()
-    and not "Cancelled Claim".isInpatient()
-    and not "Active Professional Claim".isInpatient()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-active-institutional').isInpatient()
+        and not "Find Claim"('clm-02-cancelled').isInpatient()
+        and not "Find Claim"('clm-02-active-professional').isInpatient()
+    else true
+  end
 
 define TestClaimInpatient:
-  "Has Ids"("All Claims".inpatient(), { 'active-institutional' })
+  case "Case"
+    when '01-No-Claims' then not exists "Claims".inpatient()
+    when '02-Claims' then "HasClaimKeys"("Claims".inpatient(), { 'clm-02-active-institutional' })
+    else true
+  end
 
 define TestClaimIsOutpatient:
-  "Cancelled Claim".isOutpatient()
-    and not "Active Institutional Claim".isOutpatient()
-    and not "Active Professional Claim".isOutpatient()
+  case "Case"
+    when '02-Claims' then
+      "Find Claim"('clm-02-cancelled').isOutpatient()
+        and not "Find Claim"('clm-02-active-institutional').isOutpatient()
+        and not "Find Claim"('clm-02-active-professional').isOutpatient()
+    else true
+  end
 
 define TestClaimOutpatient:
-  "Has Ids"("All Claims".outpatient(), { 'cancelled' })
+  case "Case"
+    when '01-No-Claims' then not exists "Claims".outpatient()
+    when '02-Claims' then "HasClaimKeys"("Claims".outpatient(), { 'clm-02-cancelled' })
+    else true
+  end
 
 define TestEOBIsInpatient:
-  "Active Institutional EOB".isInpatient()
-    and not "Cancelled EOB".isInpatient()
-    and not "Active Professional EOB".isInpatient()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-active-institutional').isInpatient()
+        and not "Find ExplanationOfBenefit"('eob-03-cancelled').isInpatient()
+        and not "Find ExplanationOfBenefit"('eob-03-active-professional').isInpatient()
+    else true
+  end
 
 define TestEOBInpatient:
-  "Has Ids"("All EOBs".inpatient(), { 'active-institutional' })
+  case "Case"
+    when '01-No-Claims' then not exists "Explanations Of Benefit".inpatient()
+    when '03-Explanation-Of-Benefit' then
+      "HasExplanationOfBenefitKeys"("Explanations Of Benefit".inpatient(), { 'eob-03-active-institutional' })
+    else true
+  end
 
 define TestEOBIsOutpatient:
-  "Cancelled EOB".isOutpatient()
-    and not "Active Institutional EOB".isOutpatient()
+  case "Case"
+    when '03-Explanation-Of-Benefit' then
+      "Find ExplanationOfBenefit"('eob-03-cancelled').isOutpatient()
+        and not "Find ExplanationOfBenefit"('eob-03-active-institutional').isOutpatient()
+    else true
+  end
 
 define TestEOBOutpatient:
-  "Has Ids"("All EOBs".outpatient(), { 'cancelled' })
+  case "Case"
+    when '01-No-Claims' then not exists "Explanations Of Benefit".outpatient()
+    when '03-Explanation-Of-Benefit' then
+      "HasExplanationOfBenefitKeys"("Explanations Of Benefit".outpatient(), { 'eob-03-cancelled' })
+    else true
+  end
 
 /*
  * toServicedInterval
+ * Case 04's claim `clm-04-details` has items serviced 1 on the date 2024-03-01, 2 over the period
+ * 2024-03-01T08:00Z to 2024-03-05T10:00Z, 3 over a period from 2024-03-01T08:00Z with no end, and 4 with
+ * no serviced element.
  */
 
 // A serviced date is a day-precision interval of DateTime
 define TestToServicedIntervalDate:
-  Build.date(@2024-03-01).toServicedInterval() = Interval[ToDateTime(@2024-03-01), ToDateTime(@2024-03-01)]
+  case "Case"
+    when '04-Claim-Details' then
+      "Item Serviced"('clm-04-details', 1).toServicedInterval() = Interval[ToDateTime(@2024-03-01), ToDateTime(@2024-03-01)]
+    else true
+  end
 
 // The date is converted with the timezone offset of the evaluation, so the boundaries are kept at least a
 // day clear of it in any timezone
 define TestToServicedIntervalDateDuringDay:
-  Build.date(@2024-03-01).toServicedInterval() during Interval[@2024-02-28T00:00:00.000Z, @2024-03-03T00:00:00.000Z]
+  case "Case"
+    when '04-Claim-Details' then
+      "Item Serviced"('clm-04-details', 1).toServicedInterval() during Interval[@2024-02-28T00:00:00.000Z, @2024-03-03T00:00:00.000Z]
+    else true
+  end
 
 // A boundary with a time on the same day as the date can't be compared at day precision, so whether the
 // date is during the interval is unknown. 2024-03-01T12:00Z is on 2024-03-01 in every timezone.
 define TestToServicedIntervalDateDuringSameDayBoundary:
-  (Build.date(@2024-03-01).toServicedInterval() during Interval[@2024-03-01T12:00:00.000Z, @2024-03-03T00:00:00.000Z]) is null
+  case "Case"
+    when '04-Claim-Details' then
+      ("Item Serviced"('clm-04-details', 1).toServicedInterval() during Interval[@2024-03-01T12:00:00.000Z, @2024-03-03T00:00:00.000Z]) is null
+    else true
+  end
 
 define TestToServicedIntervalPeriod:
-  Build.Period(Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]).toServicedInterval()
-    = Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]
+  case "Case"
+    when '04-Claim-Details' then
+      "Item Serviced"('clm-04-details', 2).toServicedInterval() = Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]
+    else true
+  end
 
 define TestToServicedIntervalPeriodNoEnd:
-  start of Build.Period(Interval[@2024-03-01T08:00:00.000Z, null as DateTime]).toServicedInterval() = @2024-03-01T08:00:00.000Z
-    and Build.Period(Interval[@2024-03-01T08:00:00.000Z, null as DateTime]).toServicedInterval().high is null
+  case "Case"
+    when '04-Claim-Details' then
+      start of "Item Serviced"('clm-04-details', 3).toServicedInterval() = @2024-03-01T08:00:00.000Z
+        and "Item Serviced"('clm-04-details', 3).toServicedInterval().high is null
+    else true
+  end
 
 define TestToServicedIntervalNull:
-  (null as Choice<FHIR.date, FHIR.Period>).toServicedInterval() is null
+  case "Case"
+    when '04-Claim-Details' then "Item Serviced"('clm-04-details', 4).toServicedInterval() is null
+    else true
+  end
 
 /*
- * Profiles
- *
- * Invariants: the FHIR-typed functions resolve for US Quality Core claims, and agree with the elements
- * they test.
+ * Invariants: these hold for whatever claims are loaded
  */
 
-define TestProfileClaimStatus:
-  AllTrue([USQualityCore.Claim] C return C.isActive() implies C.status = 'active')
-    and Count(([USQualityCore.Claim]).active()) = Count([USQualityCore.Claim] C where C.status = 'active')
+define TestClaimStatusInvariant:
+  AllTrue("Claims" C return C.isActive() implies C.status = 'active')
+    and Count("Claims".active()) = Count("Claims" C where C.status = 'active')
 
-define TestProfileClaimUse:
-  AllTrue([USQualityCore.Claim] C return C.isClaim() implies C.use = 'claim')
-    and Count(([USQualityCore.Claim]).claims()) = Count([USQualityCore.Claim] C where C.use = 'claim')
+define TestClaimUseInvariant:
+  AllTrue("Claims" C return C.isClaim() implies C.use = 'claim')
+    and Count("Claims".claims()) = Count("Claims" C where C.use = 'claim')
 
-define TestProfileClaimType:
-  AllTrue([USQualityCore.Claim] C return not (C.isInstitutional() and C.isProfessional()))
-    and AllTrue([USQualityCore.Claim] C return not (C.isInpatient() and C.isOutpatient()))
+define TestClaimTypeInvariant:
+  AllTrue("Claims" C return not (C.isInstitutional() and C.isProfessional()))
+    and AllTrue("Claims" C return not (C.isInpatient() and C.isOutpatient()))
 
 /*
  * Combined result
@@ -599,7 +825,8 @@ define TestProfileClaimType:
 // measure. It uses `and` rather than AllTrue(), which ignores nulls, so that a null test fails it.
 // It must list each Test define; .claude/skills/cql/check_results.py checks this.
 define _Passed:
-  TestClaimStatusDeclarations
+  TestCaseData
+    and TestClaimStatusDeclarations
     and TestExplanationOfBenefitStatusDeclarations
     and TestUseDeclarations
     and TestTypeDeclarations
@@ -612,7 +839,6 @@ define _Passed:
     and TestPresentOnAdmissionOrClinicallyUndetermined
     and TestSupportPresentOnAdmissionOrClinicallyUndetermined
     and TestClaimIsActive
-    and TestClaimIsActiveNoStatus
     and TestClaimActive
     and TestClaimActiveEmpty
     and TestClaimIsCancelled
@@ -623,7 +849,7 @@ define _Passed:
     and TestClaimIsPreauthorization
     and TestClaimIsPredetermination
     and TestClaimIsInstitutional
-    and TestClaimIsInstitutionalWrongSystem
+    and TestClaimIsInstitutionalOtherSystem
     and TestClaimIsInstitutionalMatchesAnyCoding
     and TestClaimInstitutional
     and TestClaimIsProfessional
@@ -650,13 +876,13 @@ define _Passed:
     and TestDischargeStatus
     and TestDischargeStatusMissing
     and TestDischargeStatusNoSupportingInfo
-    and TestDischargeStatusWrongSystem
+    and TestDischargeStatusOtherSystem
     and TestPointOfOrigin
     and TestPointOfOriginMissing
     and TestPointOfOriginNoSupportingInfo
     and TestIsPrincipalDiagnosis
-    and TestIsPrincipalDiagnosisWrongSystem
-    and TestIsPrincipalDiagnosisNoTypes
+    and TestIsPrincipalDiagnosisOtherSystem
+    and TestIsPrincipalDiagnosisNoType
     and TestIsAdmittingDiagnosis
     and TestIsPrimaryProcedure
     and TestIsSecondaryProcedure
@@ -674,6 +900,6 @@ define _Passed:
     and TestToServicedIntervalPeriod
     and TestToServicedIntervalPeriodNoEnd
     and TestToServicedIntervalNull
-    and TestProfileClaimStatus
-    and TestProfileClaimUse
-    and TestProfileClaimType
+    and TestClaimStatusInvariant
+    and TestClaimUseInvariant
+    and TestClaimTypeInvariant

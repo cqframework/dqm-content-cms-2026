@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationrequest-identifiers",
       "value": "mr-04-march-1"
     }
   ],
@@ -26,5 +26,8 @@
   "subject": {
     "reference": "Patient/cba06702-46a6-4cc0-9d03-2bda23229a96"
   },
-  "authoredOn": "2026-03-01T12:00:00.000+00:00"
+  "authoredOn": "2026-03-01T12:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/pr-04-prescriber"
+  }
 }

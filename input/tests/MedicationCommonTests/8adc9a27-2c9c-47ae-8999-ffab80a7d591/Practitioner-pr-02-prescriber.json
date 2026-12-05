@@ -1,0 +1,27 @@
+{
+  "resourceType": "Practitioner",
+  "id": "pr-02-prescriber",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/practitioner-identifiers",
+      "value": "pr-02-prescriber"
+    },
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+    }
+  ],
+  "name": [
+    {
+      "family": "Prescriber",
+      "given": [
+        "Test"
+      ]
+    }
+  ]
+}

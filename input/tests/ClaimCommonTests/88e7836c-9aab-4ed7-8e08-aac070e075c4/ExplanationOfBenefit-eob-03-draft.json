@@ -1,0 +1,48 @@
+{
+  "resourceType": "ExplanationOfBenefit",
+  "id": "eob-03-draft",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ExplanationOfBenefit"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/explanationofbenefit-identifiers",
+      "value": "eob-03-draft"
+    }
+  ],
+  "status": "draft",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "professional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/88e7836c-9aab-4ed7-8e08-aac070e075c4"
+  },
+  "billablePeriod": {
+    "start": "2024-07-01T08:00:00.000Z",
+    "end": "2024-07-03T10:00:00.000Z"
+  },
+  "created": "2024-07-10",
+  "insurer": {
+    "reference": "Organization/org-03-payer"
+  },
+  "provider": {
+    "reference": "Organization/org-03-provider"
+  },
+  "outcome": "complete",
+  "insurance": [
+    {
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/cov-03"
+      }
+    }
+  ]
+}

@@ -7,11 +7,11 @@ name**); results are written to
 
 MADiE expects patient ids to be GUIDs, so each case is identified by its **label**, kept in the
 Patient's given name. Every resource, the Patient included, has a readable **key** in an identifier
-with the system `http://example.org/fhir/identifiers` (the label for the Patient, the resource's id
-otherwise), because MADiE replaces ids that aren't GUIDs on import. MedicationElements copies
-`identifier`, so the tests find each element by the key of the resource it was built from.
-Each case also has a test case `MeasureReport` with its description and the Cohort group
-(`Group_1` / `InitialPopulation_1`, count 1).
+with the system `http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type
+in lowercase, e.g. `medicationrequest`) (the label for the Patient, the resource's id otherwise),
+because MADiE replaces ids that aren't GUIDs on import. MedicationElements copies `identifier`, so the
+tests find each element by the key of the resource it was built from. Each case also has a test case
+`MeasureReport` with its description and the Cohort group (`Group_1` / `InitialPopulation_1`, count 1).
 
 To check a run:
 

@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationrequest-identifiers",
       "value": "mr-01-completed"
     }
   ],
@@ -26,5 +26,8 @@
   "subject": {
     "reference": "Patient/9294f0b2-0626-41fd-84b3-39f59ac85304"
   },
-  "authoredOn": "2026-03-01T12:00:00.000+00:00"
+  "authoredOn": "2026-03-01T12:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/pr-01-prescriber"
+  }
 }

@@ -16,8 +16,9 @@ silently; `.claude/skills/cql/check_results.py` checks the names against the cas
 
 MADiE also replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use
 resource ids. Each resource has a readable key (e.g. `inp-01`) in an identifier with the system
-`http://example.org/fhir/identifiers`, and the tests find resources, and check which resources a
-result holds, by that key (`"EncounterKey"`, `"LocationKey"`, `"Find"`).
+`http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase,
+e.g. `medicationrequest`), and the tests find resources, and check which resources a result holds, by
+that key (`"EncounterKey"`, `"LocationKey"`, `"Find"`).
 
 The retrieves and the visit functions need the CQMConcepts value set expansions, and the test data uses
 codes that are members of them.
@@ -25,7 +26,7 @@ codes that are members of them.
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElementsTests.cql
 
-NOTE: This is in the process of being established as the measure CQMConceptsTests in MADiE:
+NOTE: This is in the process of being established as the measure CQMElementsTests in MADiE:
 https://madie.cms.gov/measures/6ad7eeae1fbcbfc8d7e0c8de/edit/details/
 */
 library CQMElementsTests version '0.5.000'
@@ -56,9 +57,11 @@ define "Case": FHIRHelpers.ToString(First(Patient.name.given))
 
 define "Patient Reference": 'Patient/' + FHIRHelpers.ToString(Patient.id)
 
-// Resources are identified by a readable key (e.g. `inp-01`) in an identifier with this system, not by
-// their ids: MADiE replaces resource ids that aren't GUIDs with new GUIDs on import
-define "Key System": 'http://example.org/fhir/identifiers'
+// Resources are identified by a readable key (e.g. `inp-01`) in an identifier, not by their ids:
+// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
+// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.
+define function "Key System"(resourceType String):
+  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'
 
 // The key functions are separate for each resource type, rather than one function over FHIR.Resource
 // with `is` / `as`, and are not overloads of one name: the MADiE engine resolves neither `is` nor
@@ -66,14 +69,14 @@ define "Key System": 'http://example.org/fhir/identifiers'
 define function "EncounterKey"(encounter FHIR.Encounter):
   singleton from (
     encounter.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('Encounter')
       return I.value.value
   )
 
 define function "LocationKey"(location FHIR.Location):
   singleton from (
     location.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('Location')
       return I.value.value
   )
 
@@ -294,6 +297,10 @@ define TestNormalizeEncountersFlattensLocations:
     when '01-ED-Observation-Inpatient' then
       (("Find Normalized"('inp-01').location) L return all "ResolveKey"(L.location))
         = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }
+    // The surgery has no location element, and is skipped rather than contributing a null
+    when '03-Surgery-Inpatient' then
+      (("Find Normalized"('inp-03').location) L return all "ResolveKey"(L.location))
+        = { 'ward-03' }
     else true
   end
 
@@ -424,8 +431,9 @@ define TestHospitalizationLocations:
     when '01-ED-Observation-Inpatient' then
       (("Inpatient Hospitalization".hospitalizationLocations()) L return all "ResolveKey"(L.location))
         = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }
+    // The surgery has no location element, and is skipped rather than contributing a null
     when '03-Surgery-Inpatient' then
-      (("Inpatient Hospitalization".hospitalizationLocations()) L return "ResolveKey"(L.location))
+      (("Inpatient Hospitalization".hospitalizationLocations()) L return all "ResolveKey"(L.location))
         = { 'ward-03' }
     else true
   end

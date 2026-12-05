@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationrequest-identifiers",
       "value": "mr-08-not-requested"
     }
   ],
@@ -28,6 +28,9 @@
   },
   "doNotPerform": true,
   "authoredOn": "2026-03-01T12:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/pr-08-prescriber"
+  },
   "reasonCode": [
     {
       "coding": [

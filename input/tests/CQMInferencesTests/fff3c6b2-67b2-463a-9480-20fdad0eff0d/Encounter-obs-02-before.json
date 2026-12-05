@@ -1,0 +1,39 @@
+{
+  "resourceType": "Encounter",
+  "id": "obs-02-before",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/encounter-identifiers",
+      "value": "obs-02-before"
+    }
+  ],
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "OBSENC",
+    "display": "observation encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "448951000124107",
+          "display": "Admission to observation unit (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/fff3c6b2-67b2-463a-9480-20fdad0eff0d"
+  },
+  "period": {
+    "start": "2025-08-03T08:00:00.000Z",
+    "end": "2025-08-03T12:00:00.000Z"
+  }
+}

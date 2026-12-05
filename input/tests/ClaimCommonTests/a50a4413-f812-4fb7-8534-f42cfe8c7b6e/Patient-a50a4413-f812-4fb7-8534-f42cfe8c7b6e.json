@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "a50a4413-f812-4fb7-8534-f42cfe8c7b6e",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "02-Claims"
+    }
+  ],
+  "name": [
+    {
+      "family": "ClaimCommonTests",
+      "given": [
+        "02-Claims"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

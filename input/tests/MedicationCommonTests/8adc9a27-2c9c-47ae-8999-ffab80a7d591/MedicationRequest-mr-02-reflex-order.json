@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationrequest-identifiers",
       "value": "mr-02-reflex-order"
     }
   ],
@@ -26,5 +26,8 @@
   "subject": {
     "reference": "Patient/8adc9a27-2c9c-47ae-8999-ffab80a7d591"
   },
-  "authoredOn": "2026-03-01T12:00:00.000+00:00"
+  "authoredOn": "2026-03-01T12:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/pr-02-prescriber"
+  }
 }

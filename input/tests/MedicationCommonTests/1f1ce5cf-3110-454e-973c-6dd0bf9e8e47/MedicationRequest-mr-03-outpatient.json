@@ -8,7 +8,7 @@
   },
   "identifier": [
     {
-      "system": "http://example.org/fhir/identifiers",
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationrequest-identifiers",
       "value": "mr-03-outpatient"
     }
   ],
@@ -27,6 +27,9 @@
     "reference": "Patient/1f1ce5cf-3110-454e-973c-6dd0bf9e8e47"
   },
   "authoredOn": "2026-03-01T12:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/pr-03-prescriber"
+  },
   "category": [
     {
       "coding": [

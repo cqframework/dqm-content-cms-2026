@@ -17,8 +17,9 @@ own case.
 
 MADiE replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use resource
 ids. Each resource has a readable key (e.g. `mr-01-active`) in an identifier with the system
-`http://example.org/fhir/identifiers`, and the tests find resources, and compare the results of the
-list functions, by key.
+`http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase,
+e.g. `medicationrequest`), and the tests find resources, and compare the results of the list functions,
+by key.
 
 The status and intent functions compare only the code value of the element. The category functions
 compare codings, so the category tests pass codes declared in this library rather than the
@@ -32,7 +33,7 @@ intent is not tested: both elements are required.
 NOTE: This is in the process of being established as the measure MedicationCommonTests in MADiE:
 https://madie.cms.gov/measures/6ad8cdd11fbcbfc8d7e0c9bd/edit/details/
 */
-library MedicationCommonTests version '0.2.000'
+library MedicationCommonTests version '0.0.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -43,10 +44,10 @@ include MedicationCommon version '0.2.000'
 
 codesystem "MedicationRequestStatus": 'http://hl7.org/fhir/CodeSystem/medicationrequest-status'
 codesystem "MedicationRequestIntent": 'http://hl7.org/fhir/CodeSystem/medicationrequest-intent'
-codesystem "MedicationAdministrationStatus": 'http://terminology.hl7.org/CodeSystem/medication-admin-status'
-codesystem "MedicationDispenseStatus": 'http://terminology.hl7.org/CodeSystem/medicationdispense-status'
+codesystem "MedicationAdministrationStatusCodes": 'http://terminology.hl7.org/CodeSystem/medication-admin-status'
+codesystem "MedicationDispenseStatusCodes": 'http://terminology.hl7.org/CodeSystem/medicationdispense-status'
 codesystem "MedicationRequestCategory": 'http://terminology.hl7.org/CodeSystem/medicationrequest-category'
-codesystem "MedicationAdministrationCategory": 'http://terminology.hl7.org/CodeSystem/medication-admin-category'
+codesystem "MedicationAdministrationCategoryCodes": 'http://terminology.hl7.org/CodeSystem/medication-admin-category'
 
 context Patient
 
@@ -58,9 +59,11 @@ context Patient
 // the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.
 define "Case": FHIRHelpers.ToString(First(Patient.name.given))
 
-// Resources are identified by a readable key (e.g. `mr-01-active`) in an identifier with this system,
-// not by their ids: MADiE replaces resource ids that aren't GUIDs with new GUIDs on import
-define "Key System": 'http://example.org/fhir/identifiers'
+// Resources are identified by a readable key (e.g. `mr-01-active`) in an identifier, not by their ids:
+// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
+// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.
+define function "Key System"(resourceType String):
+  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'
 
 // The key functions are separate for each resource type, rather than one function over FHIR.Resource
 // with `is` / `as`, and are not overloads of one name: the MADiE engine resolves neither `is` nor
@@ -68,21 +71,21 @@ define "Key System": 'http://example.org/fhir/identifiers'
 define function "MedicationRequestKey"(request FHIR.MedicationRequest):
   singleton from (
     request.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('MedicationRequest')
       return I.value.value
   )
 
 define function "MedicationAdministrationKey"(administration FHIR.MedicationAdministration):
   singleton from (
     administration.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('MedicationAdministration')
       return I.value.value
   )
 
 define function "MedicationDispenseKey"(dispense FHIR.MedicationDispense):
   singleton from (
     dispense.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('MedicationDispense')
       return I.value.value
   )
 
@@ -107,6 +110,13 @@ define "Requests": [USQualityCore.MedicationRequest]
 define "Administrations": [USQualityCore.MedicationAdministration]
 define "Dispenses": [USQualityCore.MedicationDispense]
 
+// The negation profiles are disjoint from the positive ones over the base resources: the positive
+// profiles exclude the negation statuses (not-done, declined) and MedicationRequest excludes
+// doNotPerform true, and a retrieve returns only resources tagged with its profile. So a not-done
+// administration or declined dispense is only found through these retrieves.
+define "Administrations Not Done": [USQualityCore.MedicationAdministrationNotDone]
+define "Dispenses Declined": [USQualityCore.MedicationDispenseDeclined]
+
 // The retrieved resource with the given key. A key that isn't in the case gives null, so an assertion
 // on it is null and fails.
 define function "Request"(key String):
@@ -123,8 +133,8 @@ define "Request Inpatient": Code 'inpatient' from "MedicationRequestCategory"
 define "Request Outpatient": Code 'outpatient' from "MedicationRequestCategory"
 define "Request Community": Code 'community' from "MedicationRequestCategory"
 define "Request Discharge": Code 'discharge' from "MedicationRequestCategory"
-define "Administration Inpatient": Code 'inpatient' from "MedicationAdministrationCategory"
-define "Administration Community": Code 'community' from "MedicationAdministrationCategory"
+define "Administration Inpatient": Code 'inpatient' from "MedicationAdministrationCategoryCodes"
+define "Administration Community": Code 'community' from "MedicationAdministrationCategoryCodes"
 
 /*
  * Code declarations
@@ -157,29 +167,29 @@ define TestMedicationRequestCategoryDeclarations:
     and MedicationCommon."medicationrequest-discharge" ~ Code 'discharge' from "MedicationRequestCategory"
 
 define TestMedicationAdministrationCategoryDeclarations:
-  MedicationCommon."medicationadministration-inpatient" ~ Code 'inpatient' from "MedicationAdministrationCategory"
-    and MedicationCommon."medicationadministration-outpatient" ~ Code 'outpatient' from "MedicationAdministrationCategory"
-    and MedicationCommon."medicationadministration-community" ~ Code 'community' from "MedicationAdministrationCategory"
+  MedicationCommon."medicationadministration-inpatient" ~ Code 'inpatient' from "MedicationAdministrationCategoryCodes"
+    and MedicationCommon."medicationadministration-outpatient" ~ Code 'outpatient' from "MedicationAdministrationCategoryCodes"
+    and MedicationCommon."medicationadministration-community" ~ Code 'community' from "MedicationAdministrationCategoryCodes"
 
 define TestMedicationAdministrationStatusDeclarations:
-  MedicationCommon."medicationadministration-in-progress" ~ Code 'in-progress' from "MedicationAdministrationStatus"
-    and MedicationCommon."medicationadministration-not-done" ~ Code 'not-done' from "MedicationAdministrationStatus"
-    and MedicationCommon."medicationadministration-on-hold" ~ Code 'on-hold' from "MedicationAdministrationStatus"
-    and MedicationCommon."medicationadministration-completed" ~ Code 'completed' from "MedicationAdministrationStatus"
-    and MedicationCommon."medicationadministration-entered-in-error" ~ Code 'entered-in-error' from "MedicationAdministrationStatus"
-    and MedicationCommon."medicationadministration-stopped" ~ Code 'stopped' from "MedicationAdministrationStatus"
-    and MedicationCommon."medicationadministration-unknown" ~ Code 'unknown' from "MedicationAdministrationStatus"
+  MedicationCommon."medicationadministration-in-progress" ~ Code 'in-progress' from "MedicationAdministrationStatusCodes"
+    and MedicationCommon."medicationadministration-not-done" ~ Code 'not-done' from "MedicationAdministrationStatusCodes"
+    and MedicationCommon."medicationadministration-on-hold" ~ Code 'on-hold' from "MedicationAdministrationStatusCodes"
+    and MedicationCommon."medicationadministration-completed" ~ Code 'completed' from "MedicationAdministrationStatusCodes"
+    and MedicationCommon."medicationadministration-entered-in-error" ~ Code 'entered-in-error' from "MedicationAdministrationStatusCodes"
+    and MedicationCommon."medicationadministration-stopped" ~ Code 'stopped' from "MedicationAdministrationStatusCodes"
+    and MedicationCommon."medicationadministration-unknown" ~ Code 'unknown' from "MedicationAdministrationStatusCodes"
 
 define TestMedicationDispenseStatusDeclarations:
-  MedicationCommon."medicationdispense-preparation" ~ Code 'preparation' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-in-progress" ~ Code 'in-progress' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-cancelled" ~ Code 'cancelled' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-on-hold" ~ Code 'on-hold' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-completed" ~ Code 'completed' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-entered-in-error" ~ Code 'entered-in-error' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-stopped" ~ Code 'stopped' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-declined" ~ Code 'declined' from "MedicationDispenseStatus"
-    and MedicationCommon."medicationdispense-unknown" ~ Code 'unknown' from "MedicationDispenseStatus"
+  MedicationCommon."medicationdispense-preparation" ~ Code 'preparation' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-in-progress" ~ Code 'in-progress' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-cancelled" ~ Code 'cancelled' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-on-hold" ~ Code 'on-hold' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-completed" ~ Code 'completed' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-entered-in-error" ~ Code 'entered-in-error' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-stopped" ~ Code 'stopped' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-declined" ~ Code 'declined' from "MedicationDispenseStatusCodes"
+    and MedicationCommon."medicationdispense-unknown" ~ Code 'unknown' from "MedicationDispenseStatusCodes"
 
 /*
  * MedicationRequest status
@@ -567,7 +577,7 @@ define TestMedicationAdministrationIsStopped:
 define TestMedicationAdministrationIsNotDone:
   case "Case"
     when '05-Administration-Status' then
-      "Administration"('ma-05-not-done').isNotDone()
+      "SameKeys"("Administration Keys"("Administrations Not Done" MA where MA.isNotDone()), { 'ma-05-not-done' })
         and not "Administration"('ma-05-completed').isNotDone()
     else true
   end
@@ -588,7 +598,7 @@ define TestMedicationAdministrationStatusPredicatesExclusive:
         and "SameKeys"("Administration Keys"("Administrations" MA where MA.isInProgress()), { 'ma-05-in-progress' })
         and "SameKeys"("Administration Keys"("Administrations" MA where MA.isOnHold()), { 'ma-05-on-hold' })
         and "SameKeys"("Administration Keys"("Administrations" MA where MA.isStopped()), { 'ma-05-stopped' })
-        and "SameKeys"("Administration Keys"("Administrations" MA where MA.isNotDone()), { 'ma-05-not-done' })
+        and not exists ("Administrations" MA where MA.isNotDone())
         and "SameKeys"("Administration Keys"("Administrations" MA where MA.isEnteredInError()), { 'ma-05-entered-in-error' })
     else true
   end
@@ -752,7 +762,7 @@ define TestMedicationDispenseIsStopped:
 define TestMedicationDispenseIsDeclined:
   case "Case"
     when '07-Dispense-Status' then
-      "Dispense"('md-07-declined').isDeclined()
+      "SameKeys"("Dispense Keys"("Dispenses Declined" MD where MD.isDeclined()), { 'md-07-declined' })
         and not "Dispense"('md-07-cancelled').isDeclined()
     else true
   end
@@ -786,7 +796,7 @@ define TestMedicationDispenseStatusPredicatesExclusive:
         and "SameKeys"("Dispense Keys"("Dispenses" MD where MD.isOnHold()), { 'md-07-on-hold' })
         and "SameKeys"("Dispense Keys"("Dispenses" MD where MD.isCancelled()), { 'md-07-cancelled' })
         and "SameKeys"("Dispense Keys"("Dispenses" MD where MD.isStopped()), { 'md-07-stopped' })
-        and "SameKeys"("Dispense Keys"("Dispenses" MD where MD.isDeclined()), { 'md-07-declined' })
+        and not exists ("Dispenses" MD where MD.isDeclined())
         and "SameKeys"("Dispense Keys"("Dispenses" MD where MD.isEnteredInError()), { 'md-07-entered-in-error' })
     else true
   end
@@ -804,6 +814,7 @@ define TestProfileMedicationNotRequested:
       "SameKeys"("Request Keys"([USQualityCore.MedicationNotRequested]), { 'mr-08-not-requested' })
         and "SameKeys"("Request Keys"(([USQualityCore.MedicationNotRequested]).completed()), { 'mr-08-not-requested' })
         and not exists ([USQualityCore.MedicationNotRequested]).active()
+        and not exists "Requests"
     when '09-No-Medications' then not exists [USQualityCore.MedicationNotRequested]
     else true
   end
@@ -813,6 +824,7 @@ define TestProfileMedicationAdministrationNotDone:
     when '08-Negation-Profiles' then
       "SameKeys"("Administration Keys"([USQualityCore.MedicationAdministrationNotDone] MA where MA.isNotDone()), { 'ma-08-not-done' })
         and not exists ([USQualityCore.MedicationAdministrationNotDone]).completed()
+        and not exists "Administrations"
     when '09-No-Medications' then not exists [USQualityCore.MedicationAdministrationNotDone]
     else true
   end
@@ -822,6 +834,7 @@ define TestProfileMedicationDispenseDeclined:
     when '08-Negation-Profiles' then
       "SameKeys"("Dispense Keys"([USQualityCore.MedicationDispenseDeclined] MD where MD.isDeclined()), { 'md-08-declined' })
         and not exists ([USQualityCore.MedicationDispenseDeclined]).completed()
+        and not exists "Dispenses"
     when '09-No-Medications' then not exists [USQualityCore.MedicationDispenseDeclined]
     else true
   end

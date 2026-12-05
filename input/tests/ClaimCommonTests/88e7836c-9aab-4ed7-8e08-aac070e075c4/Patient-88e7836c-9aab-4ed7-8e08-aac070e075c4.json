@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "88e7836c-9aab-4ed7-8e08-aac070e075c4",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "03-Explanation-Of-Benefit"
+    }
+  ],
+  "name": [
+    {
+      "family": "ClaimCommonTests",
+      "given": [
+        "03-Explanation-Of-Benefit"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

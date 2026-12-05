@@ -16,8 +16,9 @@ silently; `.claude/skills/cql/check_results.py` checks the names against the cas
 
 MADiE also replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use
 resource ids. Each retrieved resource has a readable key (e.g. `mr-01-code`) in an identifier with the
-system `http://example.org/fhir/identifiers`. MedicationElements copies `identifier`, so each element is
-found by the same key as the resource it was built from (`"Request Element"`, ...).
+system `http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in
+lowercase, e.g. `medicationrequest`). MedicationElements copies `identifier`, so each element is found
+by the same key as the resource it was built from (`"Request Element"`, ...).
 
 Each element definition is tested for:
 * one element per retrieved resource (invariant),
@@ -68,9 +69,11 @@ define "Case": FHIRHelpers.ToString(First(Patient.name.given))
 
 define "Patient Reference": 'Patient/' + FHIRHelpers.ToString(Patient.id)
 
-// Resources are identified by a readable key (e.g. `mr-01-code`) in an identifier with this system, not by
-// their ids: MADiE replaces resource ids that aren't GUIDs with new GUIDs on import
-define "Key System": 'http://example.org/fhir/identifiers'
+// Resources are identified by a readable key (e.g. `mr-01-code`) in an identifier, not by their ids:
+// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
+// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.
+define function "Key System"(resourceType String):
+  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'
 
 // The key functions are separate for each resource type, rather than one function over FHIR.Resource
 // with `is` / `as`, and are not overloads of one name: the MADiE engine resolves neither `is` nor
@@ -78,28 +81,28 @@ define "Key System": 'http://example.org/fhir/identifiers'
 define function "MedicationRequestKey"(request FHIR.MedicationRequest):
   singleton from (
     request.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('MedicationRequest')
       return I.value.value
   )
 
 define function "MedicationDispenseKey"(dispense FHIR.MedicationDispense):
   singleton from (
     dispense.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('MedicationDispense')
       return I.value.value
   )
 
 define function "MedicationAdministrationKey"(administration FHIR.MedicationAdministration):
   singleton from (
     administration.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('MedicationAdministration')
       return I.value.value
   )
 
 define function "MedicationKey"(medication FHIR.Medication):
   singleton from (
     medication.identifier I
-      where I.system = "Key System"
+      where I.system = "Key System"('Medication')
       return I.value.value
   )
 
