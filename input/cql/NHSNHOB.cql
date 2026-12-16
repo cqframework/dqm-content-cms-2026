@@ -1,7 +1,10 @@
 /*
 Draft CQL representation of Hospital Onset Bacteremia and Fungemia Surveillance Measure
+
+This measure is in development, the draft is available in MADiE:
+https://madie.cms.gov/measures/6aebe4b2d1505ab04b034482/edit/details/
 */
-library HOB
+library NHSNHOB version '0.1.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -10,9 +13,9 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 
-include CQMConcepts version '0.5.000' called CQMConcepts
-include CQMElements version '0.5.000' called CQMElements
-include HOBOrganismTaxonomy version '0.3.000'
+include CQMConcepts version '0.6.000-draft' called CQMConcepts
+include CQMElements version '0.6.000-draft' called CQMElements
+include HOBOrganismTaxonomy version '0.4.000-draft'
 
 codesystem SNOMEDCT: 'http://snomed.info/sct'
 

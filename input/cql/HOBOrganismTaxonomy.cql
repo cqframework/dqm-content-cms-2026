@@ -4,10 +4,10 @@
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOBOrganismTaxonomy.cql
 
-NOTE: This library is currently released in MADiE; this is the development copy
-https://madie.cms.gov/cql-libraries/6b0dfc71565d55b014973b64/edit/details
+NOTE: This library is currently in development in this repository, the MADiE draft is here:
+https://madie.cms.gov/cql-libraries/6b222808c637ab95a77a7420/edit/details
 */
-library HOBOrganismTaxonomy version '0.3.000'
+library HOBOrganismTaxonomy version '0.4.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'

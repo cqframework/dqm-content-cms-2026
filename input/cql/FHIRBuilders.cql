@@ -3,10 +3,10 @@
 expressions in CQL.
 @comment:
 
-NOTE: This library is currently released in MADiE; this is the development copy
-https://madie.cms.gov/cql-libraries/6ad7ddacbf531c0659c86b71/edit/details
+NOTE: This library is currently in development in this repository, the MADiE draft is here:
+https://madie.cms.gov/cql-libraries/6b2227e9c637ab95a77a741e/edit/details
 */
-library FHIRBuilders version '0.1.000'
+library FHIRBuilders version '0.2.000-draft'
 
 using FHIR version '4.0.1'
 

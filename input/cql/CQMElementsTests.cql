@@ -27,9 +27,9 @@ NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElementsTests.cql
 
 NOTE: This is in the process of being established as the measure CQMElementsTests in MADiE:
-https://madie.cms.gov/measures/6ad7eeae1fbcbfc8d7e0c8de/edit/details/
+https://madie.cms.gov/measures/6b222ae65b2a42e93507a712/edit/details/
 */
-library CQMElementsTests version '0.5.000'
+library CQMElementsTests version '0.2.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -38,8 +38,8 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
-include CQMConcepts version '0.5.000'
-include CQMElements version '0.5.000'
+include CQMConcepts version '0.6.000-draft'
+include CQMElements version '0.6.000-draft'
 
 codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
 

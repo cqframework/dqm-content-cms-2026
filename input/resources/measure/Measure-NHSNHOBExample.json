@@ -1,10 +1,10 @@
 {
-  "id": "HOBExample",
+  "id": "NHSNHOBExample",
   "resourceType": "Measure",
-  "url": "https://madie.cms.gov/Measure/HOBExample",
-  "name": "HOBExample",
+  "url": "https://madie.cms.gov/Measure/NHSNHOBExample",
+  "name": "NHSNHOBExample",
   "library": [
-    "https://madie.cms.gov/Library/HOB"
+    "https://madie.cms.gov/Library/NHSNHOB"
   ],
   "group": [
     {

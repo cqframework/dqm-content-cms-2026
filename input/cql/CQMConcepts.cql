@@ -26,10 +26,10 @@ meaning, so `isScreeningAssessment()` is drafted for those.
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMConcepts.cql
 
-NOTE: This library is currently released in MADiE; this is the development copy
-https://madie.cms.gov/cql-libraries/6ae8ffa1420d45ce089c0e71/edit/details
+NOTE: This library is currently in development in this repository, the MADiE draft is here:
+https://madie.cms.gov/cql-libraries/6b2227e3c637ab95a77a741d/edit/details
 */
-library CQMConcepts version '0.5.000'
+library CQMConcepts version '0.6.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'

@@ -32,9 +32,9 @@ NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMConceptsTests.cql
 
 NOTE: This is in the process of being established as the measure CQMConceptsTests in MADiE:
-https://madie.cms.gov/measures/6ad7e9421fbcbfc8d7e0c8d2/edit/details/
+https://madie.cms.gov/measures/6b222aec5b2a42e93507a717/edit/details/
 */
-library CQMConceptsTests version '0.5.000'
+library CQMConceptsTests version '0.2.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -42,8 +42,8 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include CQMConcepts version '0.5.000'
-include FHIRBuilders version '0.1.000' called Build
+include CQMConcepts version '0.6.000-draft'
+include FHIRBuilders version '0.2.000-draft' called Build
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 codesystem "LOINC": 'http://loinc.org'

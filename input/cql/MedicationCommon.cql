@@ -32,10 +32,10 @@ requires agreement on what they mean, so for now callers compose the individual 
 `MR.isActive() or MR.isCompleted()`. Establishing whether those aggregates are worth naming, and what
 to call them, is part of what the upstream proposal should settle.
 
-NOTE: This library is currently released in MADiE; this is the development copy
-https://madie.cms.gov/cql-libraries/6ad8cd51bf531c0659c86b77/edit/details
+NOTE: This library is currently in development in this repository, the MADiE draft is here:
+https://madie.cms.gov/cql-libraries/6b2227c5c637ab95a77a741a/edit/details
 */
-library MedicationCommon version '0.2.000'
+library MedicationCommon version '0.3.000-draft'
 
 using FHIR version '4.0.1'
 

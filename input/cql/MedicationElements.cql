@@ -19,10 +19,10 @@ other element (including extensions and contained resources) is not present in t
 
 A reference that can't be resolved (the Medication is not in the data) gives a null medication.
 
-NOTE: This library is developed in the dqm-content-cms-2026 repository:
-https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/MedicationElements.cql
+NOTE: This library is currently in development in this repository, the MADiE draft is here:
+There is no draft of this library in MADiE since we are not suggesting this approach for current AU
 */
-library MedicationElements version '0.2.000'
+library MedicationElements version '0.3.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
