@@ -182,11 +182,6 @@
           <value value="input/cql"/>
         </parameter>
         <parameter>
-          <code value="path-liquid"/>
-          <value value="templates\liquid"/>
-        </parameter>
-
-        <parameter>
           <code value="path-expansion-params"/>
           <value value="resources/parameters/Parameters-manifest.json"/>
         </parameter>
