@@ -24,6 +24,9 @@ build FHIR elements that FHIRHelpers reads back as the original CQL value.
 
 NOTE: This is in the process of being established as the measure FHIRBuildersTests in MADiE:
 https://madie.cms.gov/measures/6ad7de9d1fbcbfc8d7e0c8bb/edit/details/
+
+NOTE: The tests library is still in draft due to the known cql-execution issue with casting FHIR
+values that did not come from the data access layer.
 */
 library FHIRBuildersTests version '0.1.000-draft'
 
@@ -34,7 +37,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 
-include FHIRBuilders version '0.2.000-draft' called Build
+include FHIRBuilders version '0.2.000' called Build
 
 context Patient
 

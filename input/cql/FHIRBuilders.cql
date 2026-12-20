@@ -3,15 +3,21 @@
 expressions in CQL.
 @comment:
 
-NOTE: This library is currently in development in this repository, the MADiE draft is here:
+NOTE: This library is developed in the dqm-content-cms-2026 repository:
+https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/FHIRBuilders.cql
+
+NOTE: This library is currently released in MADiE:
 https://madie.cms.gov/cql-libraries/6b2227e9c637ab95a77a741e/edit/details
 */
-library FHIRBuilders version '0.2.000-draft'
+library FHIRBuilders version '0.2.000'
 
 using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
+
+// NOTE: This is not technically required for this library, but MADiE requires a context of Patient
+context Patient
 
 // The primitive builders are named for the FHIR type they build (e.g. string()), and the complex type
 // builders likewise (e.g. Period(), Coding()). Each single-argument builder other than Quantity() also has

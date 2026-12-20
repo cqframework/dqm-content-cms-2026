@@ -93,7 +93,7 @@ fixtures for element-level functions), and `input/tests/HOB/` (a measure).
 
 ## Repository specifics
 
-- **FHIRBuilders** (`include FHIRBuilders version '0.1.000' called Build`) builds FHIR values for
+- **FHIRBuilders** (`include FHIRBuilders version '0.2.000' called Build`) builds FHIR values for
   inline fixtures: `Build.id`, `Build.string`, `Build.uri`, `Build.code`, `Build.Period`,
   `Build.Quantity`, `Build.Coding`, `Build.CodeableConcept`, `Build.Identifier`, `Build.Reference`,
   and fluent `toFHIR…` forms (`'x'.toFHIRString()`). Use it rather than redefining builders, and
