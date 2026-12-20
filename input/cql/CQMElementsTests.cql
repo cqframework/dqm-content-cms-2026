@@ -29,7 +29,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMEleme
 NOTE: This measure is released in MADiE:
 https://madie.cms.gov/measures/6b222ae65b2a42e93507a712/edit/details/
 */
-library CQMElementsTests version '0.2.000-draft'
+library CQMElementsTests version '0.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
