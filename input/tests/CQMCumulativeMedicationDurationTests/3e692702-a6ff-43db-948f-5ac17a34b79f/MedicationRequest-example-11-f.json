@@ -1,0 +1,80 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "example-11-f",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationrequest-identifiers",
+      "value": "example-11-f"
+    }
+  ],
+  "status": "active",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+          "code": "community"
+        }
+      ]
+    }
+  ],
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1049593",
+        "display": "oxycodone hydrochloride 60 MG 12 HR Extended Release Oral Tablet"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/3e692702-a6ff-43db-948f-5ac17a34b79f"
+  },
+  "authoredOn": "2020-06-26",
+  "dosageInstruction": [
+    {
+      "timing": {
+        "code": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+              "code": "BID"
+            }
+          ]
+        }
+      },
+      "asNeededBoolean": false,
+      "doseAndRate": [
+        {
+          "doseQuantity": {
+            "value": 1,
+            "unit": "TAB",
+            "system": "http://unitsofmeasure.org",
+            "code": "{tab}"
+          }
+        }
+      ]
+    }
+  ],
+  "dispenseRequest": {
+    "numberOfRepeatsAllowed": 0,
+    "quantity": {
+      "value": 60,
+      "unit": "tablet",
+      "system": "http://unitsofmeasure.org",
+      "code": "{tab}"
+    },
+    "expectedSupplyDuration": {
+      "value": 2,
+      "unit": "ms",
+      "system": "http://unitsofmeasure.org",
+      "code": "ms"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "1b45f2eb-5ab8-44bf-a649-af2841342394",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "0a7856e1-61f9-4163-a5f3-e66938322ffb-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "0a7856e1-61f9-4163-a5f3-e66938322ffb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#0a7856e1-61f9-4163-a5f3-e66938322ffb-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "MedicationDispense, 1 tab at 9am on Monday, Wednesday and Friday, quantity 36: 3/7 doses a day, CumulativeDuration 84 days."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

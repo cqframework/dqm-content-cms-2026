@@ -1,0 +1,65 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "984aba84-24d6-42e4-8035-72c48dff20b6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4457918c-e296-4a5e-8b7a-56b9fa6c2d41-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "4457918c-e296-4a5e-8b7a-56b9fa6c2d41"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4457918c-e296-4a5e-8b7a-56b9fa6c2d41-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "MedicationRequest, when CM and CV (breakfast and dinner): 2 doses a day, CumulativeDuration 30 days."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "393a3e42-6f55-48d7-9f43-d3e769f26169",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "example-10-h"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMCumulativeMedicationDurationTests",
+      "given": [
+        "example-10-h"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}
