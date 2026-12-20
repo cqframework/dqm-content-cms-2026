@@ -145,13 +145,13 @@ define fluent function toFHIRInteger(value Integer):
     null
 
 define function string(value String):
-  if value is not null and not Matches(value, '\\s*') then
+  if value is not null and not Matches(value, '^\\s*$') then
     FHIR.string { value: value }
   else
     null
 
 define fluent function toFHIRString(value String):
-  if value is not null and not Matches(value, '\\s*') then
+  if value is not null and not Matches(value, '^\\s*$') then
     FHIR.string { value: value }
   else
     null

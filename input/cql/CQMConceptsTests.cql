@@ -45,7 +45,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include CQMConcepts version '0.6.000-draft'
+include CQMConcepts version '0.6.000'
 include FHIRBuilders version '0.2.000-draft' called Build
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
@@ -1300,13 +1300,11 @@ define TestProfiledPractitionerNpi:
   AllTrue([USQualityCore.Practitioner] P return Count(P.npi()) <= Count(P.identifier))
 
 // Period() always returns an interval, even when every input is null: an interval with null boundaries
-// (e.g. Interval(null, null] for an active resource with no start date) is not null. The Java engine
-// (5.5.0) evaluates an interval whose boundaries are both null to null instead, so in VS Code these are
-// false for an active resource with no start date (case 03's `cond-active-no-dates`,
-// `cond-active-asserted`, ...), and they are left out of _Passed until that is fixed
-// (https://github.com/cqframework/clinical_quality_language/issues/1850, fix in progress in
-// https://github.com/cqframework/clinical_quality_language/pull/1960). cql-execution (MADiE) returns an
-// interval.
+// (e.g. Interval(null, null] for an active resource with no start date) is not null. Java engines before
+// 5.9.0 evaluate an interval whose boundaries are both null to null instead, so these fail there for an
+// active resource with no start date (case 03's `cond-active-no-dates`, `cond-active-asserted`, ...)
+// (https://github.com/cqframework/clinical_quality_language/issues/1850). Engine 5.9.0 and cql-execution
+// (MADiE) return an interval.
 define TestProfiledConditionPeriods:
   AllTrue([USQualityCore.ConditionProblemsHealthConcerns] C
     return C.prevalencePeriod() is not null and C.relevantPeriod() is not null
@@ -1419,22 +1417,18 @@ define _Passed:
     and TestPeriodNullStart
     and TestPeriodStartAfterEnd
     and TestPeriodStartOrderUncertain
-    // Excluded, like TestProfiledConditionPeriods below: the Java engine evaluates these intervals with
-    // two null boundaries to null (https://github.com/cqframework/clinical_quality_language/issues/1850).
-    // cql-execution (MADiE) returns the intervals, and TestPeriodInactiveNullStartUnknownEnd passes there,
-    // but TestPeriodActiveNullStart doesn't: cql-execution 3.3.2 returns null for the end of an interval
-    // whose boundaries are both null, rather than the maximum DateTime for a closed null end.
+    // Excluded: TestPeriodActiveNullStart passes in the Java engine (5.9.0), but not in cql-execution
+    // (MADiE): cql-execution 3.3.2 returns null for the end of an interval whose boundaries are both null,
+    // rather than the maximum DateTime for a closed null end.
     // and TestPeriodActiveNullStart
-    // and TestPeriodInactiveNullStartUnknownEnd
+    and TestPeriodInactiveNullStartUnknownEnd
     and TestPeriodFHIR
     and TestPeriodFHIRSameStartAndEnd
     and TestPeriodFHIRNoEnd
     and TestPeriodFHIRNullStart
     and TestPeriodFHIRStartAfterEnd
     and TestPeriodFHIRStartOrderUncertain
-    // Excluded for the same reason as TestPeriodInactiveNullStartUnknownEnd: the Java engine evaluates
-    // Interval(null, null] to null. It passes in cql-execution (MADiE).
-    // and TestPeriodFHIRNullStartAndEnd
+    and TestPeriodFHIRNullStartAndEnd
     and TestKnownStart
     and TestKnownStartClosedNull
     and TestKnownStartOpenNull
@@ -1540,8 +1534,5 @@ define _Passed:
     and TestProfiledServiceRequestHasCategory
     and TestProfiledOrganizationNpi
     and TestProfiledPractitionerNpi
-    // Excluded: these fail in the Java engine, which evaluates an interval whose boundaries are both null
-    // to null (see the comment on TestProfiledConditionPeriods). Restore them here once the engine is
-    // fixed: https://github.com/cqframework/clinical_quality_language/issues/1850
-    // and TestProfiledConditionPeriods
-    // and TestProfiledAllergyIntolerancePeriods
+    and TestProfiledConditionPeriods
+    and TestProfiledAllergyIntolerancePeriods

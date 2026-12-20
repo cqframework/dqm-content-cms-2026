@@ -29,7 +29,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMConce
 NOTE: This library is currently in development in this repository, the MADiE draft is here:
 https://madie.cms.gov/cql-libraries/6b2227e3c637ab95a77a741d/edit/details
 */
-library CQMConcepts version '0.6.000-draft'
+library CQMConcepts version '0.6.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
