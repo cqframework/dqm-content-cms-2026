@@ -30,17 +30,17 @@ code in MedicationCommon makes a test fail.
 The case data is valid, conformant FHIR (MADiE rejects invalid resources), so a missing status or
 intent is not tested: both elements are required.
 
-NOTE: This is in the process of being established as the measure MedicationCommonTests in MADiE:
+NOTE: This measure is released in MADiE:
 https://madie.cms.gov/measures/6b281ec55b2a42e93507b747/edit/details/
 */
-library MedicationCommonTests version '0.3.000-draft'
+library MedicationCommonTests version '0.3.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
 using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
-include MedicationCommon version '0.3.000-draft'
+include MedicationCommon version '0.3.000'
 
 codesystem "MedicationRequestStatus": 'http://hl7.org/fhir/CodeSystem/medicationrequest-status'
 codesystem "MedicationRequestIntent": 'http://hl7.org/fhir/CodeSystem/medicationrequest-intent'

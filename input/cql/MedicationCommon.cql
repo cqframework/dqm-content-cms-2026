@@ -35,7 +35,7 @@ to call them, is part of what the upstream proposal should settle.
 NOTE: This library is currently in development in this repository, the MADiE draft is here:
 https://madie.cms.gov/cql-libraries/6b2227c5c637ab95a77a741a/edit/details
 */
-library MedicationCommon version '0.3.000-draft'
+library MedicationCommon version '0.3.000'
 
 using FHIR version '4.0.1'
 
