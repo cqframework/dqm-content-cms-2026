@@ -31,9 +31,9 @@ The case data is valid, conformant FHIR (MADiE rejects invalid resources), so a 
 intent is not tested: both elements are required.
 
 NOTE: This is in the process of being established as the measure MedicationCommonTests in MADiE:
-https://madie.cms.gov/measures/6b222af95b2a42e93507a722/edit/details/
+https://madie.cms.gov/measures/6b281ec55b2a42e93507b747/edit/details/
 */
-library MedicationCommonTests version '0.2.000-draft'
+library MedicationCommonTests version '0.3.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'

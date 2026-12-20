@@ -1,0 +1,35 @@
+{
+  "resourceType": "Procedure",
+  "id": "proc-recorded",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/procedure-identifiers",
+      "value": "proc-recorded"
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2026-03-01T10:00:00.000Z"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "80146002",
+        "display": "Excision of appendix (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/e64c167f-36eb-4363-9d81-95edae84d912"
+  },
+  "performedDateTime": "2026-03-01T09:00:00.000Z"
+}

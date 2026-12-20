@@ -1,0 +1,43 @@
+{
+  "resourceType": "MedicationDispense",
+  "id": "mdd-code",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationdispensedeclined"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/medicationdispense-identifiers",
+      "value": "mdd-code"
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2026-03-01T10:00:00.000Z"
+    }
+  ],
+  "status": "declined",
+  "statusReasonCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "183944003",
+        "display": "Procedure refused (situation)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/e64c167f-36eb-4363-9d81-95edae84d912"
+  },
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "197361",
+        "display": "amlodipine 5 MG Oral Tablet"
+      }
+    ]
+  }
+}

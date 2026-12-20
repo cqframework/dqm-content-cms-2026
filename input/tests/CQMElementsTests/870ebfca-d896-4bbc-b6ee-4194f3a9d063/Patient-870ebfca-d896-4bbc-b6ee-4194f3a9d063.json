@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "870ebfca-d896-4bbc-b6ee-4194f3a9d063",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "09-Short-ED-Within-Hour"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMElementsTests",
+      "given": [
+        "09-Short-ED-Within-Hour"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

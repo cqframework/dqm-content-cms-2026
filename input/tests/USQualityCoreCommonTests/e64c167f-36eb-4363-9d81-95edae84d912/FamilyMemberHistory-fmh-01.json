@@ -1,0 +1,109 @@
+{
+  "resourceType": "FamilyMemberHistory",
+  "id": "fmh-01",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-familymemberhistory"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/familymemberhistory-identifiers",
+      "value": "fmh-01"
+    }
+  ],
+  "status": "completed",
+  "patient": {
+    "reference": "Patient/e64c167f-36eb-4363-9d81-95edae84d912"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+        "code": "MTH",
+        "display": "mother"
+      }
+    ]
+  },
+  "condition": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/familymemberhistory-abatement",
+          "valueDate": "2020-05-01"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/familymemberhistory-severity",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "24484000",
+                "display": "Severe (severity modifier)"
+              }
+            ]
+          }
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "38341003",
+            "display": "Hypertensive disorder, systemic arterial (disorder)"
+          }
+        ]
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/familymemberhistory-abatement",
+          "valueBoolean": true
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "195967001",
+            "display": "Asthma (disorder)"
+          }
+        ]
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/familymemberhistory-abatement",
+          "valueAge": {
+            "value": 45,
+            "unit": "a",
+            "system": "http://unitsofmeasure.org",
+            "code": "a"
+          }
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "44054006",
+            "display": "Diabetes mellitus type 2 (disorder)"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "22298006",
+            "display": "Myocardial infarction (disorder)"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "da698967-bd13-4407-9111-e3bf78fd26e3",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "10-ED-Inpatient-Transfer"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMElementsTests",
+      "given": [
+        "10-ED-Inpatient-Transfer"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

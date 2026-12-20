@@ -1,0 +1,45 @@
+{
+  "resourceType": "Coverage",
+  "id": "cov-02-ongoing",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/coverage-identifiers",
+      "value": "cov-02-ongoing"
+    }
+  ],
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "https://nahdo.org/sopt",
+        "code": "5",
+        "display": "PRIVATE HEALTH INSURANCE"
+      }
+    ]
+  },
+  "subscriberId": "MBR-02",
+  "beneficiary": {
+    "reference": "Patient/57e2fc3b-b7d6-4ccd-abf7-7fb1e61325dc"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self"
+      }
+    ]
+  },
+  "period": {
+    "start": "2025-07-01"
+  },
+  "payor": [
+    {
+      "reference": "Organization/org-02-payer"
+    }
+  ]
+}

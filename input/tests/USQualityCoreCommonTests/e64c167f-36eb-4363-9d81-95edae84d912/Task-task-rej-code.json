@@ -1,0 +1,45 @@
+{
+  "resourceType": "Task",
+  "id": "task-rej-code",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-taskrejected"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/task-identifiers",
+      "value": "task-rej-code"
+    }
+  ],
+  "status": "rejected",
+  "statusReason": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "183944003",
+        "display": "Procedure refused (situation)"
+      }
+    ]
+  },
+  "intent": "order",
+  "focus": {
+    "reference": "ServiceRequest/sr-focus"
+  },
+  "for": {
+    "reference": "Patient/e64c167f-36eb-4363-9d81-95edae84d912"
+  },
+  "executionPeriod": {
+    "start": "2026-03-01T09:00:00.000Z",
+    "end": "2026-03-01T09:00:00.000Z"
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/CodeSystem/task-code",
+        "code": "fulfill",
+        "display": "Fulfill the focal request"
+      }
+    ]
+  }
+}

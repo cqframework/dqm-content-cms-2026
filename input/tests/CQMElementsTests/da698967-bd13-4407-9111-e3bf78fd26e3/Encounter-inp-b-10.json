@@ -1,0 +1,39 @@
+{
+  "resourceType": "Encounter",
+  "id": "inp-b-10",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/encounter-identifiers",
+      "value": "inp-b-10"
+    }
+  ],
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "32485007",
+          "display": "Hospital admission (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/da698967-bd13-4407-9111-e3bf78fd26e3"
+  },
+  "period": {
+    "start": "2024-12-07T10:30:00.000Z",
+    "end": "2024-12-09T10:00:00.000Z"
+  }
+}

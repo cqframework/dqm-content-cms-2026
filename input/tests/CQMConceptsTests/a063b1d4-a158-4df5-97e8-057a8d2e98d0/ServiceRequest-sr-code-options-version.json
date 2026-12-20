@@ -1,0 +1,29 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "sr-code-options-version",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/servicerequest-identifiers",
+      "value": "sr-code-options-version"
+    }
+  ],
+  "status": "active",
+  "intent": "order",
+  "code": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/codeOptions",
+        "valueCanonical": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.38|20250501"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a063b1d4-a158-4df5-97e8-057a8d2e98d0"
+  },
+  "authoredOn": "2026-03-01T12:00:00.000Z"
+}

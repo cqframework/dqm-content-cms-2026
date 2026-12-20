@@ -83,6 +83,9 @@ the zip with `python scripts/make_test_case_zip.py input/tests/CQMElementsTests`
 | 06 | Gap-One-Hour-One-Minute | `e31c1934-2e12-4fcd-bf12-c2906b73ed43` | ED 10-01 08:00→10:00 (`er-06`); IP 11:01→10-02 10:00 (`ward-06`) | Boundary: a gap of 1 hour 1 minute separates them; same-day length of stay is 0 |
 | 07 | Inpatient-Two-ICU-Stays | `de9e218e-639b-4f12-917b-2aa3c3ce3f2d` | IP 11-01 10:00→11-10 10:00, locations listed out of order: `icu-c-07` (10-30→10-31, before the encounter), `icu-b-07` (11-06→11-08), `ward-07`, `icu-a-07` (11-03→11-05), ... | `firstInpatientIntensiveCareUnit()` picks the earliest ICU stay during the encounter (`icu-a-07`), whatever order the locations are listed in |
 | 08 | No-Encounters | `d25d47ed-a786-465b-8e59-c8b980029766` | none | Everything is empty; invariants hold trivially |
+| 09 | Short-ED-Within-Hour | `870ebfca-d896-4bbc-b6ee-4194f3a9d063` | ED 12-01 09:15→09:45; IP 10:00→12-02 10:00 (no locations) | `Inpatient Hospitalization Encounters` includes an encounter that starts within the hour before admission |
+| 10 | ED-Inpatient-Transfer | `da698967-bd13-4407-9111-e3bf78fd26e3` | ED 12-05 06:00→08:00; IP 08:30→12-07 10:00 (`inp-a-10`); IP 12-07 10:30→12-09 10:00 (`inp-b-10`) (no locations) | `Hospitalization Encounters` makes one hospitalization (`inp-b-10`); `Inpatient Hospitalization Encounters` returns both inpatient encounters, with the ED visit only in the first |
+| 11 | ED-After-Discharge | `e54542df-bd5d-4a24-8a33-909fc59e45f1` | IP 12-10 08:00→12-12 08:00; ED 12-12 08:30→10:00 (no locations) | `Hospitalization Encounters` ends the hospitalization with the ED visit after discharge; `Inpatient Hospitalization Encounters` returns the inpatient encounter without it |
 
 ## Observations for review (not test failures)
 

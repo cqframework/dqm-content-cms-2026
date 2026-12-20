@@ -1,0 +1,49 @@
+{
+  "resourceType": "DeviceRequest",
+  "id": "dev-nr-value-set",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-devicenotrequested"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/devicerequest-identifiers",
+      "value": "dev-nr-value-set"
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-doNotPerformReason",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "183944003",
+            "display": "Procedure refused (situation)"
+          }
+        ]
+      }
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-DeviceRequest.doNotPerform",
+      "valueBoolean": true
+    }
+  ],
+  "status": "completed",
+  "intent": "order",
+  "subject": {
+    "reference": "Patient/e64c167f-36eb-4363-9d81-95edae84d912"
+  },
+  "authoredOn": "2026-03-01T09:00:00.000Z",
+  "codeCodeableConcept": {
+    "extension": [
+      {
+        "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet",
+        "valueCanonical": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1582"
+      }
+    ]
+  }
+}

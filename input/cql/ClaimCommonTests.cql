@@ -32,9 +32,9 @@ NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/ClaimCommonTests.cql
 
 NOTE: This is in the process of being established as the measure ClaimCommonTests in MADiE:
-https://madie.cms.gov/measures/6ad8c9ff1fbcbfc8d7e0c9aa/edit/details/
+https://madie.cms.gov/measures/6b222adc5b2a42e93507a703/edit/details/
 */
-library ClaimCommonTests version '0.5.000'
+library ClaimCommonTests version '0.2.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -42,7 +42,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include ClaimCommon version '0.5.000'
+include ClaimCommon version '0.6.000-draft'
 
 // NOTE: MADiE checks each codesystem declaration against its list of supported code systems, by URL and by
 // name: the identifier must be MADiE's name for the code system (e.g. "ClaimTypeCodes", not "ClaimType"),

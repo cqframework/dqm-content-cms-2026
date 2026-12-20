@@ -1,0 +1,38 @@
+{
+  "resourceType": "Immunization",
+  "id": "imm-nd-value-set",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-immunizationnotdone"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/immunization-identifiers",
+      "value": "imm-nd-value-set"
+    }
+  ],
+  "status": "not-done",
+  "statusReason": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "183944003",
+        "display": "Procedure refused (situation)"
+      }
+    ]
+  },
+  "patient": {
+    "reference": "Patient/e64c167f-36eb-4363-9d81-95edae84d912"
+  },
+  "occurrenceDateTime": "2026-03-01T09:00:00.000Z",
+  "recorded": "2026-03-01T10:00:00.000Z",
+  "vaccineCode": {
+    "extension": [
+      {
+        "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet",
+        "valueCanonical": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1582"
+      }
+    ]
+  }
+}

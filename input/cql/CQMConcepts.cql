@@ -104,6 +104,9 @@ define fluent function toDateInterval(period Interval<DateTime>):
 
 /*
 @description: Calculates the difference in calendar days between the start and end of the given interval.
+@comment: Note that if the interval has closed null boundaries (i.e. beginning of time or end of time),
+this function may return extremely large numbers for the number of days. This is intentional to ensure
+that the result behaves as expected in comparison contexts.
 */
 define fluent function lengthInDays(Value Interval<DateTime> ):
   difference in days between start of Value and end of Value
@@ -403,8 +406,15 @@ define fluent function isReasonForVisit(condition FHIR.Condition, encounter FHIR
 /*
 @description: Returns a DateTime interval from start to end, with active (i.e. ongoing) semantics 
 as determined by the active parameter.
-@comment: The interval returned will be closed unless isActive is false and the end date is null.
-These semantics ensure that an unknown ending boundary is preserved. 
+@comment: The ending boundary of the interval returned will be closed unless isActive is false and the
+end date is null. These semantics ensure that an unknown ending boundary is preserved.
+
+The starting boundary follows FHIR semantics, where a missing start is unknown: if the start date is
+null, the interval returned is open and null at the start (e.g. Interval(null, end]). As well, if
+isActive is false and there is an end date, the start date is used only if it is known to be on or
+before the end date. Otherwise (the start date is after the end date, or cannot be compared with it,
+such as a time and a date on the same day) the starting boundary is unknown, so that an invalid
+interval (a start after the end) is never constructed.
 
 Note that the CQL Interval that this function returns differs from the 
 FHIR.Period datatype in that CQL intervals may have open boundaries while 
@@ -413,28 +423,91 @@ a FHIR.Period always has closed boundaries.
 As well, if isActive is true, the end date is ignored, as an "active" period is one that is ongoing.
 
 NOTE: This function is being promoted to FHIRCommon in 3.0.0
-
-NOTE: This function has two minor differences that are included in the FHIRCommon 3.0.0
-version, but have not been applied to the 0.4.000 version of this Library. These will be
-included in the next release of CQMConcepts.
 */
 define function Period(start System.DateTime, end System.DateTime, isActive System.Boolean):
-  if isActive or end is not null then
-    Interval[start, if isActive then null else end]
+  if isActive then
+    if start is null then Interval(null as DateTime, null] else Interval[start, null]
+  else if end is null then
+    if start is null then Interval(null as DateTime, null) else Interval[start, null)
+  else if start <= end then
+    Interval[start, end]
   else
-    Interval[start, null)
+    Interval(null, end]
+
+/*
+@description: Returns a DateTime interval from start to end
+@comment: The ending boundary of the interval returned will be closed. Following FHIR
+Period semantics, if the end date is null, the interval returned is closed and null at
+the end, meaning the period is ongoing.
+
+The starting boundary also follows FHIR semantics, where a missing start is unknown: if the
+start date is null, the interval returned is open and null at the start. As well, if
+there is an end date, the start date is used only if it is known to be on or
+before the end date. Otherwise, the starting boundary is unknown.
+*/
+define function Period(start System.DateTime, end System.DateTime):
+  if start is null then
+    Interval(null as DateTime, end]
+  else if end is null or start <= end then
+    Interval[start, end]
+  else
+    Interval(null, end]
+
+/*
+@description: Returns the start of the given interval, or null if its starting boundary is null
+@comment: Unlike `start of`, which returns the minimum value of the point type for a closed null
+starting boundary, this function returns null whenever the starting boundary is null, open or closed.
+Under FHIR semantics a missing start is unknown. It is used for onset: FHIRCommon's toInterval()
+returns an interval with a closed null start for an onset Range with no low value, where the onset is
+only known to be at or before the high age.
+*/
+define fluent function knownStart(period Interval<DateTime>):
+  if period.low is null then null else start of period
+
+/*
+@description: Given an interval, returns true if the interval has a starting boundary specified
+(i.e. the starting boundary of the interval is not null, and the start of the interval is not the minimum DateTime value)
+
+NOTE: This function is correcting an issue with the FHIRCommon version.
+It will be corrected in the next publication, but until then, use hasKnownStart, not hasStart
+
+NOTE: This function has been corrected in the Using CQL With FHIR STU 3 publication
+*/
+define fluent function hasKnownStart(period Interval<DateTime>):
+  not (
+    period.low is null
+      or start of period = minimum DateTime
+  )
+
+/*
+@description: Given an interval, returns true if the interval has an ending boundary specified
+(i.e. the ending boundary of the interval is not null, and the end of the interval is not the maximum DateTime value)
+
+NOTE: This function is correcting an issue with the FHIRCommon version.
+It will be corrected in the next publication, but until then, use hasKnownEnd, not hasEnd
+
+NOTE: This function has been corrected in the Using CQL With FHIR STU 3 publication
+*/
+define fluent function hasKnownEnd(period Interval<DateTime>):
+  not (
+    period.high is null
+      or end of period = maximum DateTime
+  )
 
 /*
 @description: Returns an interval representing the normalized prevalence period of a given Condition resource.
 @comment: Uses the toInterval and abatementInterval functions to determine the widest potential interval from
 onset to abatement as specified in the given Condition.
 
+If there is no onset, or the onset is a Range with no low value, the start of the prevalence period is
+unknown, so the period returned has an open null starting boundary.
+
 NOTE: The prevalenceInterval function in FHIRCommon 2.0.0 has a known issue (https://jira.hl7.org/browse/FHIR-59708). 
 This function addresses that issue. The correction to prevalenceInterval is being added to FHIRCommon 3.0.0.
 */
 define fluent function prevalencePeriod(condition FHIR.Condition):
   Period(
-    start of condition.onset.toInterval(),
+    condition.onset.toInterval().knownStart(),
     end of condition.abatementInterval(),
     condition.isActive()
   )
@@ -447,11 +520,14 @@ define fluent function prevalencePeriod(condition FHIR.Condition):
 * asserted date
 * recorded date
 
+If the onset is a Range with no low value, the earliest onset date is unknown, so the asserted date,
+then the recorded date, is used, as if there were no onset.
+
 NOTE: This function is being promoted to FHIRCommon in 3.0.0
 */
 define fluent function relevantDate(condition FHIR.Condition):
   Coalesce(
-    start of condition.onset.toInterval(),
+    condition.onset.toInterval().knownStart(),
     condition.assertedDate(),
     condition.recordedDate
   )
@@ -463,6 +539,10 @@ using the `relevantDate()` function) through the end of the condition abatement 
 determined using the `abatementInterval()` function). The resulting interval will have an open
 ending boundary only if the condition is not active (as determined by the `isActive()` function)
 and the abatement end date is null.
+
+If there is no relevant date (see `relevantDate()`, which treats an onset Range with no low value as
+no onset), the start of the relevant period is unknown, so the period returned has an open null
+starting boundary.
 
 NOTE: This function is being promoted to FHIRCommon in 3.0.0
 */
@@ -478,12 +558,15 @@ define fluent function relevantPeriod(condition FHIR.Condition):
 @comment: Uses the toInterval and abatementInterval functions to determine the widest potential interval from
 onset to abatement as specified in the given AllergyIntolerance.
 
+If there is no onset, or the onset is a Range with no low value, the start of the prevalence period is
+unknown, so the period returned has an open null starting boundary.
+
 NOTE: The prevalenceInterval function in FHIRCommon 2.0.0 has a known issue (https://jira.hl7.org/browse/FHIR-59708). 
 This function addresses that issue. The correction to prevalenceInterval is being added to FHIRCommon 3.0.0.
 */
 define fluent function prevalencePeriod(allergyIntolerance FHIR.AllergyIntolerance):
   Period(
-    start of allergyIntolerance.onset.toInterval(),
+    allergyIntolerance.onset.toInterval().knownStart(),
     end of allergyIntolerance.abatementInterval(),
     allergyIntolerance.isActive()
   )
@@ -496,11 +579,14 @@ define fluent function prevalencePeriod(allergyIntolerance FHIR.AllergyIntoleran
 * asserted date
 * recorded date
 
+If the onset is a Range with no low value, the earliest onset date is unknown, so the asserted date,
+then the recorded date, is used, as if there were no onset.
+
 NOTE: This function is being promoted to FHIRCommon in 3.0.0
 */
 define fluent function relevantDate(allergyIntolerance FHIR.AllergyIntolerance):
   Coalesce(
-    start of allergyIntolerance.onset.toInterval(),
+    allergyIntolerance.onset.toInterval().knownStart(),
     allergyIntolerance.assertedDate(),
     allergyIntolerance.recordedDate
   )
@@ -513,6 +599,10 @@ determined using the `abatementInterval()` function). The resulting interval wil
 ending boundary only if the allergy/intolerance is not active (as determined by the `isActive()` function)
 and the abatement end date is null.
 
+If there is no relevant date (see `relevantDate()`, which treats an onset Range with no low value as
+no onset), the start of the relevant period is unknown, so the period returned has an open null
+starting boundary.
+
 NOTE: This function is being promoted to FHIRCommon in 3.0.0
 */
 define fluent function relevantPeriod(allergyIntolerance FHIR.AllergyIntolerance):
@@ -521,6 +611,107 @@ define fluent function relevantPeriod(allergyIntolerance FHIR.AllergyIntolerance
     end of allergyIntolerance.abatementInterval(),
     allergyIntolerance.isActive()
   )
+
+/*
+@description: Returns the System.ValueSet instance with the url and version (if present) of the given canonical reference
+@comment: This function returns the CQL ValueSet representation of the given canonical reference to a value set,
+with the `id` set to the url portion of the canonical reference, and the `version` set to the version portion of the
+canonical reference, if present.
+For example, given the canonical reference `http://example.org/ValueSet/ABC|123`, this function returns
+`ValueSet { id: 'http://example.org/ValueSet/ABC', version: '123' }`.
+
+NOTE: This function is correcting an issue with the USQualityCoreCommon version.
+It will be corrected in the next publication, but until then, do not use USQualityCoreCommon,
+use the functions in CQMConcepts.
+
+NOTE: This function will move to FHIRCommon in the STU 3 Publication
+*/
+define fluent function toValueSet(canonical FHIR.canonical):
+  if canonical is null then null else
+    System.ValueSet {
+      id: canonical.url(),
+      version: canonical.version()
+    }
+
+/*
+@description: Returns the value set referenced by the [notDoneValueSet](http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet)
+extension of the given CodeableConcept, if present
+@comment: US Quality Core negation profiles (such as ServiceNotRequested and ProcedureNotDone) use this extension on the code
+to indicate that none of the codes in the referenced value set were performed or requested.
+*/
+define fluent function notDoneValueSet(codeableConcept FHIR.CodeableConcept):
+  codeableConcept.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet').value as FHIR.canonical
+
+/*
+@description: Returns the extent of the activity described by the given CodeableConcept, either the CodeableConcept, or a ValueSet
+@comment: If the given CodeableConcept has a [codeOptions](https://hl7.org/fhir/extensions/StructureDefinition-codeOptions.html)
+extension, this function returns the value set it references (as a CQL ValueSet), indicating that the activity may be any
+of the codes in the value set. Otherwise, if it has a US Quality Core
+[notDoneValueSet](http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet) extension,
+the extension used by the US Quality Core negation profiles, this function returns the value set that extension references.
+Otherwise, this function returns the CodeableConcept.
+@seealso: [Activity Extent](https://hl7.org/fhir/uv/cql/patterns.html#activity-extent)
+
+NOTE: This function is correcting an issue with the USQualityCoreCommon version.
+It will be corrected in the next publication, but until then, do not use USQualityCoreCommon,
+use the functions in CQMConcepts.
+
+NOTE: This function has moved to FHIRCommon in the Using CQL With FHIR STU 3 Publication, but this
+version does not have the notDoneValueSet fallback. That extension has been replaced in the next
+version of US Quality Core with the codeOptions extension, so that part doesn't need to be in the
+next version of these libraries.
+*/
+define fluent function toActivityExtent(codeableConcept FHIR.CodeableConcept):
+  // A single if, not a nested one: the translator types `if A then ValueSet else if B then ValueSet else
+  // CodeableConcept` as ValueSet, casting the CodeableConcept to null
+  if Coalesce(codeableConcept.codeOptions(), codeableConcept.notDoneValueSet()) is not null
+    then Coalesce(codeableConcept.codeOptions(), codeableConcept.notDoneValueSet()).toValueSet()
+    else codeableConcept
+
+/*
+@description: Returns the day numbers of the complete 24-hour periods in the given interval, i.e. a list of integers
+from 1 to the number of complete 24-hour periods from the start of the interval
+@comment: Days are 24-hour periods counted from the start of the interval, not calendar days (for calendar days, see the
+EncounterCommon hospital day functions). A final period of less than 24 hours is not included, so an interval shorter
+than 24 hours results in an empty list. A period is complete when 24 hours have elapsed, so the result is the same
+when the start and end of the interval have different timezone offsets (for example, across a daylight saving change).
+See `daysInPeriod()` for the periods themselves. If the interval is null, or does not have both a start and an end (see
+`hasKnownStart()` and `hasKnownEnd()`), for example an encounter that is still in progress, the result is null.
+
+NOTE: This function is correcting an issue with the USQualityCoreCommon version.
+It will be corrected in the next publication, but until then, do not use USQualityCoreCommon,
+use the functions in CQMConcepts.
+
+NOTE: This function will move to FHIRCommon in the STU 3 Publication
+*/
+define fluent function toDayNumbers(period Interval<DateTime>):
+  if not period.hasKnownStart() or not period.hasKnownEnd() then null
+  else if duration in days between start of period and end of period < 1 then List<Integer>{}
+  else
+    ( expand { Interval[1, duration in days between start of period and end of period] } ) DayNumber
+      where start of period + (24 hours * end of DayNumber) <= end of period
+      return end of DayNumber
+
+/*
+@description: Returns the complete 24-hour periods in the given interval, each with its day number (starting at 1)
+@comment: Each period is closed at the beginning and open at the end, so day N is
+`Interval[start of period + 24 hours * (N - 1), start of period + 24 hours * N)`. Days are 24-hour periods counted
+from the start of the interval, not calendar days (for calendar days, see the EncounterCommon hospital day
+functions). A final period of less than 24 hours is not included, so an interval shorter than 24 hours results in an
+empty list, and an interval without both a start and an end results in null (see `toDayNumbers()`).
+
+NOTE: This function is correcting an issue with the USQualityCoreCommon version.
+It will be corrected in the next publication, but until then, do not use USQualityCoreCommon,
+use the functions in CQMConcepts.
+
+NOTE: This function will move to FHIRCommon in the STU 3 Publication
+*/
+define fluent function daysInPeriod(period Interval<DateTime>):
+  ( period.toDayNumbers() ) DayIndex
+    return Tuple {
+      dayIndex: DayIndex,
+      dayPeriod: Interval[start of period + (24 hours * (DayIndex - 1)), start of period + (24 hours * DayIndex))
+    }
 
 /*
 @description: TESTING SUPPORT ONLY

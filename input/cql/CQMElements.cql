@@ -46,12 +46,12 @@ encounter in the series of consecutive encounters. All the included encounters a
 encounters.
 */
 define function "Hospitalization Encounters"(encounters List<USQualityCore.Encounter>):
-  (collapse ( encounters E return Interval[start of E.period - 1 hour, end of E.period] )) NormalizedPeriod
+  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod
     let 
       includedEncounters: (
         encounters N
           where N.period during NormalizedPeriod
-          sort by start of period
+          sort by Coalesce(period.end, start of period)
       ),
       hospitalizationEncounter: Last(includedEncounters)
     return USQualityCore.Encounter {
@@ -89,6 +89,65 @@ define function "Hospitalization Encounters"(encounters List<USQualityCore.Encou
       partOf: hospitalizationEncounter.partOf
     }
 
+/*
+@description: For a given set of inpatient encounters and a set of non-inpatient-encounters, returns the "inpatient hospitalization" 
+encounter for the hospitalization periods represented.
+@comment: This function finds the set of inpatient hospitalization periods. For each inpatient encounter, any non-inpatient-encounters
+that overlap within an hour before the next encounter are included in the inpatient hospitalization. The function returns each inpatient
+encounter, with the included encounters preserved in order as contained encounters.
+*/
+define function "Inpatient Hospitalization Encounters"(inpatientEncounters List<USQualityCore.Encounter>, encounters List<USQualityCore.Encounter>):
+  (0) X
+    let OUP: "Hospitalization Encounters"(encounters)
+    return (
+      inpatientEncounters hospitalizationEncounter
+        let 
+          periodMargin: CQMConcepts.Period(start of hospitalizationEncounter.period - 1 hour, end of hospitalizationEncounter.period),
+          included: (
+            ({ hospitalizationEncounter } 
+              union flatten (
+                OUP N
+                  where N.period ends during periodMargin
+                  return N.includedEncounters()
+              )
+            )  E
+              sort by Coalesce(period.end, start of period)
+          )
+        return USQualityCore.Encounter {
+          id: hospitalizationEncounter.id,
+          meta: hospitalizationEncounter.meta,
+          contained: included,
+          extension: 
+            included IE
+              return FHIR.Extension {
+                url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),
+                value: FHIR.Reference { reference: Build.string('#' + IE.id) }
+              },
+          identifier: hospitalizationEncounter.identifier,
+          status: hospitalizationEncounter.status,
+          statusHistory: hospitalizationEncounter.statusHistory,
+          class: hospitalizationEncounter.class,
+          classHistory: hospitalizationEncounter.classHistory,
+          type: hospitalizationEncounter.type,
+          serviceType: hospitalizationEncounter.serviceType,
+          priority: hospitalizationEncounter.priority,
+          subject: hospitalizationEncounter.subject,
+          episodeOfCare: hospitalizationEncounter.episodeOfCare,
+          basedOn: hospitalizationEncounter.basedOn,
+          participant: hospitalizationEncounter.participant,
+          appointment: hospitalizationEncounter.appointment,
+          period: hospitalizationEncounter.period,
+          length: hospitalizationEncounter.length,
+          reasonCode: hospitalizationEncounter.reasonCode,
+          reasonReference: hospitalizationEncounter.reasonReference,
+          diagnosis: hospitalizationEncounter.diagnosis,
+          account: hospitalizationEncounter.account,
+          hospitalization: hospitalizationEncounter.hospitalization,
+          location: hospitalizationEncounter.location,
+          serviceProvider: hospitalizationEncounter.serviceProvider,
+          partOf: hospitalizationEncounter.partOf
+        }
+    )
 
 /*
 @description: For a given set of encounters, returns normalized encounters that encompass the hospitalization periods represented.
@@ -107,7 +166,7 @@ NOTE: Normalized encounters are a draft feature being considered to help simplif
 approach is the "Hospitalization Encounters" function.
 */
 define function "Normalize Encounters"(encounters List<USQualityCore.Encounter>):
-  (collapse ( encounters E return Interval[start of E.period - 1 hour, end of E.period] )) NormalizedPeriod
+  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod
     let 
       includedEncounters: (
         encounters N
@@ -130,7 +189,8 @@ define function "Normalize Encounters"(encounters List<USQualityCore.Encounter>)
       // reasonReference: ? Challenging, because of the reference
       // diagnosis (condition, use, rank): ?
       // hospitalization (origin, admitSource, dischargeDisposition)
-      location: flatten ( includedEncounters IE return all IE.location ),
+      // Encounters without locations are skipped: some engines don't flatten a list with a null element
+      location: flatten ( includedEncounters IE where IE.location is not null return all IE.location ),
       contained: includedEncounters,
       extension: 
         includedEncounters IE
@@ -204,7 +264,7 @@ define fluent function edVisit(encounter USQualityCore.Encounter ):
   )
 
 /*
-@description: Returns the most recent emergency department visit, if any, that occurs 
+@description: Returns the most recent observation visit, if any, that occurs 
 1 hour or less prior to the given encounter.
 @comment: This function is expected to be used on Encounter resources returned from the 
 Hospitalization Encounters function, so that the included encounters have been computed.
@@ -217,7 +277,7 @@ define fluent function observationVisit(encounter USQualityCore.Encounter ):
   )
 
 /*
-@description: Returns the most recent emergency department visit, if any, that occurs 
+@description: Returns the most recent outpatient surgery visit visit, if any, that occurs 
 1 hour or less prior to the given encounter.
 @comment: This function is expected to be used on Encounter resources returned from the 
 Hospitalization Encounters function, so that the included encounters have been computed.
@@ -238,16 +298,18 @@ Hospitalization Encounters function, so that the included encounters have been c
 define fluent function hospitalization(encounter USQualityCore.Encounter):
   encounter X
     let encounters: X.includedEncounters()
-    return Interval[start of First(encounters).period, end of Last(encounters).period]
+    return CQMConcepts.Period(start of First(encounters).period, end of Last(encounters).period)
 
 /*
 @description: Returns list of all locations within an encounter, including locations 
 for immediately prior encounters.
 @comment: This function is expected to be used on Encounter resources returned from the 
 Hospitalization Encounters function, so that the included encounters have been computed.
+Encounters without locations are skipped before flattening: an encounter with no location element
+has a null location list, and some engines don't flatten a list with a null element.
 */
 define fluent function hospitalizationLocations(encounter USQualityCore.Encounter):
-  flatten ((encounter.includedEncounters()) IE return all IE.location)
+  flatten ((encounter.includedEncounters()) IE where IE.location is not null return all IE.location)
 
 /*
 @description: Returns the length of stay in days (i.e. the number of days between 
@@ -283,6 +345,7 @@ Hospitalization Encounters function, so that the included encounters have been c
 define fluent function hospitalArrivalTime(encounter USQualityCore.Encounter):
   start of First(
     (encounter.hospitalizationLocations()) HospitalLocation
+      where HospitalLocation.period is not null
 			sort by start of period
 	).period
 
@@ -294,7 +357,7 @@ Hospitalization Encounters function, so that the included encounters have been c
 define fluent function hospitalDepartureTime(encounter USQualityCore.Encounter):
 	end of Last(
     (encounter.hospitalizationLocations()) HospitalLocation
-      sort by start of period
+      sort by Coalesce(period.end, start of period)
 	).period
 
 /*
@@ -309,7 +372,7 @@ define fluent function emergencyDepartmentArrivalTime(encounter USQualityCore.En
   start of (
     First(
       (encounter.hospitalizationLocations()) HospitalLocation
-			  with [Location] Location
+			  with [USQualityCore.Location] Location
 			    such that HospitalLocation.location.references(Location)
 				  and (
             Location.type.includesCode(CQMConcepts."Emergency room")
@@ -325,9 +388,9 @@ define fluent function emergencyDepartmentArrivalTime(encounter USQualityCore.En
 define fluent function firstInpatientIntensiveCareUnit(encounter USQualityCore.Encounter):
   First(
     encounter.location HospitalLocation
-      with [Location] Location 
+      with [USQualityCore.Location] Location 
         such that HospitalLocation.location.references(Location) 
           and Location.type in CQMConcepts."Intensive Care Unit"
-      where HospitalLocation.period during encounter.period
+      where HospitalLocation.period starts during encounter.period
       sort by start of period
   )

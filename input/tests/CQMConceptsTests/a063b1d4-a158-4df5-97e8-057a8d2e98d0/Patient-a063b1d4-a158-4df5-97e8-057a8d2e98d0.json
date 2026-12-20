@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "a063b1d4-a158-4df5-97e8-057a8d2e98d0",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "04-Activity-Extent"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMConceptsTests",
+      "given": [
+        "04-Activity-Extent"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

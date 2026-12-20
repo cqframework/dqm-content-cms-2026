@@ -1,0 +1,30 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "sr-code",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/servicerequest-identifiers",
+      "value": "sr-code"
+    }
+  ],
+  "status": "active",
+  "intent": "order",
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "110468005",
+        "display": "Ambulatory surgery (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a063b1d4-a158-4df5-97e8-057a8d2e98d0"
+  },
+  "authoredOn": "2026-03-01T12:00:00.000Z"
+}

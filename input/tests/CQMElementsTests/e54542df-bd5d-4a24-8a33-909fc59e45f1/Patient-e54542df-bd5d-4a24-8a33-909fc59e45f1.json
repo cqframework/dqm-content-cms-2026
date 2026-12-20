@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "e54542df-bd5d-4a24-8a33-909fc59e45f1",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "11-ED-After-Discharge"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMElementsTests",
+      "given": [
+        "11-ED-After-Discharge"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

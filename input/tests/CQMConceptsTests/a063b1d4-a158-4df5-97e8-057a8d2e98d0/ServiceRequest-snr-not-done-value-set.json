@@ -1,0 +1,44 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "snr-not-done-value-set",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-doNotPerformReason",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "183944003",
+            "display": "Procedure refused (situation)"
+          }
+        ]
+      }
+    }
+  ],
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/servicerequest-identifiers",
+      "value": "snr-not-done-value-set"
+    }
+  ],
+  "status": "completed",
+  "intent": "order",
+  "doNotPerform": true,
+  "code": {
+    "extension": [
+      {
+        "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet",
+        "valueCanonical": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.38"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a063b1d4-a158-4df5-97e8-057a8d2e98d0"
+  },
+  "authoredOn": "2026-03-01T12:00:00.000Z"
+}

@@ -1,0 +1,46 @@
+{
+  "resourceType": "Coverage",
+  "id": "cov-01-medicare",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/coverage-identifiers",
+      "value": "cov-01-medicare"
+    }
+  ],
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "https://nahdo.org/sopt",
+        "code": "1",
+        "display": "MEDICARE"
+      }
+    ]
+  },
+  "subscriberId": "MBR-01",
+  "beneficiary": {
+    "reference": "Patient/adbb41e4-43ae-4979-917a-416cdf185a11"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self"
+      }
+    ]
+  },
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "payor": [
+    {
+      "reference": "Organization/org-01-payer"
+    }
+  ]
+}
