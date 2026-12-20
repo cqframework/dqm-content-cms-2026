@@ -27,10 +27,10 @@ No terminology is needed: the tests compare codes directly, not by value set mem
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/ClaimElementsTests.cql
 
-NOTE: This is in the process of being established as the measure ClaimElementsTests in MADiE:
+NOTE: This measure is released in MADiE:
 https://madie.cms.gov/measures/6b222ad55b2a42e93507a6fd/edit/details/
 */
-library ClaimElementsTests version '0.2.000-draft'
+library ClaimElementsTests version '0.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -40,7 +40,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
 include ClaimCommon version '0.6.000'
-include ClaimElements version '0.6.000-draft'
+include ClaimElements version '0.6.000'
 
 codesystem "ICD10CM": 'http://hl7.org/fhir/sid/icd-10-cm'
 codesystem "ICD10PCS": 'http://www.cms.gov/Medicare/Coding/ICD10'

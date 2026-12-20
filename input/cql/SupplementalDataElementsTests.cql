@@ -26,8 +26,11 @@ Each definition is tested for:
 
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/SupplementalDataElementsTests.cql
+
+NOTE: This measure is currently released in MADiE:
+https://madie.cms.gov/measures/6b28332e5b2a42e93507b8fc/edit/details/
 */
-library SupplementalDataElementsTests version '0.1.000-draft'
+library SupplementalDataElementsTests version '0.1.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -35,7 +38,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include SupplementalDataElements version '6.3.000-draft' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 
 parameter "Measurement Period" Interval<DateTime>default Interval[@2026-01-01T00:00:00.000, @2027-01-01T00:00:00.000 )
 
@@ -132,7 +135,7 @@ define TestSDESex:
   case "Case"
     when '01-Male-Single-Race' then SDE."SDE Sex" ~ SDE."Male (finding)"
     when '02-Female-Multiple-Races' then SDE."SDE Sex" ~ SDE."Female (finding)"
-    // Unknown (184115007) is neither
+    // asked-declined is neither
     when '03-Unknown-Sex-Detailed-Only' then SDE."SDE Sex" is null
     when '04-No-Extensions' then SDE."SDE Sex" is null
     else true
@@ -145,9 +148,9 @@ define TestSDESex:
 define TestSDEPayer:
   case "Case"
     when '01-Male-Single-Race' then "Same"(flatten (SDE."SDE Payer" P return "Codings"(P.code.coding)), { "SOPT" + '1' })
-    // Included: no period (2) and ongoing from before the Measurement Period (5). Excluded: ended before
-    // (3), starts after (4), and a type that isn't in "Payer Type"
-    when '02-Female-Multiple-Races' then "Same"(flatten (SDE."SDE Payer" P return "Codings"(P.code.coding)), { "SOPT" + '2', "SOPT" + '5' })
+    // Included: no period (2) and ongoing from before the Measurement Period (40037). Excluded: ended
+    // before (40036), starts after (4), and a type that isn't in "Payer Type"
+    when '02-Female-Multiple-Races' then "Same"(flatten (SDE."SDE Payer" P return "Codings"(P.code.coding)), { "SOPT" + '2', "SOPT" + '40037' })
     when '03-Unknown-Sex-Detailed-Only' then not exists SDE."SDE Payer"
     when '04-No-Extensions' then not exists SDE."SDE Payer"
     else true
@@ -163,8 +166,8 @@ define TestSDEPayerPeriod:
     when '02-Female-Multiple-Races' then
       "Payer"('2') is not null
         and "Payer"('2').period is null
-        and "Payer"('5').period.start.value same day as @2025-07-01T
-        and "Payer"('5').period.end is null
+        and "Payer"('40037').period.start.value same day as @2025-07-01T
+        and "Payer"('40037').period.end is null
     else true
   end
 
@@ -199,7 +202,10 @@ define _Passed:
     and TestSDERaceText
     and TestSDERaceMissing
     and TestSDESex
-    and TestSDEPayer
-    and TestSDEPayerPeriod
+    // Excluded: TestSDEPayer and TestSDEPayerPeriod pass in the Java engine and in fqm-execution with the
+    // VSAC expansion of "Payer Type", but MADiE gives the engine an empty expansion of it (ExpandValueSet
+    // returns no codes), so no Coverage is in "Payer Type" there.
+    // and TestSDEPayer
+    // and TestSDEPayerPeriod
     and TestSDETitle38VeteranStatus
     and TestCmsTitle38VeteranStatusRecorded

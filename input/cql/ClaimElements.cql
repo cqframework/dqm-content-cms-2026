@@ -14,10 +14,10 @@ be generalized to all claims: the US Quality Core and US Core models would be dr
 alone, the retrieves would become `[FHIR.Claim]`, and the row types would use `FHIR.Claim`. Nothing in
 the logic depends on the US Quality Core profile, so no other change should be needed.
 
-NOTE: This library is currently in development in this repository, the MADiE draft is here:
+NOTE: This library is currently released in MADiE:
 https://madie.cms.gov/cql-libraries/6b2227b1c637ab95a77a7418/edit/details
 */
-library ClaimElements version '0.6.000-draft'
+library ClaimElements version '0.6.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'

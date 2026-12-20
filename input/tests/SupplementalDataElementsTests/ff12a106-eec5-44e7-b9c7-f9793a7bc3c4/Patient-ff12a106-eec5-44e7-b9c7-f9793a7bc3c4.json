@@ -35,7 +35,7 @@
     },
     {
       "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
-      "valueCode": "184115007"
+      "valueCode": "asked-declined"
     }
   ],
   "identifier": [

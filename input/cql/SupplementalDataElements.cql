@@ -1,10 +1,13 @@
 /*
 @description: Supplemental data elements for use in digital quality measure specifications in CMS programs
 
-NOTE: This library is currently in development in this repository, the MADiE draft is here:
+NOTE: This library is developed in the dqm-content-cms-2026 repository:
+https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/SupplementalDataElements.cql
+
+NOTE: This library is released in MADiE:
 https://madie.cms.gov/cql-libraries/6b2227eec637ab95a77a741f/edit/details
 */
-library SupplementalDataElements version '6.3.000-draft'
+library SupplementalDataElements version '6.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'

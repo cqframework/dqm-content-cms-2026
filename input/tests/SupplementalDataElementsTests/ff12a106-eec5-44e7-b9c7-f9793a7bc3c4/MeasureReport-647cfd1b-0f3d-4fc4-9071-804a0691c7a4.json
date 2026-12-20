@@ -27,7 +27,7 @@
     },
     {
       "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
-      "valueMarkdown": "Sex Unknown (not male or female), race with text only, ethnicity with a detailed ethnicity and text but no OMB category, no Title 38 extension, and no Coverage."
+      "valueMarkdown": "Sex asked-declined (not male or female), race with text only, ethnicity with a detailed ethnicity and text but no OMB category, no Title 38 extension, and no Coverage."
     }
   ],
   "modifierExtension": [
