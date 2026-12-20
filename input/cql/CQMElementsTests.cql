@@ -26,7 +26,7 @@ codes that are members of them.
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElementsTests.cql
 
-NOTE: This is in the process of being established as the measure CQMElementsTests in MADiE:
+NOTE: This measure is released in MADiE:
 https://madie.cms.gov/measures/6b222ae65b2a42e93507a712/edit/details/
 */
 library CQMElementsTests version '0.2.000-draft'
@@ -39,7 +39,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
 include CQMConcepts version '0.6.000'
-include CQMElements version '0.6.000-draft'
+include CQMElements version '0.6.000'
 
 codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
 
@@ -55,7 +55,9 @@ context Patient
 // the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.
 define "Case": FHIRHelpers.ToString(First(Patient.name.given))
 
-define "Patient Reference": 'Patient/' + FHIRHelpers.ToString(Patient.id)
+// A built encounter's subject is compared with the subject of the encounter it was built from, not with
+// 'Patient/' + Patient.id: MADiE runs a test case with the Patient's id replaced by the test case's own
+// id, so references in the case data don't name the Patient's id there.
 
 // Resources are identified by a readable key (e.g. `inp-01`) in an identifier, not by their ids:
 // MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
@@ -250,7 +252,7 @@ define TestHospitalizationEncountersKeepsLastEncounterElements:
       "Inpatient Hospitalization".period ~ "Find"("Encounters", 'inp-01').period
         and "Inpatient Hospitalization".status = 'finished'
         and "Inpatient Hospitalization".type ~ "Find"("Encounters", 'inp-01').type
-        and "Inpatient Hospitalization".subject.reference = "Patient Reference"
+        and "Inpatient Hospitalization".subject.reference = "Find"("Encounters", 'inp-01').subject.reference
         and "Inpatient Hospitalization".location ~ "Find"("Encounters", 'inp-01').location
     else true
   end
@@ -342,7 +344,7 @@ define TestInpatientHospitalizationEncountersKeepsInpatientElements:
       "Find"("Inpatient Hospitalizations", 'inp-01').period ~ "Find"("Encounters", 'inp-01').period
         and "Find"("Inpatient Hospitalizations", 'inp-01').status = 'finished'
         and "Find"("Inpatient Hospitalizations", 'inp-01').type ~ "Find"("Encounters", 'inp-01').type
-        and "Find"("Inpatient Hospitalizations", 'inp-01').subject.reference = "Patient Reference"
+        and "Find"("Inpatient Hospitalizations", 'inp-01').subject.reference = "Find"("Encounters", 'inp-01').subject.reference
         and "Find"("Inpatient Hospitalizations", 'inp-01').location ~ "Find"("Encounters", 'inp-01').location
     else true
   end
@@ -386,11 +388,15 @@ define TestNormalizeEncounters:
     else true
   end
 
+// The period's start and end are read directly, not with `start of` / `end of`: the normalized period is
+// built in CQL, and MADiE's engine (cql-execution) chooses among FHIRHelpers' ToInterval overloads by
+// testing the argument's type at run time, which fails for a value built in CQL
+// (https://github.com/cqframework/cql-execution/issues/391), so `start of` it is null there.
 define TestNormalizeEncountersPeriodSpansEpisode:
   case "Case"
     when '01-ED-Observation-Inpatient' then
-      start of "Find Normalized"('inp-01').period = @2024-03-01T08:00:00.000Z
-        and end of "Find Normalized"('inp-01').period = @2024-03-05T10:00:00.000Z
+      "Find Normalized"('inp-01').period.start.value = @2024-03-01T08:00:00.000Z
+        and "Find Normalized"('inp-01').period.end.value = @2024-03-05T10:00:00.000Z
     else true
   end
 
@@ -399,7 +405,7 @@ define TestNormalizeEncountersKeepsLastEncounterElements:
     when '01-ED-Observation-Inpatient' then
       "Find Normalized"('inp-01').status = 'finished'
         and "Find Normalized"('inp-01').type ~ "Find"("Encounters", 'inp-01').type
-        and "Find Normalized"('inp-01').subject.reference = "Patient Reference"
+        and "Find Normalized"('inp-01').subject.reference = "Find"("Encounters", 'inp-01').subject.reference
     else true
   end
 

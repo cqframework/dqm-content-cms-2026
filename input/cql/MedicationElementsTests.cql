@@ -67,7 +67,9 @@ context Patient
 // the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.
 define "Case": FHIRHelpers.ToString(First(Patient.name.given))
 
-define "Patient Reference": 'Patient/' + FHIRHelpers.ToString(Patient.id)
+// An element's subject is compared with the subject of the resource it was built from, not with
+// 'Patient/' + Patient.id: MADiE runs a test case with the Patient's id replaced by the test case's own
+// id, so references in the case data don't name the Patient's id there.
 
 // Resources are identified by a readable key (e.g. `mr-01-code`) in an identifier, not by their ids:
 // MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
@@ -177,7 +179,7 @@ define TestMedicationRequestCopiesElements:
         and "Request Element"('mr-01-code').intent = 'order'
         and "Request Element"('mr-01-code').authoredOn = @2026-03-01T12:00:00.000Z
         and "Request Element"('mr-01-code').doNotPerform = false
-        and "Request Element"('mr-01-code').subject.reference = "Patient Reference"
+        and "Request Element"('mr-01-code').subject.reference = "Request"('mr-01-code').subject.reference
         and "Request Element"('mr-01-code').meta ~ "Request"('mr-01-code').meta
         and "Request Element"('mr-01-code').identifier ~ "Request"('mr-01-code').identifier
         and exists "Request"('mr-01-code').category
@@ -199,7 +201,11 @@ define TestMedicationRequestCopiesElements:
 
 // Invariant
 define TestMedicationRequestSubject:
-  AllTrue(MedicationElements.MedicationRequest E return E.subject.reference = "Patient Reference")
+  AllTrue(
+    from MedicationElements.MedicationRequest E, [USQualityCore.MedicationRequest] R
+      where E.id.value = R.id.value
+      return R.subject.reference is not null and E.subject.reference ~ R.subject.reference
+  )
 
 /*
  * MedicationDispense
@@ -231,7 +237,7 @@ define TestMedicationDispenseCopiesElements:
       "Dispense Element"('md-02-code').status = 'completed'
         and "Dispense Element"('md-02-code').whenPrepared = @2026-03-02T10:00:00.000Z
         and "Dispense Element"('md-02-code').whenHandedOver = @2026-03-02T12:00:00.000Z
-        and "Dispense Element"('md-02-code').subject.reference = "Patient Reference"
+        and "Dispense Element"('md-02-code').subject.reference = "Dispense"('md-02-code').subject.reference
         and "Dispense Element"('md-02-code').meta ~ "Dispense"('md-02-code').meta
         and "Dispense Element"('md-02-code').identifier ~ "Dispense"('md-02-code').identifier
         and exists "Dispense"('md-02-code').performer
@@ -249,7 +255,11 @@ define TestMedicationDispenseCopiesElements:
 
 // Invariant
 define TestMedicationDispenseSubject:
-  AllTrue(MedicationElements.MedicationDispense E return E.subject.reference = "Patient Reference")
+  AllTrue(
+    from MedicationElements.MedicationDispense E, [USQualityCore.MedicationDispense] D
+      where E.id.value = D.id.value
+      return D.subject.reference is not null and E.subject.reference ~ D.subject.reference
+  )
 
 /*
  * MedicationAdministration
@@ -277,7 +287,7 @@ define TestMedicationAdministrationCopiesElements:
   case "Case"
     when '03-Administration-Medication-Forms' then
       "Administration Element"('ma-03-code').status = 'completed'
-        and "Administration Element"('ma-03-code').subject.reference = "Patient Reference"
+        and "Administration Element"('ma-03-code').subject.reference = "Administration"('ma-03-code').subject.reference
         and "Administration Element"('ma-03-code').meta ~ "Administration"('ma-03-code').meta
         and "Administration Element"('ma-03-code').identifier ~ "Administration"('ma-03-code').identifier
         and "Administration"('ma-03-code').category is not null
@@ -301,7 +311,11 @@ define TestMedicationAdministrationCopiesElements:
 
 // Invariant
 define TestMedicationAdministrationSubject:
-  AllTrue(MedicationElements.MedicationAdministration E return E.subject.reference = "Patient Reference")
+  AllTrue(
+    from MedicationElements.MedicationAdministration E, [USQualityCore.MedicationAdministration] A
+      where E.id.value = A.id.value
+      return A.subject.reference is not null and E.subject.reference ~ A.subject.reference
+  )
 
 /*
  * Downstream use: one predicate on the normalized medication selects every resource for a drug,
