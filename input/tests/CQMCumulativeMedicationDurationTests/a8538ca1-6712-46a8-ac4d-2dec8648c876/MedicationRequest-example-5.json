@@ -17,6 +17,9 @@
   "subject": {
     "reference": "Patient/a8538ca1-6712-46a8-ac4d-2dec8648c876"
   },
+  "requester": {
+    "reference": "Practitioner/pr-example-5"
+  },
   "authoredOn": "2015-03-25T19:32:52-05:00",
   "dosageInstruction": [
     {

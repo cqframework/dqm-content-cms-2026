@@ -27,7 +27,7 @@
     },
     {
       "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
-      "valueMarkdown": "One resource per US Quality Core profile that USQualityCoreCommon reads, with its extensions, and negation resources whose code has a notDoneValueSet extension or only a coding"
+      "valueMarkdown": "One resource per US Quality Core profile that CQMUSQualityCoreCommon reads, with its extensions, and negation resources whose code has a notDoneValueSet extension or only a coding"
     }
   ],
   "modifierExtension": [
@@ -38,7 +38,7 @@
   ],
   "status": "complete",
   "type": "individual",
-  "measure": "https://madie.cms.gov/Measure/USQualityCoreCommonTests",
+  "measure": "https://madie.cms.gov/Measure/CQMUSQualityCoreCommonTests",
   "period": {
     "start": "2026-01-01",
     "end": "2026-12-31"

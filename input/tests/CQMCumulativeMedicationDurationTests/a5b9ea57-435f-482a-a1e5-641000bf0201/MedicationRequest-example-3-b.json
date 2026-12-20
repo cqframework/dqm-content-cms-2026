@@ -36,6 +36,9 @@
   "subject": {
     "reference": "Patient/a5b9ea57-435f-482a-a1e5-641000bf0201"
   },
+  "requester": {
+    "reference": "Practitioner/pr-example-3-b"
+  },
   "authoredOn": "2020-06-26",
   "dosageInstruction": [
     {

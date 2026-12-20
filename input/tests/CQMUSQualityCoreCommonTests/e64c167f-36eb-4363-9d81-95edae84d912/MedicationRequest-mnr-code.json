@@ -18,6 +18,9 @@
   "subject": {
     "reference": "Patient/e64c167f-36eb-4363-9d81-95edae84d912"
   },
+  "requester": {
+    "reference": "Practitioner/pr-01-accessors"
+  },
   "authoredOn": "2026-03-01T09:00:00.000Z",
   "reasonCode": [
     {

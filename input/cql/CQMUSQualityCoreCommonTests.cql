@@ -21,9 +21,12 @@ CodeableConcept). The `...Extent()` functions call CQMConcepts' toActivityExtent
 tests in detail (codeOptions, versions, nulls); these tests check that each function reads the right element.
 
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
-https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/USQualityCoreCommonTests.cql
+https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMUSQualityCoreCommonTests.cql
+
+NOTE: This measure is currently released in MADiE:
+https://madie.cms.gov/measures/6b284ced5b2a42e93507b972/edit/details/
 */
-library USQualityCoreCommonTests version '0.1.000'
+library CQMUSQualityCoreCommonTests version '0.1.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -31,7 +34,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include USQualityCoreCommon version '0.1.000-draft'
+include CQMUSQualityCoreCommon version '0.1.000'
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 codesystem "LOINC": 'http://loinc.org'

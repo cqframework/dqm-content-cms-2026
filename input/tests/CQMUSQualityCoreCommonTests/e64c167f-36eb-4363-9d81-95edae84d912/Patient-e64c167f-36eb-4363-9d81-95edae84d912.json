@@ -14,7 +14,7 @@
   ],
   "name": [
     {
-      "family": "USQualityCoreCommonTests",
+      "family": "CQMUSQualityCoreCommonTests",
       "given": [
         "01-Accessors"
       ]

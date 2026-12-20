@@ -5,8 +5,20 @@ to enable reuse of data elements and libraries defined in the [US Core](https://
 and [US CQL](https://hl7.org/fhir/us/cql) Common IGs. This library is derived from the QICoreCommon shared library used in FHIR-based
 quality measure specifications. However, most of the functionality that was defined in QICoreCommon is now either in [FHIRCommon](https://hl7.org/fhir/uv/cql/Library-FHIRCommon.html)
 or [USCoreCommon](https://hl7.org/fhir/us/cql/Library-USCoreCommon.html).
+
+NOTE: This library was originally published in US Quality Core 0.5.0. Subsequent review
+as part of measure authoring has identified several issues. These issues have been submitted
+to the relevant libraries for consideration, but the changes are needed for current measure
+development, so this library is a copy of what will be available. Requested changes have 
+been applied and the measure is being released in MADiE in support of current measure authoring.
+
+NOTE: This library is developed in the dqm-content-cms-2026 repository:
+https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMUSQualityCoreCommon.cql
+
+NOTE: This library is currently released in MADiE:
+https://madie.cms.gov/cql-libraries/6b284ba1c637ab95a77a7424/edit/details
 */
-library USQualityCoreCommon version '0.1.000-draft'
+library CQMUSQualityCoreCommon version '0.1.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
