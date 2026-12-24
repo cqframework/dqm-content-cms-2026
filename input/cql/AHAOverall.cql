@@ -1,7 +1,8 @@
+library AHAOverall version '5.3.000-proposed'
+
 /*
-NOTE: Proposed shared library content refactored to use USQualityCore 0.5.0
+NOTE: This library was submitted for round 1 review with version '5.2.000'. The version has been incremented to '5.3.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
 */
-library AHAOverall version '5.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -12,7 +13,9 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include Status version '2.1.000' called Status
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 
@@ -34,7 +37,7 @@ valueset "Patient Provider Interaction": 'http://cts.nlm.nih.gov/fhir/ValueSet/2
 code "Left ventricular systolic dysfunction (disorder)": '134401001' from "SNOMEDCT" display 'Left ventricular systolic dysfunction (disorder)'
 
 parameter "Measurement Period" Interval<DateTime>
-  default Interval[@2026-01-01T00:00:00.000Z, @2027-01-01T00:00:00.000Z)
+  default Interval[@2028-01-01T00:00:00.000Z, @2029-01-01T00:00:00.000Z)
 
 context Patient
 
@@ -48,26 +51,26 @@ context Patient
 */
 define "Heart Failure Outpatient Encounter":
   "Outpatient Encounter" QualifyingEncounter
-    with ( [Condition: "Heart Failure"] ) HeartFailure
-      such that HeartFailure.prevalenceInterval ( ) overlaps day of QualifyingEncounter.period
+    with ( ([FHIR.Condition: "Heart Failure"] ).verified ( ) ) HeartFailure
+      such that HeartFailure.prevalencePeriod ( ) overlaps day of QualifyingEncounter.period
         and HeartFailure.isVerified ( )
     where QualifyingEncounter.period during day of "Measurement Period"
       and QualifyingEncounter.isEncounterFinished ( )
 
 define "Outpatient Encounter":
-  ( [Encounter: "Care Services in Long Term Residential Facility"]
-      union [Encounter: "Home Healthcare Services"]
-      union [Encounter: "Nursing Facility Visit"]
-      union [Encounter: "Office Visit"]
-      union [Encounter: "Outpatient Consultation"]
+  ( [USQualityCore.Encounter: "Care Services in Long Term Residential Facility"]
+      union [USQualityCore.Encounter: "Home Healthcare Services"]
+      union [USQualityCore.Encounter: "Nursing Facility Visit"]
+      union [USQualityCore.Encounter: "Office Visit"]
+      union [USQualityCore.Encounter: "Outpatient Consultation"]
   ) 
 
 /*
 @description: Returns true if patient has confirmed heart transplant complications that start before the end of a heart failure outpatient encounter with history of moderate or severe LVSD 
 */
 define "Has Heart Transplant Complications":
-  exists ( ( [Condition: "Heart Transplant Complications"] ) HeartTransplantComplications
-      let diagnosisStart: Coalesce(start of HeartTransplantComplications.prevalenceInterval(), HeartTransplantComplications.recordedDate)
+  exists ( ( [FHIR.Condition: "Heart Transplant Complications"] ) HeartTransplantComplications
+      let diagnosisStart: Coalesce(start of HeartTransplantComplications.prevalencePeriod(), HeartTransplantComplications.recordedDate)
       with "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD" ModerateOrSevereLVSDHFOutpatientEncounter
         such that date from diagnosisStart on or before date from end of ModerateOrSevereLVSDHFOutpatientEncounter.period
       where HeartTransplantComplications.isVerified ( )
@@ -77,7 +80,7 @@ define "Has Heart Transplant Complications":
 @description: Returns true if patient has a completed LVAD placement that starts before the end of a heart failure outpatient encounter with history of moderate or severe LVSD
 */
 define "Has Left Ventricular Assist Device":
-  exists ( [Procedure: "Left Ventricular Assist Device Placement"] LVADPlacement
+  exists ( [USQualityCore.Procedure: "Left Ventricular Assist Device Placement"] LVADPlacement
       with "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD" ModerateOrSevereLVSDHFOutpatientEncounter
         such that LVADPlacement.performed.toInterval ( ) starts before day of end of ModerateOrSevereLVSDHFOutpatientEncounter.period
       where LVADPlacement.status = 'completed'
@@ -87,12 +90,12 @@ define "Has Left Ventricular Assist Device":
 @description: Returns true if patient has active LVAD complications that start before the end of a heart failure outpatient encounter with history of moderate or severe LVSD
 */
 define "Has Left Ventricular Assist Device Complications":
-  exists ( ( [Condition: "Left Ventricular Assist Device Complications"] ) LVADComplications
-      let diagnosisStart: Coalesce(start of LVADComplications.prevalenceInterval(), LVADComplications.recordedDate)
+  exists ( ( [FHIR.Condition: "Left Ventricular Assist Device Complications"] ) LVADComplications
+      let diagnosisStart: Coalesce(start of LVADComplications.prevalencePeriod(), LVADComplications.recordedDate)
       with "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD" ModerateOrSevereLVSDHFOutpatientEncounter
         such that date from diagnosisStart on or before date from end of ModerateOrSevereLVSDHFOutpatientEncounter.period
       where LVADComplications.isVerified ( )
-  )             
+  )                 
 
 /*
 @description: Returns certain finished encounter types that occurred during the measurement period: 
@@ -110,13 +113,13 @@ define "Qualifying Outpatient Encounter During Measurement Period":
 
 define "Outpatient Encounter or Patient Provider Interaction":
   "Outpatient Encounter"
-    union [Encounter: "Patient Provider Interaction"]
+    union [USQualityCore.Encounter: "Patient Provider Interaction"]
 
 /*
 @description: Returns completed heart tansplant procedures that start before the end of a heart failure outpatient encounter with history of moderate or severe LVSD
 */
 define "Has Heart Transplant":
-  exists ( [Procedure: "Heart Transplant"] HeartTransplant
+  exists ( [USQualityCore.Procedure: "Heart Transplant"] HeartTransplant
       with "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD" ModerateOrSevereLVSDHFOutpatientEncounter
         such that HeartTransplant.performed.toInterval ( ) starts before end of ModerateOrSevereLVSDHFOutpatientEncounter.period
       where HeartTransplant.status = 'completed'
@@ -125,10 +128,18 @@ define "Has Heart Transplant":
 /*
 @description: Returns heart failure outpatient encounters that start before the end of a moderate or severe LVSD finding
 */
+// define "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD":
+//   "Heart Failure Outpatient Encounter" HFOutpatientEncounter
+//     with "Moderate or Severe LVSD Findings" LVSDFindings
+//       such that Coalesce(LVSDFindings.prevalencePeriod(), LVSDFindings.effective.toInterval()) starts before end of HFOutpatientEncounter.period 
+
 define "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD":
   "Heart Failure Outpatient Encounter" HFOutpatientEncounter
     with "Moderate or Severe LVSD Findings" LVSDFindings
-      such that Coalesce(LVSDFindings.prevalenceInterval(), LVSDFindings.effective.toInterval()) starts before end of HFOutpatientEncounter.period 
+      such that Coalesce(
+          start of LVSDFindings.prevalencePeriod(),
+          start of LVSDFindings.effective.toInterval()
+        ) before end of HFOutpatientEncounter.period
 
 /*
 @description: Returns a union  of the following:
@@ -136,16 +147,16 @@ define "Heart Failure Outpatient Encounter with History of Moderate or Severe LV
                 * Moderate or Severe LVSD conditions where the diagnosis has been confirmed as active
 */
 define "Moderate or Severe LVSD Findings":
-  ( [ObservationClinicalResult: "Ejection Fraction"] EjectionFraction
+  ( [USQualityCore.ObservationClinicalResult: "Ejection Fraction"] EjectionFraction
       where EjectionFraction.value as Quantity <= 40 '%'
         and EjectionFraction.status in { 'final', 'amended', 'corrected' }
   )
-    union ( ( ( [Condition: "Moderate or Severe LVSD"] )
-      union ( ( [Condition: "Left ventricular systolic dysfunction (disorder)"] ) LVSDDiagnosis
+    union ( ( ( [FHIR.Condition: "Moderate or Severe LVSD"] )
+      union ( ( [FHIR.Condition: "Left ventricular systolic dysfunction (disorder)"] ) LVSDDiagnosis
         where LVSDDiagnosis.severity in "Moderate or Severe"
       ) ) ModerateOrSevereLVSD
       where ModerateOrSevereLVSD.isVerified ( )
-    ) 
+    )
 
 /*
 @description: Returns true if the patient meets the following criteria:
@@ -176,9 +187,10 @@ define fluent function isOrderedDuringHeartFailureOutpatientEncounter(Medication
       where MedicationRequest.authoredOn during day of ModerateOrSevereLVSDHFOutpatientEncounter.period
         and MedicationRequest.status in { 'active', 'completed' }
         and MedicationRequest.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
-        and not exists ( ["TaskRejected"] TaskReject
+        and not exists ( [USQualityCore.TaskRejected] TaskReject
             where TaskReject.focus.references ( MedicationRequest )
-              and TaskReject.code ~ USQualityCoreCommon."Fulfill"
+              // Round 2: from CQMUSQualityCoreCommon in place of the published USQualityCoreCommon 0.5.0 (#21)
+              and TaskReject.code ~ CQMUSQualityCoreCommon."Fulfill"
         )
   )
 
@@ -190,18 +202,19 @@ define fluent function isMedicationNotRequestedOrderedDuringHeartFailureOutpatie
       where MedicationRequest.authoredOn during day of ModerateOrSevereLVSDHFOutpatientEncounter.period
         and MedicationRequest.status in { 'completed', 'active' }
         and MedicationRequest.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
-        and not exists ( ["TaskRejected"] TaskReject
+        and not exists ( [USQualityCore.TaskRejected] TaskReject
             where TaskReject.focus.references ( MedicationRequest )
-              and TaskReject.code ~ USQualityCoreCommon."Fulfill"
+              // Round 2: from CQMUSQualityCoreCommon in place of the published USQualityCoreCommon 0.5.0 (#21)
+              and TaskReject.code ~ CQMUSQualityCoreCommon."Fulfill"
         )
   )
 
 /*
 @description: Returns true if the given Condition overlaps the heart failure outpatient encounter with history of moderate or severe LVSD at any point
 */
-define fluent function overlapsHeartFailureOutpatientEncounter(Condition USQualityCore.ConditionEncounterDiagnosis):
+define fluent function overlapsHeartFailureOutpatientEncounter(Condition Condition):
   exists ( "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD" ModerateOrSevereLVSDHFOutpatientEncounter
-      where Condition.prevalenceInterval ( ) overlaps day of ModerateOrSevereLVSDHFOutpatientEncounter.period
+      where Condition.prevalencePeriod ( ) overlaps day of ModerateOrSevereLVSDHFOutpatientEncounter.period
         and Condition.isVerified ( )
   )
 
@@ -209,9 +222,9 @@ define fluent function overlapsHeartFailureOutpatientEncounter(Condition USQuali
 @overloaded
 @description: Returns true if the given Condition overlaps after the day of the heart failure outpatient encounter with history of moderate or severe LVSD
 */
-define fluent function overlapsAfterHeartFailureOutpatientEncounter(Condition USQualityCore.ConditionEncounterDiagnosis):
+define fluent function overlapsAfterHeartFailureOutpatientEncounter(Condition Condition):
   exists ( "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD" ModerateOrSevereLVSDHFOutpatientEncounter
-      where Condition.prevalenceInterval ( ) overlaps after day of ModerateOrSevereLVSDHFOutpatientEncounter.period
+      where Condition.prevalencePeriod ( ) overlaps after day of ModerateOrSevereLVSDHFOutpatientEncounter.period
         and Condition.isVerified ( )
   )
 
@@ -231,7 +244,7 @@ define fluent function overlapsAfterHeartFailureOutpatientEncounter(Procedure Pr
 */
 define fluent function overlapsAfterHeartFailureOutpatientEncounter(AllergyIntolerance AllergyIntolerance):
   exists ( "Heart Failure Outpatient Encounter with History of Moderate or Severe LVSD" ModerateOrSevereLVSDHFOutpatientEncounter
-      where Interval[start of AllergyIntolerance.prevalenceInterval ( ), AllergyIntolerance.lastOccurrence]overlaps after day of ModerateOrSevereLVSDHFOutpatientEncounter.period
+      where Interval[start of AllergyIntolerance.prevalencePeriod ( ), AllergyIntolerance.lastOccurrence]overlaps after day of ModerateOrSevereLVSDHFOutpatientEncounter.period
         and AllergyIntolerance.isVerified ( )
   )
           
@@ -248,9 +261,10 @@ define fluent function overlapsAfterHeartFailureOutpatientEncounter(MedicationRe
       ) overlaps after day of ModerateOrSevereLVSDHFOutpatientEncounter.period
         and MedicationRequest.status in { 'active', 'completed' }
         and MedicationRequest.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
-        and not exists ( ["TaskRejected"] TaskReject
+        and not exists ( [USQualityCore.TaskRejected] TaskReject
             where TaskReject.focus.references ( MedicationRequest )
-              and TaskReject.code ~ USQualityCoreCommon."Fulfill"
+              // Round 2: from CQMUSQualityCoreCommon in place of the published USQualityCoreCommon 0.5.0 (#21)
+              and TaskReject.code ~ CQMUSQualityCoreCommon."Fulfill"
         )
   )
 

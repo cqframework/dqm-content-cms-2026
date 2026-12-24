@@ -13,11 +13,11 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCommon
 include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQCommon
 
-include AdultOutpatientEncounters version '5.2.000' called AdultOutpatientEncounters
-include AdvancedIllnessandFrailty version '2.2.000' called AIFrailLTCF
-include Hospice version '7.2.000' called Hospice
-include PalliativeCare version '2.2.000' called PalliativeCare
-include Status version '2.2.000' called Status
+include AdultOutpatientEncounters version '5.0.000' called AdultOutpatientEncounters
+include AdvancedIllnessandFrailty version '2.1.000-proposed' called AIFrailLTCF
+include Hospice version '7.0.000' called Hospice
+include PalliativeCare version '2.0.000' called PalliativeCare
+include Status version '2.1.000' called Status
 include SupplementalDataElements version '6.2.000' called SDE
 
 codesystem "ClaimTypeCodes": 'http://terminology.hl7.org/CodeSystem/claim-type'
@@ -66,9 +66,9 @@ define "Denominator Exclusions":
     )
     or exists "Bilateral Mastectomy Diagnosis"
     or exists "Bilateral Mastectomy Procedure"
-    or AIFrailLTCF."Is Age 66 or Older with Advanced Illness and Frailty"
-    or AIFrailLTCF."Is Age 66 or Older Living Long Term in a Nursing Home"
-    or PalliativeCare."Has Palliative Care in the Measurement Period"
+    or AIFrailLTCF."Is Age 66 Or Older With Advanced Illness And Frailty"
+    or AIFrailLTCF."Is Age 66 Or Older Living Long Term In A Nursing Home"
+    or PalliativeCare."Has Palliative Care In The Measurement Period"
 
  define "Is deceased during measurement period":
      Patient."Deceased during"("Measurement Period")

@@ -1,7 +1,8 @@
+library AdvancedIllnessandFrailty version '2.1.000-proposed'
+
 /*
-NOTE: Proposed shared library content refactored to use USQualityCore 0.5.0
+NOTE: This library was submitted for round 1 review with version '2.0.000'. The version has been incremented to '2.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
 */
-library AdvancedIllnessandFrailty version '2.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -9,9 +10,8 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
-
-include Status version '2.2.000' called Status
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
+include Status version '2.1.000' called Status 
 
 codesystem "LOINC": 'http://loinc.org'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
@@ -31,18 +31,18 @@ parameter "Measurement Period" Interval<DateTime>
 
 context Patient
 
-define "Is Age 66 or Older with Advanced Illness and Frailty":
-   AgeInYearsAt(date from end of "Measurement Period") >= 66
+define "Is Age 66 Or Older With Advanced Illness And Frailty":
+   AgeInYearsAt(date from end of "Measurement Period")>= 66
     and "Has Criteria Indicating Frailty"
-    and ( "Has Advanced Illness in Year Before or During Measurement Period"
-        or "Has Dementia Medications in Year Before or During Measurement Period"
+    and ( "Has Advanced Illness In Year Before Or During Measurement Period"
+        or "Has Dementia Medications In Year Before Or During Measurement Period"
     )
 
-define "Is Age 66 to 80 with Advanced Illness and Frailty or Is Age 81 or Older with Frailty":
-  ( AgeInYearsAt(date from end of "Measurement Period") in Interval[66, 80]
+define "Is Age 66 To 80 With Advanced Illness And Frailty Or Is Age 81 Or Older With Frailty":
+  ( AgeInYearsAt(date from end of "Measurement Period")in Interval[66, 80]
       and "Has Criteria Indicating Frailty"
-      and ( "Has Advanced Illness in Year Before or During Measurement Period"
-          or "Has Dementia Medications in Year Before or During Measurement Period"
+      and ( "Has Advanced Illness In Year Before Or During Measurement Period"
+          or "Has Dementia Medications In Year Before Or During Measurement Period"
       )
   )
     or ( AgeInYearsAt(date from end of "Measurement Period")>= 81
@@ -53,11 +53,10 @@ define "Has Criteria Indicating Frailty":
   exists ( (([USQualityCore.DeviceRequest: "Frailty Device"]).isDeviceOrderPersonalUseDevices()) FrailtyDeviceOrder
       where FrailtyDeviceOrder.authoredOn.toInterval() during day of "Measurement Period"
   )
-    or exists ( (([ObservationScreeningAssessment: "Medical equipment used"]).isAssessmentPerformed()) EquipmentUsed
+    or exists ( (([USQualityCore.ObservationScreeningAssessment: "Medical equipment used"]).isAssessmentPerformed()) EquipmentUsed
         where EquipmentUsed.value as CodeableConcept in "Frailty Device" 
         and EquipmentUsed.effective.toInterval() ends during day of "Measurement Period"
     )
-    // TODO: Consider whether to keep this as the union of problems and encounter diagnoses
     or exists ( (([FHIR.Condition: "Frailty Diagnosis"]).verified()) FrailtyDiagnosis
         where FrailtyDiagnosis.prevalenceInterval() overlaps day of "Measurement Period"
     )
@@ -68,25 +67,20 @@ define "Has Criteria Indicating Frailty":
         where FrailtySymptom.effective.toInterval() overlaps day of "Measurement Period"
     )
 
-define "Has Advanced Illness in Year Before or During Measurement Period":
-// TODO: Consider whether to keep this as the union of problems and encounter diagnoses
-exists ((([Condition: "Advanced Illness"]).verified()) AdvancedIllnessDiagnosis
-where AdvancedIllnessDiagnosis.prevalenceInterval() starts during day of Interval[start of "Measurement Period" - 1 year, end of "Measurement Period"])
+define "Has Advanced Illness In Year Before Or During Measurement Period":
+exists ((([FHIR.Condition: "Advanced Illness"]).verified()) AdvancedIllnessDiagnosis
+where AdvancedIllnessDiagnosis.prevalenceInterval() overlaps day of Interval[start of "Measurement Period" - 1 year, end of "Measurement Period"])
 
-define "Has Dementia Medications in Year Before or During Measurement Period":
-  exists (( ([FHIR.MedicationRequest: "Dementia Medications"]).isMedicationActive()) DementiaMedication
+define "Has Dementia Medications In Year Before Or During Measurement Period":
+  exists (( ([USQualityCore.MedicationRequest: "Dementia Medications"]).isMedicationActive()) DementiaMedication
       where DementiaMedication.medicationRequestPeriod() overlaps day of Interval[start of "Measurement Period" - 1 year, 
         end of "Measurement Period"]
   )
 
-define "Is Age 66 or Older Living Long Term in a Nursing Home":
-  AgeInYearsAt(date from end of "Measurement Period") >= 66
-    and ( ( Last( (([ObservationScreeningAssessment: "Housing status"]).isAssessmentPerformed()) HousingStatus    
+define "Is Age 66 Or Older Living Long Term In A Nursing Home":
+  AgeInYearsAt(date from end of "Measurement Period")>= 66
+    and Last ([USQualityCore.ObservationScreeningAssessment: "Housing status"] HousingStatus    
           where HousingStatus.effective.toInterval() ends on or before 
           day of end of "Measurement Period"
-          sort by 
-          end of effective.toInterval() asc
-      )) LastHousingStatus
-        where LastHousingStatus.value ~ "Lives in nursing home (finding)"
-    ) is not null
-  
+          sort by end of effective.toInterval() asc
+        ).value ~ "Lives in nursing home (finding)"
