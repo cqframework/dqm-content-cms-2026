@@ -98,9 +98,6 @@ define fluent function calendarDayOfOrDayAfter(StartValue DateTime):
 // Round 2: parameter typed USQualityCore.Encounter, since hospitalization() from CQMElements takes one in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21)
 define fluent function fromDayOfStartOfHospitalizationToDayAfterAdmission(TheEncounter USQualityCore.Encounter):
 	Interval[ date from (start of TheEncounter.hospitalization()), date from (start of TheEncounter.period) + 1 days]
-	
+  	
 define fluent function isReasonForVisit(condition FHIR.Condition, encounter USQualityCore.Encounter):
   encounter.reasonReference.references(condition)	
-// Round 2: parameter typed USQualityCore.Encounter, since hospitalization() from CQMElements takes one in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21)
-define fluent function fromDayOfStartOfHospitalizationToDayAfterAdmission(TheEncounter USQualityCore.Encounter):
-	Interval[ date from (start of TheEncounter.hospitalization()), date from (start of TheEncounter.period) + 1 days]
