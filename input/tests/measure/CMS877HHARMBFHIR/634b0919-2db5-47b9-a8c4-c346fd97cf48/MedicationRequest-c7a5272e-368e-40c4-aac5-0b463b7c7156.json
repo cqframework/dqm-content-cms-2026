@@ -1,0 +1,44 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "c7a5272e-368e-40c4-aac5-0b463b7c7156",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1213.9"
+          }
+        ],
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "105925",
+        "display": "phenylbutazone 200 MG Oral Tablet"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/634b0919-2db5-47b9-a8c4-c346fd97cf48"
+  },
+  "requester": {
+    "reference": "Patient/634b0919-2db5-47b9-a8c4-c346fd97cf48"
+  },
+  "dosageInstruction": [
+    {
+      "timing": {
+        "repeat": {
+          "boundsPeriod": {
+            "start": "2028-01-15T00:00:00.000+00:00",
+            "end": "2028-02-03T00:00:00.000+00:00"
+          }
+        }
+      }
+    }
+  ]
+}

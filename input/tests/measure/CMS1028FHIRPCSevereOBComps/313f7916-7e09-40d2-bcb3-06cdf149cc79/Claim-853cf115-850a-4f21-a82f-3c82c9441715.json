@@ -1,0 +1,151 @@
+{
+  "resourceType": "Claim",
+  "id": "853cf115-850a-4f21-a82f-3c82c9441715",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/313f7916-7e09-40d2-bcb3-06cdf149cc79"
+  },
+  "created": "2028-11-08",
+  "provider": {
+    "reference": "Organization/b8b60103-3fce-4e92-8033-e927093ca902"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.114"
+              }
+            ],
+            "system": "http://loinc.org",
+            "code": "20570-8",
+            "display": "Hematocrit [Volume Fraction] of Blood by calculation"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://terminology.hl7.org/ValueSet/POAIndicators"
+              }
+            ],
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "A32.7",
+            "display": "Listerial sepsis"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "N"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/7605857a-12f9-44d7-b775-5dab23c74edd"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1,
+        2
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555",
+            "display": "Expense"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-02-01T08:00:00.000+00:00",
+        "end": "2028-02-05T08:15:36.000+00:00"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/0900a9e9-8904-49a8-994c-a116c1675762"
+        }
+      ],
+      "detail": [
+        {
+          "sequence": 1,
+          "productOrService": {
+            "coding": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                    "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+                  }
+                ],
+                "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+                "code": "99555",
+                "display": "Expense"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

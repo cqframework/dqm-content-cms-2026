@@ -1,0 +1,148 @@
+{
+  "resourceType": "Claim",
+  "id": "0812a702-c8b1-402a-a775-990fb089f4e6",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/50cce45f-635d-4fcd-9a4b-3b1010714b84"
+  },
+  "created": "2028-11-08",
+  "provider": {
+    "reference": "Practitioner/38cb5f00-34fd-4b98-8672-ee4f30aee8cd"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "O43.229",
+            "display": "Placenta increta, unspecified trimester"
+          }
+        ]
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+              "code": "discharge",
+              "display": "Discharge Diagnosis"
+            }
+          ]
+        }
+      ],
+      "onAdmission": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "identifier": {
+        "type": {
+          "coding": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                  "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+                }
+              ],
+              "system": "https://nahdo.org/sopt",
+              "code": "19",
+              "display": "Medicare Other"
+            }
+          ]
+        },
+        "period": {
+          "start": "2028-01-01",
+          "end": "2028-12-31"
+        }
+      },
+      "coverage": {
+        "reference": "Coverage/4479fbe4-b148-4f5c-9953-cfee30b4beb9"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "99232"
+          }
+        ]
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/d48d79ac-0274-4a97-9b93-9c890f1905f0"
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        2
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "99233"
+          }
+        ]
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/d48d79ac-0274-4a97-9b93-9c890f1905f0"
+        }
+      ]
+    }
+  ],
+  "total": {
+    "value": 3800,
+    "currency": "USD"
+  }
+}

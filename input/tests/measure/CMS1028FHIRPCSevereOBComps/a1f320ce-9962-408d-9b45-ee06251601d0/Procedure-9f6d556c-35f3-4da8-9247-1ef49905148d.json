@@ -1,0 +1,38 @@
+{
+  "resourceType": "Procedure",
+  "id": "9f6d556c-35f3-4da8-9247-1ef49905148d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2028-04-05T13:35:00.000+00:00"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.59"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "11466000",
+        "display": "Cesarean section (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a1f320ce-9962-408d-9b45-ee06251601d0"
+  },
+  "performedPeriod": {
+    "start": "2028-02-01T08:00:00.000+00:00",
+    "end": "2028-02-05T08:15:00.000+00:00"
+  }
+}

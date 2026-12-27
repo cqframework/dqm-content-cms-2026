@@ -1,0 +1,151 @@
+{
+  "resourceType": "Claim",
+  "id": "7359ebad-49c8-49c8-b78e-dea38f40bb56",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/50c2615d-0000-442c-92b1-3c3de55e19f7"
+  },
+  "created": "2028-11-08",
+  "provider": {
+    "reference": "Organization/aba6e83b-1bc2-4879-aad9-3adf74baefe9"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.311"
+              }
+            ],
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "M30.0",
+            "display": "Polyarteritis nodosa"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://terminology.hl7.org/ValueSet/POAIndicators"
+              }
+            ],
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "A32.7",
+            "display": "Listerial sepsis"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "N"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/60cd5228-db88-488d-b8be-a0793ca31147"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1,
+        2
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555",
+            "display": "Expense"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-02-01T08:00:00.000+00:00",
+        "end": "2028-02-05T08:15:36.000+00:00"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/397429e9-c608-42bf-b068-683b66076e6f"
+        }
+      ],
+      "detail": [
+        {
+          "sequence": 1,
+          "productOrService": {
+            "coding": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                    "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+                  }
+                ],
+                "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+                "code": "99555",
+                "display": "Expense"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

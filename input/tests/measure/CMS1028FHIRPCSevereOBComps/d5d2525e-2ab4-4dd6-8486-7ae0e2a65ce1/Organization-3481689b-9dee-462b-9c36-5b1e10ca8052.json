@@ -1,0 +1,11 @@
+{
+  "resourceType": "Organization",
+  "id": "3481689b-9dee-462b-9c36-5b1e10ca8052",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-organization"
+    ]
+  },
+  "active": true,
+  "name": "Blue Cross Blue Shield of Texas"
+}

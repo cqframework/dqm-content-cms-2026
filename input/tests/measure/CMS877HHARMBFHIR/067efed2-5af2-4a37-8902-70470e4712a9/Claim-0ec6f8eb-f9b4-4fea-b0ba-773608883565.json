@@ -1,0 +1,119 @@
+{
+  "resourceType": "Claim",
+  "id": "0ec6f8eb-f9b4-4fea-b0ba-773608883565",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/claim-type"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/067efed2-5af2-4a37-8902-70470e4712a9"
+  },
+  "created": "2028-05-08",
+  "provider": {
+    "reference": "Organization/7d7a400f-cd97-4e40-83e7-5e073a895251"
+  },
+  "priority": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/process-priority"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal",
+        "display": "Normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.144"
+              }
+            ],
+            "system": "http://snomed.info/sct",
+            "code": "1363608007",
+            "display": "Acute nontraumatic subdural hemorrhage of spinal cord (disorder)"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://terminology.hl7.org/ValueSet/POAIndicators"
+              }
+            ],
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "U"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/30cf8942-a66f-4732-b417-3ef42af679c7"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555",
+            "display": "Expense"
+          }
+        ]
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/62d21166-2d0a-4edb-a1fb-60ccd5fb5082"
+        }
+      ]
+    }
+  ]
+}

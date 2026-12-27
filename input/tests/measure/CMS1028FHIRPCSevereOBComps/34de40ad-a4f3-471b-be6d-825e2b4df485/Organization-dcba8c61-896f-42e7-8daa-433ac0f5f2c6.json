@@ -1,0 +1,11 @@
+{
+  "resourceType": "Organization",
+  "id": "dcba8c61-896f-42e7-8daa-433ac0f5f2c6",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-organization"
+    ]
+  },
+  "active": true,
+  "name": "Westside General Hospital"
+}

@@ -1,0 +1,41 @@
+{
+  "resourceType": "Observation",
+  "id": "064d0022-018e-4a53-afac-b79094db3de5",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam",
+          "display": "exam",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "93857-1",
+        "display": "Date and time of obstetric delivery"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/d128dd74-b827-4442-99d6-d9437ad09e07"
+  },
+  "effectiveDateTime": "2028-02-01T08:00:00.000+00:00",
+  "performer": [
+    {
+      "reference": "Organization/b0809aa5-641c-484e-b933-d196302090d7"
+    }
+  ],
+  "valueDateTime": "2028-02-01T08:00:00.000+00:00"
+}

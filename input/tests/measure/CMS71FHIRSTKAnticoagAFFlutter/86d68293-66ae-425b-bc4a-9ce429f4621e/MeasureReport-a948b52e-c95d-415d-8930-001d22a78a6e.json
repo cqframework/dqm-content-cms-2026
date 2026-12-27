@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "a948b52e-c95d-415d-8930-001d22a78a6e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "03d049f9-e1fd-4ae1-97e2-95d21af803cf-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "86d68293-66ae-425b-bc4a-9ce429f4621e"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#03d049f9-e1fd-4ae1-97e2-95d21af803cf-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives CMP during inpatient encounter. No ED. No Obs. Testing HospitalizationWithObservation function\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/86d68293-66ae-425b-bc4a-9ce429f4621e"
+    },
+    {
+      "reference": "Condition/d8f30aa5-f1c3-4587-ae42-d53ba7574788"
+    },
+    {
+      "reference": "Encounter/7c0de6e2-ebb5-4461-9d12-d712d27510ba"
+    },
+    {
+      "reference": "Procedure/23b4766e-59c9-4ab0-8877-ea1b6137ca33"
+    },
+    {
+      "reference": "Coverage/966234ef-4b0b-4d1e-9318-dcfaa92b1d86"
+    },
+    {
+      "reference": "Condition/d9eeb651-2345-468c-8a4c-99625509aaac"
+    },
+    {
+      "reference": "Claim/43249755-a5e7-485b-9f9e-017b7f3b0afe"
+    },
+    {
+      "reference": "Organization/ce515f0a-8786-478e-aea7-a7056c5148a8"
+    },
+    {
+      "reference": "Practitioner/0246d2af-d00c-4652-aa5f-dcfe3ca8c37a"
+    }
+  ]
+}

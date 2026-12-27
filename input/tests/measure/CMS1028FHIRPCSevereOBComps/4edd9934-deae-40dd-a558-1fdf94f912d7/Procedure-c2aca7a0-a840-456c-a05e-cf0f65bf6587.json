@@ -1,0 +1,35 @@
+{
+  "resourceType": "Procedure",
+  "id": "c2aca7a0-a840-456c-a05e-cf0f65bf6587",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2016-04-05T13:35:00.000+00:00"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.59"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "10745001",
+        "display": "Delivery of transverse presentation (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/4edd9934-deae-40dd-a558-1fdf94f912d7"
+  },
+  "performedDateTime": "2028-02-01T08:00:00.000+00:00"
+}

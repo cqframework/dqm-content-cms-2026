@@ -1,0 +1,39 @@
+{
+  "resourceType": "Observation",
+  "id": "57fe7048-45e5-4b39-bfde-6aa50095d513",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam",
+          "display": "exam",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "https://www.cms.gov/medicare/coding-billing/icd-10-codes",
+        "code": "O43.219"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/88bf07ab-7d0d-4610-a2f1-15b1774d33fa"
+  },
+  "effectiveDateTime": "2028-02-01T08:00:00.000Z",
+  "performer": [
+    {
+      "reference": "Organization/c8f9912e-efed-4dac-bddc-76f911a5e685"
+    }
+  ]
+}

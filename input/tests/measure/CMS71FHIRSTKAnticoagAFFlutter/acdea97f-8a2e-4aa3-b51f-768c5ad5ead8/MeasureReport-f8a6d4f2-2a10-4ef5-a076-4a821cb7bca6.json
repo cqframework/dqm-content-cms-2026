@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "f8a6d4f2-2a10-4ef5-a076-4a821cb7bca6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "eeeb7948-b17a-4c51-bcee-58da0eb1aaeb-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "acdea97f-8a2e-4aa3-b51f-768c5ad5ead8"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#eeeb7948-b17a-4c51-bcee-58da0eb1aaeb-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "No discharge status indicated. Testing DENEX logic (intentional fail) with disposition to ICD\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/acdea97f-8a2e-4aa3-b51f-768c5ad5ead8"
+    },
+    {
+      "reference": "Encounter/c126a072-18d9-4211-a646-d13694c6e084"
+    },
+    {
+      "reference": "Encounter/be596f8f-ab8c-4d03-b44e-47423bba31dd"
+    },
+    {
+      "reference": "Claim/8c5abaf3-c4c6-4903-bcf2-0da387f94bdc"
+    },
+    {
+      "reference": "Coverage/773a0527-a0d4-4507-a4ba-393cede75081"
+    },
+    {
+      "reference": "Procedure/28fef357-6388-45bb-a4cc-e20c1c7699c7"
+    },
+    {
+      "reference": "Condition/326d0bd2-1d47-4ce7-a9b3-caf95ebca76b"
+    },
+    {
+      "reference": "Organization/a6fb646a-81f8-4683-b286-411621cf4414"
+    },
+    {
+      "reference": "Practitioner/cbd82079-a957-4860-b1fd-40375a5b95ea"
+    }
+  ]
+}

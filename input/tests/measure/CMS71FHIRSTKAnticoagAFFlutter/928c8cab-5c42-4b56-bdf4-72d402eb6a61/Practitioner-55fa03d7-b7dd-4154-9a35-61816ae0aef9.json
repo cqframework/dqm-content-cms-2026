@@ -1,0 +1,21 @@
+{
+  "resourceType": "Practitioner",
+  "id": "55fa03d7-b7dd-4154-9a35-61816ae0aef9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "use": "temp",
+      "system": "urn:oid:2.16.840.1.113883.4.4",
+      "value": "22"
+    }
+  ],
+  "name": [
+    {
+      "family": "IPPass"
+    }
+  ]
+}

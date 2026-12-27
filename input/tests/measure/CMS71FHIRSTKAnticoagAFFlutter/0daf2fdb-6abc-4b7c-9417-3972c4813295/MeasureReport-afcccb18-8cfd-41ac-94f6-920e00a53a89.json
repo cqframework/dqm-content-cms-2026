@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "afcccb18-8cfd-41ac-94f6-920e00a53a89",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "da673e21-b7c5-4c58-b5e4-9833617517ac-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "0daf2fdb-6abc-4b7c-9417-3972c4813295"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#da673e21-b7c5-4c58-b5e4-9833617517ac-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Atrial Ablation starts after OccA Enc start time using Date Time. \n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/0daf2fdb-6abc-4b7c-9417-3972c4813295"
+    },
+    {
+      "reference": "Coverage/30c0dc82-c5a5-4637-b99b-e1e8dbbde763"
+    },
+    {
+      "reference": "Claim/f65aef67-6efa-43f6-a03e-977335a53f64"
+    },
+    {
+      "reference": "Encounter/92416172-6484-4a0e-b347-e5f10b87c587"
+    },
+    {
+      "reference": "Procedure/5d611f91-3571-4899-8033-34b5fa86ef10"
+    },
+    {
+      "reference": "Condition/d2e22ce3-bbc0-4beb-8321-2e84de0671b1"
+    },
+    {
+      "reference": "Organization/f2e33fac-9c63-4172-a7da-1d813ff84614"
+    },
+    {
+      "reference": "Practitioner/40eed4ea-9a8a-41d7-a830-24280e892d74"
+    }
+  ]
+}

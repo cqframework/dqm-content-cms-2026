@@ -1,0 +1,48 @@
+{
+  "resourceType": "Encounter",
+  "id": "6302f586-51ab-403c-8bc6-c55c453ede9a",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "183452005"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/e0de8852-5685-4892-899c-a8e225f8eb92"
+  },
+  "period": {
+    "start": "2028-02-01T08:00:00.000+00:00",
+    "end": "2028-02-05T08:15:00.000+00:00"
+  },
+  "reasonReference": [
+    {
+      "reference": "Condition/62292c8d-8944-4017-bd07-5ec08b72e31a"
+    }
+  ],
+  "hospitalization": {
+    "dischargeDisposition": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "371828006",
+          "display": "Patient deceased during stay (discharge status = dead) (finding)"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "96442dd6-799e-45a5-9f65-86de64896728",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "532fa7f2-b4f0-48bc-af73-d0a4728056df-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "94236514-cb6c-4e1b-8235-69e8ccc4ad05"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#532fa7f2-b4f0-48bc-af73-d0a4728056df-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "2 Time of Delivery assessments.  1st one is during the encounter.  The 2nd one is after the encounter.  1st:  Result date/Time of delivery (based on assessment performed) is equal to encounter end. 2nd:  Result date/time after encounter.\n"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "2 Time of Delivery assessments.  1st one is during the encounter.  The 2nd one is after the encounter.  1st:  Result date/Time of delivery (based on assessment performed) is equal to encounter end. 2nd:  Result date/time after encounter.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1028FHIRPCSevereOBComps",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "NumeratorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    },
+    {
+      "id": "Group_2",
+      "population": [
+        {
+          "id": "InitialPopulation_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "NumeratorExclusion_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/94236514-cb6c-4e1b-8235-69e8ccc4ad05"
+    },
+    {
+      "reference": "Observation/d5d9fe3f-d449-41f1-b5bb-6c2ffaa54cc9"
+    },
+    {
+      "reference": "Observation/fac6858c-4f6a-4747-bfa1-9d911e8d89ae"
+    },
+    {
+      "reference": "Observation/26a11139-3a91-4f4a-b12e-6a825e5566b5"
+    },
+    {
+      "reference": "Encounter/9d5d1849-ca7a-43e3-8e5d-cc54ca40379d"
+    },
+    {
+      "reference": "Procedure/491d364b-e17e-40e1-b7e9-c31c8ec2a10a"
+    },
+    {
+      "reference": "Coverage/fb3eecbf-f6d3-4f14-8443-8b0147ff2654"
+    },
+    {
+      "reference": "Organization/9ab1c3b7-4a86-47cb-a7e5-e50b63f8bc67"
+    },
+    {
+      "reference": "Practitioner/95d149db-0f0a-4f69-bf09-ae03db134c29"
+    }
+  ]
+}

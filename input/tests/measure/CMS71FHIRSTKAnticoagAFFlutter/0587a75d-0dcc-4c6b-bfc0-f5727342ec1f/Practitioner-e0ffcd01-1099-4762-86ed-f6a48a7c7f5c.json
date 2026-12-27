@@ -1,0 +1,23 @@
+{
+  "resourceType": "Practitioner",
+  "id": "e0ffcd01-1099-4762-86ed-f6a48a7c7f5c",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9999999896"
+    }
+  ],
+  "name": [
+    {
+      "family": "NUMERPass",
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ]
+}

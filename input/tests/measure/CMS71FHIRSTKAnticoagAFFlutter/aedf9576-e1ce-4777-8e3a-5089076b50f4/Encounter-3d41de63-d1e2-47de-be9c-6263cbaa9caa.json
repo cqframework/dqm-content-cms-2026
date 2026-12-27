@@ -1,0 +1,53 @@
+{
+  "resourceType": "Encounter",
+  "id": "3d41de63-d1e2-47de-be9c-6263cbaa9caa",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "32485007"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/aedf9576-e1ce-4777-8e3a-5089076b50f4"
+  },
+  "period": {
+    "start": "2028-02-08T08:00:00.000Z",
+    "end": "2028-02-10T08:15:00.000Z"
+  },
+  "length": {
+    "value": 2,
+    "unit": "days"
+  },
+  "diagnosis": [
+    {
+      "condition": {
+        "reference": "Condition/594b664f-554b-4a71-bfea-90a04550a7c1"
+      },
+      "use": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+            "code": "billing",
+            "display": "Billing"
+          }
+        ]
+      },
+      "rank": 1
+    }
+  ]
+}

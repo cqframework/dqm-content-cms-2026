@@ -1,0 +1,21 @@
+{
+  "resourceType": "Practitioner",
+  "id": "2f4423f8-a4e3-4e22-9c78-bf765626e175",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "use": "temp",
+      "system": "urn:oid:2.16.840.1.113883.4.4",
+      "value": "Practitioner-23"
+    }
+  ],
+  "name": [
+    {
+      "family": "DENEXCEPPass"
+    }
+  ]
+}

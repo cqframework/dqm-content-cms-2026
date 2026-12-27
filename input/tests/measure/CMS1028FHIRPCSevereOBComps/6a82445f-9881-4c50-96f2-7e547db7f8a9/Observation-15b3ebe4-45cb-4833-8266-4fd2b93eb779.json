@@ -1,0 +1,48 @@
+{
+  "resourceType": "Observation",
+  "id": "15b3ebe4-45cb-4833-8266-4fd2b93eb779",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "laboratory",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.127"
+          }
+        ],
+        "system": "http://loinc.org",
+        "code": "13056-7",
+        "display": "Platelets [#/volume] in Plasma by Automated count"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/6a82445f-9881-4c50-96f2-7e547db7f8a9"
+  },
+  "effectiveDateTime": "2028-01-31T07:00:00.000+00:00",
+  "issued": "2028-01-31T07:00:00.000+00:00",
+  "valueQuantity": {
+    "value": 300,
+    "unit": "[the number ten for arbitrary powers<sup>-3</sup>]/microliter",
+    "system": "http://unitsofmeasure.org",
+    "code": "10^-3/uL"
+  }
+}

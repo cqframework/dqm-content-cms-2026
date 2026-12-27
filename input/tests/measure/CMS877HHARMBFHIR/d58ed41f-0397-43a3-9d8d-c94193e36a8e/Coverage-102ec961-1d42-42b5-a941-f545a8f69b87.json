@@ -1,0 +1,34 @@
+{
+  "resourceType": "Coverage",
+  "id": "102ec961-1d42-42b5-a941-f545a8f69b87",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+    ]
+  },
+  "status": "active",
+  "subscriberId": "523435",
+  "beneficiary": {
+    "reference": "Patient/d58ed41f-0397-43a3-9d8d-c94193e36a8e"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+          }
+        ],
+        "system": "https://nahdo.org/sopt",
+        "code": "81",
+        "display": "Self-pay (Includes applicants for insurance and Medicaid applicants)"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "reference": "Patient/d58ed41f-0397-43a3-9d8d-c94193e36a8e"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "c65c5bda-868d-46af-9c1c-9351889cd373",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "completed",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.22"
+          }
+        ],
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "855288",
+        "display": "warfarin sodium 1 MG Oral Tablet"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/2fc8dd1b-aa16-42cc-a6a3-24ddddc0baa4"
+  },
+  "authoredOn": "2028-08-01T09:00:00.000+00:00",
+  "requester": {
+    "reference": "Patient/2fc8dd1b-aa16-42cc-a6a3-24ddddc0baa4"
+  },
+  "dosageInstruction": [
+    {
+      "timing": {
+        "repeat": {
+          "frequency": 2,
+          "periodUnit": "d"
+        }
+      }
+    }
+  ]
+}

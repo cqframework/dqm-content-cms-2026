@@ -1,0 +1,56 @@
+{
+  "resourceType": "Condition",
+  "id": "481f92e3-2afa-4d5d-b607-7401fa0285ee",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "clinicalStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active"
+      }
+    ]
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "version": "2021-09",
+        "code": "111297002",
+        "display": "Nonparalytic stroke (disorder)",
+        "userSelected": true
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+        "code": "principal",
+        "display": "Principal Diagnosis"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/017a2267-f463-47a6-8b8b-dc91465e0869"
+  },
+  "recordedDate": "2028-10-13T08:00:00.000Z"
+}

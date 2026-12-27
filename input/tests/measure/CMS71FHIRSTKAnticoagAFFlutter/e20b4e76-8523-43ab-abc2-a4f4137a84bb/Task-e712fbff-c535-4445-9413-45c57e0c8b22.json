@@ -1,0 +1,35 @@
+{
+  "resourceType": "Task",
+  "id": "e712fbff-c535-4445-9413-45c57e0c8b22",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-taskrejected"
+    ]
+  },
+  "status": "rejected",
+  "statusReason": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "183932001",
+        "userSelected": true
+      }
+    ]
+  },
+  "intent": "order",
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/CodeSystem/task-code",
+        "code": "fulfill"
+      }
+    ]
+  },
+  "focus": {
+    "reference": "MedicationRequest/53fee6c5-b626-4ad5-8bd1-0df007bc8d7e"
+  },
+  "executionPeriod": {
+    "start": "2028-11-20T07:16:00.000Z",
+    "end": "2028-11-24T08:15:00.000Z"
+  }
+}

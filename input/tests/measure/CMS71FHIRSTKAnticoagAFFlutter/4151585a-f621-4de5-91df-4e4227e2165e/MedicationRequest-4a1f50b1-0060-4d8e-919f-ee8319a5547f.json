@@ -1,0 +1,26 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "4a1f50b1-0060-4d8e-919f-ee8319a5547f",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1006608"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/4151585a-f621-4de5-91df-4e4227e2165e"
+  },
+  "authoredOn": "2028-10-10T09:30:00.000Z",
+  "requester": {
+    "reference": "Practitioner/5bc70c11-8d2f-44ee-9a2d-ea88dc608294"
+  }
+}

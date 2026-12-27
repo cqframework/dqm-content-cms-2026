@@ -1,0 +1,32 @@
+{
+  "resourceType": "Procedure",
+  "id": "dadc0f1f-50ae-4228-afee-f34002536e65",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.209"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "180207008",
+        "display": "Intravenous blood transfusion of packed cells (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/b10579d2-17c9-45b6-b689-6bafedc27a37"
+  },
+  "performedPeriod": {
+    "start": "2028-05-04T10:00:00.000Z",
+    "end": "2028-05-04T11:00:00.000Z"
+  }
+}

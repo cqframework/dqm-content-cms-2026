@@ -1,0 +1,333 @@
+{
+  "resourceType": "Group",
+  "id": "CMS877HHARMBFHIR",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/artifact-testArtifact",
+      "valueCanonical": "https://madie.cms.gov/Measure/CMS877HHARMBFHIR"
+    }
+  ],
+  "active": true,
+  "type": "person",
+  "actual": true,
+  "member": [
+    {
+      "entity": {
+        "reference": "Patient/01684161-d93a-49bc-aa8d-02ee0a833142",
+        "display": "CoagulationDisorderOnEncounter DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/06180986-3bd0-43ea-bdc5-bd4a0f6d052f",
+        "display": "EncounterEnds1MinAfterMp IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/067efed2-5af2-4a37-8902-70470e4712a9",
+        "display": "CriticalBleedAfterAnticoag NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/0a16d374-4afb-4b8b-aced-17786a0e3302",
+        "display": "ObstetricalClaimDxOnEncounter DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/105eacd9-16c5-4f22-b34a-169a283e17ec",
+        "display": "EncounterEnds1MinBeforeMp IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/109bc3ba-e109-4244-be91-fa0555d1e012",
+        "display": "EncounterEndsAtMpEnd IPOPPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/11512ba1-2e5a-4e19-b571-70a7c9423028",
+        "display": "BleedPoaY DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/11ce0d5e-98c3-4167-9a79-c1923a7db4ec",
+        "display": "HemoglobinThirdLab24HrsPlus1Min NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/11f12709-011a-44ff-abec-f856c457791a",
+        "display": "ObstetricReasonCode DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/166e12cb-f2f4-46d7-8e41-20cdfbd7708a",
+        "display": "CriticalBleedingWithoutClaim NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/1cc04a4f-17ec-4466-a84e-830565fadb7c",
+        "display": "CriticalBleedStartsSameMinuteAsAnticoag NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/20116c41-dfb5-4c20-8fdc-d83968e127e0",
+        "display": "InpatientNotFinished IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/23871b32-dbad-44f8-a767-e2e89a3dbb8b",
+        "display": "CriticalBleedPoaUAfterAnticoag NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/289d5624-dd09-4f78-ad96-14a94f31e435",
+        "display": "AnticoagulantNonQualifyingCode IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/295878ef-f912-4e5d-bfce-97bdb3a0870b",
+        "display": "CriticalBleedingOutsideHospital NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/2bc9077c-2e8f-44f1-b546-266b2646bf44",
+        "display": "AnticoagulantNotInpatient IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/2ed76c77-8295-47ad-b7ed-911fb780b27f",
+        "display": "CriticalEncounterDxWithoutStandaloneDiagnosis NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/2fc8dd1b-aa16-42cc-a6a3-24ddddc0baa4",
+        "display": "HemoglobinThirdLabHigherThanSecond NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/37841de1-eba9-4719-84d3-bee1480d12c4",
+        "display": "HigherConfirmatoryLabExistsWithin24Hrs NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/39e32c33-de8a-4023-b488-9aa1111fbe8d",
+        "display": "NonCriticalBleedPoaUAfterAnticoagWithTransfusion NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/3b5ba1b3-0ab7-4037-abfd-a1a9e2053a19",
+        "display": "AnticoagulantNotCompleted IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/4308c79a-e750-4b02-8f08-299677a4bced",
+        "display": "SecondHemoglobinPreliminary NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/4454f72a-1ae0-46d3-a133-f88651c6c80b",
+        "display": "CriticalBleedingClaimPOAPresent NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/47b974c0-e1b4-4c69-bd8b-ed09005c5c96",
+        "display": "CoagulationDisorderEncounterCondition DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/53392bd1-e5ae-4d15-b007-719017f82cac",
+        "display": "HemoglobinDropLessThan3 NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/5cf88bc8-5649-4077-9a1a-98e7d095c402",
+        "display": "ClaimEncounterDxCoagDisorder DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/5d406c69-1e15-46d4-b483-c533513d9870",
+        "display": "MedInteraction RiskVariable"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/634b0919-2db5-47b9-a8c4-c346fd97cf48",
+        "display": "MedInteractionNSAIDs RiskVariable"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/77d16fbb-9297-48f7-b06c-1111eedd1c4d",
+        "display": "TwoEpisodesOneExcludedOneNumerator NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/784cd951-27dc-4b23-a3a6-b5689ed1bb06",
+        "display": "Age17OneDayShort IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/786566d4-9269-42af-a498-a1ad0f30a235",
+        "display": "DialysisNotCompleted DENEXFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/939ff732-af2b-4a8d-b754-336efc80b89b",
+        "display": "HospWithObsDuration47Hrs59Min DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/a9730699-20ca-424a-96c3-6a0c75b6d91f",
+        "display": "ObsGap1Hr1MinMedOnlyInObs IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/a9c8dfd0-0906-4f65-9420-ed68ec117bc0",
+        "display": "NonCriticalTransfusionEnds120HrsPlus1Min NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/aabd0a0a-5ce7-4f83-a89a-c819aeb21b5e",
+        "display": "HemoglobinDropExact48And24HrBounds NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/aae539fa-4d7c-4a8e-baf5-1f19d2a0631b",
+        "display": "CrossEpisodeEvidenceDoesNotCombine NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/ac4369a6-e66f-4249-ada3-a87480d00033",
+        "display": "HospWithObs48HrsPlus1Min DENEXFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/b10579d2-17c9-45b6-b689-6bafedc27a37",
+        "display": "NonCriticalBleedingPOAAbsent NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/b348ac09-5f42-4909-b276-52492f3e7534",
+        "display": "EdObsChainExact1Hr IPOPPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/bbced644-1137-4db0-83b1-9811bb86999c",
+        "display": "CriticalBleedPoaNullAfterAnticoag NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/bd1eaa2f-dbef-4e38-89c5-1e436e0ce45d",
+        "display": "NonCriticalTransfusion47Hrs59Min NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/bfd1e304-b8f5-4515-a5ce-db65629e2406",
+        "display": "NonCriticalTransfusionEndsAt120HrsAfterAnticoag NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/c5b8d356-fa59-4075-9d30-04dc4bf335b1",
+        "display": "AdultFinishedInpatient IPOPPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/cf5d3d94-45ac-4667-8f9f-aed1e4396f3b",
+        "display": "CriticalClaimNotRelatedToStay NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/d3521531-4858-4206-a235-8cbef97021a8",
+        "display": "NonCriticalTransfusionAt48Hrs NUMERPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/d58ed41f-0397-43a3-9d8d-c94193e36a8e",
+        "display": "BleedPoaClinicallyUndetermined DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/de4266e9-3033-430e-acff-3e7cff1ac742",
+        "display": "ObstetricalDxOnEncounter DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/e2982c2b-c431-4281-b102-aeed2b77243f",
+        "display": "Age18AtEncounterStart IPOPPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/e4afe726-04da-4c36-ae52-56f820855079",
+        "display": "NonInpatientEncounterCode IPOPFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/eeec1229-1b39-422d-b738-90e1fb697ec6",
+        "display": "EcmoDuringHospitalization DENEXPass"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/efbf5ebd-c928-43c0-aac8-d198f8796b2e",
+        "display": "x"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/f947230a-0885-4215-884b-91dacd6071ef",
+        "display": "HemoglobinSecondLab48HrsPlus1Min NUMERFail"
+      }
+    },
+    {
+      "entity": {
+        "reference": "Patient/fd4762b2-b682-49a4-8011-0be73679d784",
+        "display": "AnticoagStarts1MinBeforeHospitalization IPOPFail"
+      }
+    }
+  ]
+}

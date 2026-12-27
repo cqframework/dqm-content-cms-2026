@@ -1,0 +1,32 @@
+{
+  "resourceType": "Procedure",
+  "id": "dca5d303-992d-42e4-a27a-b9908f4932d4",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2028-02-01T04:01:00.000+00:00"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.cms.gov/Medicare/Coding/ICD10",
+        "code": "0B114F4",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/d5d2525e-2ab4-4dd6-8486-7ae0e2a65ce1"
+  },
+  "performedPeriod": {
+    "start": "2028-02-04T00:00:00.000+00:00",
+    "end": "2028-02-04T11:59:00.000+00:00"
+  }
+}

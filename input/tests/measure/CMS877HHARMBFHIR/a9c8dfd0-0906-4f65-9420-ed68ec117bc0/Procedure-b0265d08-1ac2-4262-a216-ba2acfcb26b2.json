@@ -1,0 +1,32 @@
+{
+  "resourceType": "Procedure",
+  "id": "b0265d08-1ac2-4262-a216-ba2acfcb26b2",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.209"
+          }
+        ],
+        "system": "http://www.cms.gov/Medicare/Coding/ICD10",
+        "code": "30233N1",
+        "display": "Transfusion of Nonautologous Red Blood Cells into Peripheral Vein, Percutaneous Approach"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a9c8dfd0-0906-4f65-9420-ed68ec117bc0"
+  },
+  "performedPeriod": {
+    "start": "2028-07-05T07:45:00.000+00:00",
+    "end": "2028-07-05T08:01:00.000+00:00"
+  }
+}

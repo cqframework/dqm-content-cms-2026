@@ -1,0 +1,11 @@
+{
+  "resourceType": "Organization",
+  "id": "4d57f775-18f3-4a65-aee7-de23a77d2570",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-organization"
+    ]
+  },
+  "active": true,
+  "name": "Health Level Seven International"
+}

@@ -1,0 +1,50 @@
+{
+  "resourceType": "Coverage",
+  "id": "0fa197cd-de3f-4f68-8dbb-99fe06f69300",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://benefitsinc.com/certificate",
+      "value": "12345"
+    }
+  ],
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "https://nahdo.org/sopt",
+        "code": "1",
+        "display": "MEDICARE",
+        "userSelected": true
+      }
+    ]
+  },
+  "subscriberId": "AB9876",
+  "beneficiary": {
+    "reference": "Patient/4308c79a-e750-4b02-8f08-299677a4bced"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/subscriber-relationship"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self",
+        "display": "Self"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "reference": "Patient/4308c79a-e750-4b02-8f08-299677a4bced"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "resourceType": "MedicationAdministration",
+  "id": "4d6d0f41-9af7-4b0d-88d5-9ecf6ae21e5d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+    ]
+  },
+  "status": "completed",
+  "category": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/medication-admin-category"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+        "code": "inpatient",
+        "display": "Inpatient"
+      }
+    ]
+  },
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.22"
+          }
+        ],
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1361853",
+        "display": "0.5 ML heparin sodium, porcine 10000 UNT/ML Cartridge"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/11512ba1-2e5a-4e19-b571-70a7c9423028"
+  },
+  "effectiveDateTime": "2028-03-20T10:00:00.000+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "resourceType": "Coverage",
+  "id": "48155193-bbc4-48f9-ac8e-abd426f36588",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+    ]
+  },
+  "status": "active",
+  "subscriberId": "523435",
+  "beneficiary": {
+    "reference": "Patient/56ae006d-ab1b-428d-8614-2ccd5d962650"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "reference": "Organization/d803c7f8-a57b-451a-8002-18119ebc69b2"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "resourceType": "Condition",
+  "id": "a30c0f31-ab80-49c4-b079-4b0b4ea5cede",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+    ]
+  },
+  "clinicalStatus": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/condition-clinical"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active",
+        "display": "Active"
+      }
+    ]
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/condition-ver-status"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed",
+        "display": "Confirmed"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://hl7.org/fhir/ValueSet/condition-category"
+            }
+          ],
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "problem-list-item",
+          "display": "Problem List Item"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.146"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "1086591000119107",
+        "display": "Hemorrhage of sigmoid colon co-occurrent and due to diverticulosis (disorder)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/aae539fa-4d7c-4a8e-baf5-1f19d2a0631b"
+  },
+  "encounter": {
+    "reference": "Encounter/429a5ba3-519c-4275-a0e4-040a9caf39b7"
+  },
+  "onsetPeriod": {
+    "start": "2028-11-11T09:00:00.000+00:00",
+    "end": "2028-11-14T09:00:00.000+00:00"
+  }
+}

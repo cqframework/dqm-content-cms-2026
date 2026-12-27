@@ -1,0 +1,73 @@
+{
+  "resourceType": "Patient",
+  "id": "bfd1e304-b8f5-4515-a5ce-db65629e2406",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/us/core/ValueSet/omb-race-category"
+              }
+            ],
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2131-1",
+            "display": "Other Race"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Other Race"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+        {
+          "url": "ombCategory",
+          "valueCoding": {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/us/core/ValueSet/omb-ethnicity-category"
+              }
+            ],
+            "system": "urn:oid:2.16.840.1.113883.6.238",
+            "code": "2135-2",
+            "display": "Hispanic or Latino"
+          }
+        },
+        {
+          "url": "text",
+          "valueString": "Hispanic or Latino"
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "http://hospital.smarthealthit.org",
+      "value": "999999999"
+    }
+  ],
+  "name": [
+    {
+      "family": "NUMERPass",
+      "given": [
+        "NonCriticalTransfusionEndsAt120HrsAfterAnticoag"
+      ]
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1974-11-11"
+}

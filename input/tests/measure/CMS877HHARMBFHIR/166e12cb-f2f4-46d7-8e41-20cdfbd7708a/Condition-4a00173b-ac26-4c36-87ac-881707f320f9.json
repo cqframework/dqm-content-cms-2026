@@ -1,0 +1,81 @@
+{
+  "resourceType": "Condition",
+  "id": "4a00173b-ac26-4c36-87ac-881707f320f9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+    ]
+  },
+  "clinicalStatus": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/condition-clinical"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "active",
+        "display": "Active"
+      }
+    ]
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/condition-ver-status"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed",
+        "display": "Confirmed"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://hl7.org/fhir/ValueSet/condition-category"
+            }
+          ],
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "problem-list-item",
+          "display": "Problem List Item"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.144"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "1363608007",
+        "display": "Acute nontraumatic subdural hemorrhage of spinal cord (disorder)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/166e12cb-f2f4-46d7-8e41-20cdfbd7708a"
+  },
+  "encounter": {
+    "reference": "Encounter/55391496-3f5a-48b6-b505-2f840ece5069"
+  },
+  "onsetPeriod": {
+    "start": "2028-05-01T09:01:00.000Z",
+    "end": "2028-05-03T09:00:00.000Z"
+  }
+}

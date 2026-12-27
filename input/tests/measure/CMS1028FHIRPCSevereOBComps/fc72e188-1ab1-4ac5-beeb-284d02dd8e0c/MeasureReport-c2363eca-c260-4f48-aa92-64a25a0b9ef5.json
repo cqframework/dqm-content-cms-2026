@@ -1,0 +1,206 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "c2363eca-c260-4f48-aa92-64a25a0b9ef5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ebe248c9-134d-4352-813c-ad2ccd423650-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "fc72e188-1ab1-4ac5-beeb-284d02dd8e0c"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ebe248c9-134d-4352-813c-ad2ccd423650-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Risk variable of anemia.  POA is No."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Risk variable of anemia.  POA is No."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1028FHIRPCSevereOBComps",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "NumeratorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    },
+    {
+      "id": "Group_2",
+      "population": [
+        {
+          "id": "InitialPopulation_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "NumeratorExclusion_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/fc72e188-1ab1-4ac5-beeb-284d02dd8e0c"
+    },
+    {
+      "reference": "Observation/60c41196-2f3c-4e2d-b1d6-6c8d116a5ccc"
+    },
+    {
+      "reference": "Observation/b708cba4-7950-4421-8c8e-7e6877fa38b5"
+    },
+    {
+      "reference": "Encounter/88fee47f-2ef0-4c05-8a8d-e36552aa264d"
+    },
+    {
+      "reference": "Practitioner/55826a69-1e64-4bd7-88d1-4f1d8674a64d"
+    },
+    {
+      "reference": "Organization/07009e5f-d9f7-4099-a498-58df97229a0d"
+    },
+    {
+      "reference": "Coverage/a42ffe5f-acc2-40e9-af03-36d5c663e74f"
+    },
+    {
+      "reference": "Procedure/bc554d84-3deb-4451-9278-a89215051ffb"
+    },
+    {
+      "reference": "Claim/be615532-9b0e-4128-88f0-aa8a3e0274ad"
+    },
+    {
+      "reference": "Condition/008fc92a-549f-44fc-9675-f4aa2e2fa764"
+    },
+    {
+      "reference": "Condition/867733c0-bff2-4649-86f7-02d7cad66a47"
+    }
+  ]
+}

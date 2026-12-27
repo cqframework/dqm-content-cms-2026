@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "8d98cf88-6cd7-448a-8a19-1374b76423ad",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "87b7fbc4-a560-4a55-ab22-23e7e0ea84b0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "4580e833-7432-4f02-8742-8beceaac18e8"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#87b7fbc4-a560-4a55-ab22-23e7e0ea84b0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Testing anticoag do not perform for coverage=False"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/4580e833-7432-4f02-8742-8beceaac18e8"
+    },
+    {
+      "reference": "Encounter/0314545e-697f-45c0-8450-f8d8b11d4f26"
+    },
+    {
+      "reference": "Claim/f294a306-18df-4171-8142-7da6d2b90f6d"
+    },
+    {
+      "reference": "MedicationRequest/d9d04c18-9f07-45e7-a377-4fb023a20dd7"
+    },
+    {
+      "reference": "Coverage/72888862-90f0-48c0-8de0-97abf79ce284"
+    },
+    {
+      "reference": "Procedure/b85c6d67-e474-4e54-a06b-868db3e39b14"
+    },
+    {
+      "reference": "Condition/b0fdb46f-833c-4d30-b773-e4983dcb71dd"
+    },
+    {
+      "reference": "Organization/b88a1543-e004-45e6-abe1-f4dd92d34a0f"
+    },
+    {
+      "reference": "Practitioner/17d1611f-3e47-48de-a82b-f737f2f753a1"
+    }
+  ]
+}

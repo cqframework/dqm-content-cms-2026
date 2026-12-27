@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "e267d7f2-dff4-475d-aa08-4c9630365196",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a3c833e3-2ca5-47ec-abd1-0530099f653c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "0587a75d-0dcc-4c6b-bfc0-f5727342ec1f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a3c833e3-2ca5-47ec-abd1-0530099f653c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient DC on Anticoagulant has a History of Atrial Ablation as confirmed"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/0587a75d-0dcc-4c6b-bfc0-f5727342ec1f"
+    },
+    {
+      "reference": "Condition/a21bb30d-08df-4b17-ae34-a2a7989c331b"
+    },
+    {
+      "reference": "Encounter/77dfe5a7-161a-455e-8889-5c407543db62"
+    },
+    {
+      "reference": "MedicationRequest/8614cfc3-f519-4512-886a-d89db2d8d820"
+    },
+    {
+      "reference": "Coverage/0de194c5-c7f1-417a-950d-c17f8d09b318"
+    },
+    {
+      "reference": "Claim/0901af84-5426-4763-b9d5-f62a1bd004c6"
+    },
+    {
+      "reference": "Organization/8600a954-3a9d-4868-b040-ceb584d37fcd"
+    },
+    {
+      "reference": "Practitioner/e0ffcd01-1099-4762-86ed-f6a48a7c7f5c"
+    },
+    {
+      "reference": "Condition/d218646e-1431-4781-87c1-3ac4e2bd9e18"
+    }
+  ]
+}

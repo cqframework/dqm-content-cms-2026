@@ -13,9 +13,9 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 
-include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
-include CQMElements version '0.6.000' called CQMElements // Round 2: was version '0.5.000' (#21)
-include CQMInferences version '0.6.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.7.000-draft' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include CQMElements version '0.7.000-draft' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.7.000-draft' called CQMInferences // Round 2: was version '0.5.000' (#21)
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
 include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
 include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
@@ -39,14 +39,14 @@ define "NonElective Inpatient Enounter":
     where NonElectiveIPEncounter.status =  'finished'
 
 define "Non Elective Inpatient Encounter With Age":
-  (CQMElements."Hospitalization Encounters"(
+  // Round 2: each nonelective inpatient encounter with its ED and observation encounters, from CQMElements."Inpatient Hospitalization Encounters", in place of "Hospitalization Encounters" over all three encounter types with a filter on the type of the last encounter in each chain
+  (CQMElements."Inpatient Hospitalization Encounters"(
+    "NonElective Inpatient Enounter",
     CQMElements."Emergency Department Encounter"
       union CQMElements."Observation Encounter"
-      union "NonElective Inpatient Enounter"
   )) NonElectiveEncounter
-       where NonElectiveEncounter.type in CQMConcepts."Encounter Inpatient"
-        and AgeInYearsAt(date from start of NonElectiveEncounter.period ) >= 18
-         and NonElectiveEncounter.period ends during day of "Measurement Period"
+    where AgeInYearsAt(date from start of NonElectiveEncounter.period ) >= 18
+      and NonElectiveEncounter.period ends during day of "Measurement Period"
 
 
 define "Ischemic Stroke Encounter":
@@ -98,6 +98,6 @@ define fluent function calendarDayOfOrDayAfter(StartValue DateTime):
 // Round 2: parameter typed USQualityCore.Encounter, since hospitalization() from CQMElements takes one in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21)
 define fluent function fromDayOfStartOfHospitalizationToDayAfterAdmission(TheEncounter USQualityCore.Encounter):
 	Interval[ date from (start of TheEncounter.hospitalization()), date from (start of TheEncounter.period) + 1 days]
-  	
+	
 define fluent function isReasonForVisit(condition FHIR.Condition, encounter USQualityCore.Encounter):
   encounter.reasonReference.references(condition)	

@@ -1,0 +1,153 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "185a0086-7f3b-4ff0-80b1-c0233e50e117",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "769d9fa8-33f7-460a-a1f4-ccbc6908135b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a998e27f-e0a9-475d-80e8-0e9344591294"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#769d9fa8-33f7-460a-a1f4-ccbc6908135b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Testing false donotperform CMO "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a998e27f-e0a9-475d-80e8-0e9344591294"
+    },
+    {
+      "reference": "Condition/4fa8f8b6-a6d3-4f8d-b496-6dcbecea1de9"
+    },
+    {
+      "reference": "Encounter/0c792004-4395-4c94-9dd4-844602c871ae"
+    },
+    {
+      "reference": "Encounter/63e4b318-14c5-4ef2-88aa-12d6ec9c6e02"
+    },
+    {
+      "reference": "ServiceRequest/6215b06a-2390-4258-bc16-ad154073466b"
+    },
+    {
+      "reference": "Coverage/a5418366-9ba9-40f7-ba21-843b134ec0f2"
+    },
+    {
+      "reference": "Condition/aa668ecc-60bd-4657-819b-bdbaadcecec0"
+    },
+    {
+      "reference": "Claim/9d072013-f24d-41d6-a7ff-7eb75ab29aea"
+    },
+    {
+      "reference": "Organization/0589a0b1-6006-4f79-a9c1-99b33be70a31"
+    },
+    {
+      "reference": "Practitioner/b895644c-6fa4-47b2-9e9a-6425f008a8b0"
+    }
+  ]
+}

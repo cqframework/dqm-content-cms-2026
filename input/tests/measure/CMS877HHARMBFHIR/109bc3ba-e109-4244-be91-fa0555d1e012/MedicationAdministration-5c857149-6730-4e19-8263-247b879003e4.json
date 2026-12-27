@@ -1,0 +1,52 @@
+{
+  "resourceType": "MedicationAdministration",
+  "id": "5c857149-6730-4e19-8263-247b879003e4",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+    ]
+  },
+  "status": "completed",
+  "category": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/medication-admin-category"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+        "code": "inpatient",
+        "display": "Inpatient"
+      }
+    ]
+  },
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.268"
+          }
+        ],
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "854255",
+        "display": "enoxaparin sodium 100 MG/ML Injectable Solution"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/109bc3ba-e109-4244-be91-fa0555d1e012"
+  },
+  "effectiveDateTime": "2028-12-30T08:00:00.000+00:00",
+  "dosage": {
+    "dose": {
+      "value": 81,
+      "unit": "milligram",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg"
+    }
+  }
+}

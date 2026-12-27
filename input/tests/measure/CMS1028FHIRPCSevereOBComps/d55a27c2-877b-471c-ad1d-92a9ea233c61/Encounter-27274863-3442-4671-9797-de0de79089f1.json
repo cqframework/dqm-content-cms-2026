@@ -1,0 +1,43 @@
+{
+  "resourceType": "Encounter",
+  "id": "27274863-3442-4671-9797-de0de79089f1",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "183452005"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/d55a27c2-877b-471c-ad1d-92a9ea233c61"
+  },
+  "period": {
+    "start": "2028-02-01T08:00:00.000Z",
+    "end": "2028-02-05T08:15:00.000Z"
+  },
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "169826009",
+          "display": "Single live birth from singleton pregnancy (finding)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "resourceType": "Encounter",
+  "id": "8b2bf160-266a-4e16-9230-fe781fe85deb",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+        "valueUri": "http://terminology.hl7.org/ValueSet/v3-ActEncounterCode"
+      }
+    ],
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ],
+          "system": "http://snomed.info/sct",
+          "code": "32485007",
+          "display": "Hospital admission (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/11ce0d5e-98c3-4167-9a79-c1923a7db4ec"
+  },
+  "period": {
+    "start": "2028-07-26T08:00:00.000+00:00",
+    "end": "2028-07-31T12:00:00.000+00:00"
+  },
+  "reasonReference": [
+    {
+      "reference": "Condition/86adcd69-350f-48f8-bf46-8cd0fa363970"
+    }
+  ]
+}

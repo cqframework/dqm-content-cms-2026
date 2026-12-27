@@ -1,0 +1,64 @@
+{
+  "resourceType": "Condition",
+  "id": "4fa8f8b6-a6d3-4f8d-b496-6dcbecea1de9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+    ]
+  },
+  "clinicalStatus": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/condition-clinical"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+        "code": "inactive",
+        "display": "Inactive"
+      }
+    ]
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "problem-list-item",
+          "display": "Problem List Item"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "code": "I48.20"
+      },
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "code": "I48.0"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "5370000"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a998e27f-e0a9-475d-80e8-0e9344591294"
+  },
+  "onsetDateTime": "2028-10-01T09:01:00.000Z",
+  "abatementDateTime": "2028-10-12T00:15:00.000Z"
+}

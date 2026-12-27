@@ -1,0 +1,44 @@
+{
+  "resourceType": "MedicationAdministration",
+  "id": "d361d058-cd7e-4f53-9adf-760b8e801047",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+    ]
+  },
+  "status": "completed",
+  "category": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/medication-admin-category"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+        "code": "inpatient",
+        "display": "Inpatient"
+      }
+    ]
+  },
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.22"
+          }
+        ],
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1232082",
+        "display": "rivaroxaban 15 MG Oral Tablet"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/bfd1e304-b8f5-4515-a5ce-db65629e2406"
+  },
+  "effectiveDateTime": "2028-06-20T08:00:00.000+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "resourceType": "Practitioner",
+  "id": "cf5e9e47-20f1-4b44-93d5-3c6f83290fd6",
+  "identifier": [
+    {
+      "use": "usual",
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9999123456"
+    }
+  ],
+  "name": [
+    {
+      "family": "Evil",
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ]
+}

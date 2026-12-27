@@ -1,0 +1,34 @@
+{
+  "resourceType": "Coverage",
+  "id": "8e2b85ec-d601-478b-9020-c967e58aaeda",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+    ]
+  },
+  "status": "active",
+  "subscriberId": "523435",
+  "beneficiary": {
+    "reference": "Patient/2bc9077c-2e8f-44f1-b546-266b2646bf44"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+          }
+        ],
+        "system": "https://nahdo.org/sopt",
+        "code": "2",
+        "display": "MEDICAID"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "reference": "Organization/51b88293-8d41-439e-bd9d-0e670b37d66a"
+    }
+  ]
+}

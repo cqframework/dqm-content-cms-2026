@@ -1,0 +1,42 @@
+{
+  "resourceType": "Condition",
+  "id": "b7b35e42-3c02-41e7-8244-e15bfa0c8bc9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.67"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "23464008",
+        "display": "Gestation period, 20 weeks (finding)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/93a4c219-3c44-4a25-866b-0525e8758bdf"
+  },
+  "encounter": {
+    "reference": "Encounter/5aa42545-7079-4788-b233-fbd401719522"
+  },
+  "recordedDate": "2028-10-24T08:00:00.000+00:00"
+}

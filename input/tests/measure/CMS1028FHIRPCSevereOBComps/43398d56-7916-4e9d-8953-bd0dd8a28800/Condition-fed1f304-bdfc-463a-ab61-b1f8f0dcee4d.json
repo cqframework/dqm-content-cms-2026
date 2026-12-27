@@ -1,0 +1,35 @@
+{
+  "resourceType": "Condition",
+  "id": "fed1f304-bdfc-463a-ab61-b1f8f0dcee4d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "version": "2023",
+        "code": "Z59.00",
+        "display": "Economic Housing Instability",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/43398d56-7916-4e9d-8953-bd0dd8a28800"
+  },
+  "recordedDate": "2028-10-26T08:00:00.000+00:00"
+}

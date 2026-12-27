@@ -1,0 +1,35 @@
+{
+  "resourceType": "Condition",
+  "id": "78834cfe-bdd2-4d0d-81b6-811bb1289ccc",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "version": "2023",
+        "code": "E05.00",
+        "display": "Thyrotoxicosis",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/9dee0d1d-5a57-46b7-af6d-b5835ef7856f"
+  },
+  "recordedDate": "2028-10-26T08:00:00.000+00:00"
+}

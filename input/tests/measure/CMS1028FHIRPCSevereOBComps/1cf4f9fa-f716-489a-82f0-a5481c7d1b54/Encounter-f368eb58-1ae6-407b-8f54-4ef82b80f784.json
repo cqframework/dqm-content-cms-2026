@@ -1,0 +1,35 @@
+{
+  "resourceType": "Encounter",
+  "id": "f368eb58-1ae6-407b-8f54-4ef82b80f784",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "version": "2022-09",
+          "code": "183452005",
+          "display": "Emergency hospital admission (procedure)",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/1cf4f9fa-f716-489a-82f0-a5481c7d1b54"
+  },
+  "period": {
+    "start": "2028-01-01T08:00:00.000Z",
+    "end": "2028-01-05T08:15:00.000Z"
+  }
+}

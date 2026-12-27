@@ -1,0 +1,23 @@
+{
+  "resourceType": "Practitioner",
+  "id": "525f873b-eb2b-4812-93d6-a086371d4b77",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9999999896"
+    }
+  ],
+  "name": [
+    {
+      "family": "NUMERFail",
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ]
+}

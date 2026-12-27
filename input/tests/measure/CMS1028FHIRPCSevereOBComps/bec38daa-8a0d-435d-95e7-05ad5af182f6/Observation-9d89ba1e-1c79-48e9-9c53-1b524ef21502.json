@@ -1,0 +1,41 @@
+{
+  "resourceType": "Observation",
+  "id": "9d89ba1e-1c79-48e9-9c53-1b524ef21502",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam",
+          "display": "exam",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11778-8"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/bec38daa-8a0d-435d-95e7-05ad5af182f6"
+  },
+  "effectiveDateTime": "2028-01-15T08:00:00.000Z",
+  "performer": [
+    {
+      "reference": "Organization/7bd07ab8-2289-473e-b637-f10645e409b2",
+      "display": "Hendricks Country Hospital"
+    }
+  ],
+  "valueDateTime": "2028-06-05T08:00:00.000Z"
+}

@@ -1,0 +1,35 @@
+{
+  "resourceType": "Condition",
+  "id": "a5507d9f-b086-46d7-8c6b-57507c72922e",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "version": "2023",
+        "code": "O34.211",
+        "display": "Previous PreviousCesarean",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/129c7e3c-f96b-4ce5-a77a-865216e4beef"
+  },
+  "recordedDate": "2028-10-26T08:00:00.000+00:00"
+}

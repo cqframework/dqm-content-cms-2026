@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "088d15ce-25d2-4f88-bba7-01e084e6347d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "bbb4c7d1-30e6-466b-999e-3ef0f59a36d8-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "81386d2f-e6d7-4433-b477-314e658f8cfe"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#bbb4c7d1-30e6-466b-999e-3ef0f59a36d8-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Pt. discharged on anticoagulant, starts same time as OccurA, patient has a history of atrial fibrillation\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/81386d2f-e6d7-4433-b477-314e658f8cfe"
+    },
+    {
+      "reference": "Condition/39cf05a0-e723-41f1-b55c-b9abf2f6f373"
+    },
+    {
+      "reference": "Encounter/4abc6494-cf58-47d7-a722-12cd6dca124b"
+    },
+    {
+      "reference": "Claim/6337c974-a283-4210-9e89-3409e3f21b86"
+    },
+    {
+      "reference": "MedicationRequest/b03f94ef-c802-48ea-98ea-c5f847bcba62"
+    },
+    {
+      "reference": "Coverage/5f71c52c-8353-479a-8e32-634e41b71761"
+    },
+    {
+      "reference": "Condition/07941d93-933a-4e8a-9118-5956decf70aa"
+    },
+    {
+      "reference": "Organization/7969560c-27a5-4dd2-803e-ae84d4a6baab"
+    },
+    {
+      "reference": "Practitioner/a21a4975-9790-49cb-bc07-432eb159be5b"
+    }
+  ]
+}

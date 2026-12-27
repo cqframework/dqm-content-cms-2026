@@ -1,0 +1,54 @@
+{
+  "resourceType": "Organization",
+  "id": "8b10de34-36f1-4e94-aba5-f59d11a36426",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-organization"
+    ]
+  },
+  "identifier": [
+    {
+      "use": "temp",
+      "system": "urn:oid:2.16.840.1.113883.4.4",
+      "value": "21-3259825"
+    }
+  ],
+  "active": true,
+  "type": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+            }
+          ],
+          "system": "https://nahdo.org/sopt",
+          "code": "1",
+          "display": "MEDICARE"
+        }
+      ]
+    }
+  ],
+  "name": "Blue Cross Blue Shield of Texas",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(+1) 972-766-6900"
+    }
+  ],
+  "address": [
+    {
+      "use": "billing",
+      "type": "postal",
+      "line": [
+        "P.O. Box 660044"
+      ],
+      "city": "Dallas",
+      "state": "TX",
+      "postalCode": "75266-0044",
+      "country": "USA"
+    }
+  ]
+}

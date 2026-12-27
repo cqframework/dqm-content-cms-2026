@@ -1,0 +1,203 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "3fa578cc-3341-4e7c-877d-88ccaadbb557",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d898c223-d165-4891-8def-772a37b298c7-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ff09bea0-4af6-4722-a3ef-753a7f147c0c"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d898c223-d165-4891-8def-772a37b298c7-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Relevant date/Time of delivery (based on assessment performed) is equal to the inpatient end.  Risk variable of placental accreta spectrum; \"placenta percreta, unspecified trimester\" of Placenta Increta or Percreta value set. \n"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Relevant date/Time of delivery (based on assessment performed) is equal to the inpatient end.  Risk variable of placental accreta spectrum; \"placenta percreta, unspecified trimester\" of Placenta Increta or Percreta value set. \n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1028FHIRPCSevereOBComps",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "NumeratorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    },
+    {
+      "id": "Group_2",
+      "population": [
+        {
+          "id": "InitialPopulation_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "NumeratorExclusion_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ff09bea0-4af6-4722-a3ef-753a7f147c0c"
+    },
+    {
+      "reference": "Observation/631ede91-8740-4162-a9b7-dee181d7f9c2"
+    },
+    {
+      "reference": "Observation/5da06555-631e-4485-913c-9c331f2f440c"
+    },
+    {
+      "reference": "Encounter/4dc437c6-ba6e-434c-b118-e67b07c99160"
+    },
+    {
+      "reference": "Claim/a0202f8a-47c7-48b4-8eb1-ce6761c86249"
+    },
+    {
+      "reference": "Procedure/418c0baa-0db9-4bc2-a704-20cbc5242944"
+    },
+    {
+      "reference": "Coverage/b4e654e7-2d18-4727-b5fc-3a5f486a1498"
+    },
+    {
+      "reference": "Organization/d129278e-dc7d-4cf0-932c-0de2bc7bb465"
+    },
+    {
+      "reference": "Condition/92963100-7391-43e4-9d55-b85d13ac1e73"
+    },
+    {
+      "reference": "Condition/36325837-2375-4167-a49c-d68af6cfbc6a"
+    }
+  ]
+}

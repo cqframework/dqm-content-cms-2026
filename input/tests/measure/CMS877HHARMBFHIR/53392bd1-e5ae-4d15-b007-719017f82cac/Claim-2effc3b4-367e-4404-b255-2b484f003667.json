@@ -1,0 +1,107 @@
+{
+  "resourceType": "Claim",
+  "id": "2effc3b4-367e-4404-b255-2b484f003667",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/claim-type"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/53392bd1-e5ae-4d15-b007-719017f82cac"
+  },
+  "billablePeriod": {
+    "start": "2028-07-10T10:00:00.000Z",
+    "end": "2028-07-14T10:00:00.000Z"
+  },
+  "created": "2028-10-14",
+  "provider": {
+    "reference": "Practitioner/a3dafca5-85e7-4dad-8593-ab1768ae5fae"
+  },
+  "priority": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/process-priority"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal",
+        "display": "Normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.180"
+              }
+            ],
+            "system": "http://snomed.info/sct",
+            "code": "1086601000119100",
+            "display": "Intestinal hemorrhage co-occurrent and due to diverticulosis (disorder)"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/ca781eb4-ffd0-4b01-bb38-72eacebd0b07"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "32485007",
+            "display": "Hospital admission (procedure)"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-07-10T10:00:00.000Z",
+        "end": "2028-07-14T10:00:00.000Z"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/baaa50b6-d9ad-4879-a2d6-1ca4754b1feb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "resourceType": "Procedure",
+  "id": "59e5fa10-8fd8-4323-b6eb-f3096046bfaf",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.81"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "233572003",
+        "display": "Extracorporeal gas exchange (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/eeec1229-1b39-422d-b738-90e1fb697ec6"
+  },
+  "encounter": {
+    "reference": "Encounter/9d8686ca-a75c-4460-a07e-01cae7086ab0"
+  },
+  "performedPeriod": {
+    "start": "2028-04-13T13:00:00.000+00:00",
+    "end": "2028-04-14T13:00:00.000+00:00"
+  }
+}

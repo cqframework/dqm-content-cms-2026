@@ -1,0 +1,36 @@
+{
+  "resourceType": "Encounter",
+  "id": "9d845355-3a93-41f8-909c-c746c1ddc07d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "OBSENC",
+    "display": "observation encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "448851000124103"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/a8856231-e110-4811-ac95-3f65c3d440fa"
+  },
+  "period": {
+    "start": "2028-09-30T09:01:00.000Z",
+    "end": "2028-09-30T09:05:00.000Z"
+  },
+  "length": {
+    "value": 0,
+    "unit": "days"
+  }
+}

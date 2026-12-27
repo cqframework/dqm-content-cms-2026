@@ -1,0 +1,44 @@
+{
+  "resourceType": "MedicationAdministration",
+  "id": "feeecd9d-b6ed-4fcb-8eb9-780e474d9955",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+    ]
+  },
+  "status": "completed",
+  "category": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/medication-admin-category"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+        "code": "inpatient",
+        "display": "Inpatient"
+      }
+    ]
+  },
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.22"
+          }
+        ],
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1361615",
+        "display": "heparin sodium, porcine 5000 UNT/ML Injectable Solution"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/39e32c33-de8a-4023-b488-9aa1111fbe8d"
+  },
+  "effectiveDateTime": "2028-05-01T09:00:00.000+00:00"
+}

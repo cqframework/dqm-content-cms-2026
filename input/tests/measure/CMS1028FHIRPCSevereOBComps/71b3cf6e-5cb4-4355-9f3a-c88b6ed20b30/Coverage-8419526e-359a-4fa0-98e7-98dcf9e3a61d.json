@@ -1,0 +1,25 @@
+{
+  "resourceType": "Coverage",
+  "id": "8419526e-359a-4fa0-98e7-98dcf9e3a61d",
+  "status": "active",
+  "subscriberId": "523435",
+  "beneficiary": {
+    "reference": "Patient/71b3cf6e-5cb4-4355-9f3a-c88b6ed20b30"
+  },
+  "relationship": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+        "code": "self"
+      }
+    ]
+  },
+  "period": {
+    "start": "2007-02-01T08:00:00.000Z"
+  },
+  "payor": [
+    {
+      "reference": "Organization/55364793-51a0-47db-aef5-184915d3e2c1"
+    }
+  ]
+}

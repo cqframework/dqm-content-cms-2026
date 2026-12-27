@@ -1,0 +1,35 @@
+{
+  "resourceType": "Observation",
+  "id": "9fe24ca9-7330-4198-9163-84dd6090e05d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam",
+          "display": "exam",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "429508000"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/ccfddeae-a86e-4e43-adca-2ceef716970e"
+  },
+  "effectiveDateTime": "2028-11-20T08:00:00.000Z",
+  "valueDateTime": "2028-11-24T08:15:00.000Z"
+}

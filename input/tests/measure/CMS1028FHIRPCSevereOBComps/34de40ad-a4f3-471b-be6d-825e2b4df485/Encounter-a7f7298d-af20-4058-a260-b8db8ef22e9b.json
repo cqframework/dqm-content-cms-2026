@@ -1,0 +1,32 @@
+{
+  "resourceType": "Encounter",
+  "id": "a7f7298d-af20-4058-a260-b8db8ef22e9b",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "EMER",
+    "display": "emergency"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "4525004"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/34de40ad-a4f3-471b-be6d-825e2b4df485"
+  },
+  "period": {
+    "start": "2028-02-01T07:00:00.000Z",
+    "end": "2028-02-01T07:59:00.000Z"
+  }
+}

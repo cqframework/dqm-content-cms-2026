@@ -1,0 +1,32 @@
+{
+  "resourceType": "Encounter",
+  "id": "03a90ac7-8e6f-4f85-a945-46924db0fc99",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "183452005"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/85df5030-f3f8-46d5-a3d3-9461e90ebc0c"
+  },
+  "period": {
+    "start": "2028-02-01T08:00:00.000Z",
+    "end": "2029-01-01T00:00:00.000Z"
+  }
+}

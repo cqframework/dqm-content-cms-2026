@@ -1,0 +1,56 @@
+{
+  "resourceType": "Practitioner",
+  "id": "a3dafca5-85e7-4dad-8593-ab1768ae5fae",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "0723660813"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "family": "NUMERFail",
+      "given": [
+        "HemoglobinDropLessThan3"
+      ],
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ],
+  "address": [
+    {
+      "use": "home",
+      "line": [
+        "534 Erewhon St"
+      ],
+      "city": "PleasantVille",
+      "state": "UT",
+      "postalCode": "84414"
+    }
+  ],
+  "qualification": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+            "version": "2.7",
+            "code": "BS",
+            "display": "Bachelor of Science"
+          }
+        ],
+        "text": "Bachelor of Science"
+      },
+      "period": {
+        "start": "1995"
+      }
+    }
+  ]
+}

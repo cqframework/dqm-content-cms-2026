@@ -1,0 +1,23 @@
+{
+  "resourceType": "Practitioner",
+  "id": "c95132e5-74e6-4095-8a4c-10215e19fb80",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9999999896"
+    }
+  ],
+  "name": [
+    {
+      "family": "IPFail",
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ]
+}

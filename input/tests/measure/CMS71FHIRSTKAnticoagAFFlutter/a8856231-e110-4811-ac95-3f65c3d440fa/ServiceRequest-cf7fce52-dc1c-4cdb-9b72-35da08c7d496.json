@@ -1,0 +1,23 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "cf7fce52-dc1c-4cdb-9b72-35da08c7d496",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "133918004"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a8856231-e110-4811-ac95-3f65c3d440fa"
+  },
+  "authoredOn": "2028-09-30T08:01:00.000Z"
+}

@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0bbc281d-dce8-4038-b442-63792f6e1e0c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4e94afec-05f0-4293-82a5-c7d097a1f292-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "595ebfd1-fe6a-4b4b-96a1-23a72f6a70da"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4e94afec-05f0-4293-82a5-c7d097a1f292-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient did not receive anticoagulant, patient refused\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/595ebfd1-fe6a-4b4b-96a1-23a72f6a70da"
+    },
+    {
+      "reference": "Practitioner/ae68832e-d6b6-40c3-95be-7c3a7ad193ba"
+    },
+    {
+      "reference": "Encounter/a1c59e1e-8324-48ed-a9f4-99c88ee2fb6d"
+    },
+    {
+      "reference": "Claim/54765720-973f-428a-88c2-e2b93e70b813"
+    },
+    {
+      "reference": "MedicationRequest/1b97500b-f7ff-47c1-8e1e-dbf558448d50"
+    },
+    {
+      "reference": "Coverage/a1e31e2b-82ce-4e4d-b09b-6ecc44704463"
+    },
+    {
+      "reference": "Procedure/3a762e74-5d94-4912-b197-abba1a8d2e92"
+    },
+    {
+      "reference": "Condition/883b6175-cd94-41c1-8fdf-c5828c27a099"
+    },
+    {
+      "reference": "Organization/10393717-f83c-4f97-bcc8-2ab432e6ae74"
+    }
+  ]
+}

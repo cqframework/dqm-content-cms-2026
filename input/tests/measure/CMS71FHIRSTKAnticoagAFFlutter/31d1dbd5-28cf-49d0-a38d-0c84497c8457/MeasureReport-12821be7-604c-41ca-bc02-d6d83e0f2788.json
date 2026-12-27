@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "12821be7-604c-41ca-bc02-d6d83e0f2788",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "fd8abe05-9de3-4acc-92da-5bc710fbb127-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "31d1dbd5-28cf-49d0-a38d-0c84497c8457"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#fd8abe05-9de3-4acc-92da-5bc710fbb127-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "ED visit with Principal Dx = Ischemic Stroke. No inpatient encounter \n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/31d1dbd5-28cf-49d0-a38d-0c84497c8457"
+    },
+    {
+      "reference": "Encounter/3cc02e1f-cf75-4300-9551-0ce12bf622c0"
+    },
+    {
+      "reference": "Claim/ebf0d7e5-c951-4409-a508-837b77ffc9bf"
+    },
+    {
+      "reference": "Coverage/491649ad-a300-4007-9bce-6c01173df8e9"
+    },
+    {
+      "reference": "Condition/2497d1d2-32a7-4643-b2ab-8f1f0142d164"
+    },
+    {
+      "reference": "Organization/93227469-81ee-47e9-ad7a-718eacdaf4cb"
+    },
+    {
+      "reference": "Practitioner/c36bbfde-aefa-44d3-8dba-f7b81e76ba07"
+    }
+  ]
+}

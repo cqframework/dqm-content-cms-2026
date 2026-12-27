@@ -1,0 +1,52 @@
+{
+  "resourceType": "MedicationAdministration",
+  "id": "87370308-0852-4221-a7c0-4bff72075fcb",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+    ]
+  },
+  "status": "completed",
+  "category": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/medication-admin-category"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+        "code": "inpatient",
+        "display": "Inpatient"
+      }
+    ]
+  },
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.22"
+          }
+        ],
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "2121591",
+        "display": "0.5 ML heparin sodium, porcine 10000 UNT/ML Prefilled Syringe"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/c5b8d356-fa59-4075-9d30-04dc4bf335b1"
+  },
+  "effectiveDateTime": "2028-07-10T10:00:00.000Z",
+  "dosage": {
+    "dose": {
+      "value": 81,
+      "unit": "milligram",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg"
+    }
+  }
+}

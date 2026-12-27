@@ -1,0 +1,32 @@
+{
+  "resourceType": "Procedure",
+  "id": "f185f6e3-236c-465f-95a4-40d5cdc0f971",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.209"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "116863004",
+        "display": "Transfusion of red blood cells (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/aae539fa-4d7c-4a8e-baf5-1f19d2a0631b"
+  },
+  "encounter": {
+    "reference": "Encounter/429a5ba3-519c-4275-a0e4-040a9caf39b7"
+  },
+  "performedDateTime": "2028-11-12T10:00:00.000+00:00"
+}

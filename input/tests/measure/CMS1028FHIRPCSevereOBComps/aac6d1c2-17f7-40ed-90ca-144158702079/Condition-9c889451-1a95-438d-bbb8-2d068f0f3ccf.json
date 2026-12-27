@@ -1,0 +1,35 @@
+{
+  "resourceType": "Condition",
+  "id": "9c889451-1a95-438d-bbb8-2d068f0f3ccf",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "version": "2023",
+        "code": "A32.7",
+        "display": "Listerial sepsis",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/aac6d1c2-17f7-40ed-90ca-144158702079"
+  },
+  "recordedDate": "2028-10-26T08:00:00.000+00:00"
+}

@@ -1,0 +1,45 @@
+{
+  "resourceType": "Encounter",
+  "id": "24bc7b15-dfce-48b7-aa0f-3335a4fe1f4d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+        "valueUri": "http://terminology.hl7.org/ValueSet/v3-ActEncounterCode"
+      }
+    ],
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ],
+          "system": "http://snomed.info/sct",
+          "code": "8715000",
+          "display": "Hospital admission, elective (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/105eacd9-16c5-4f22-b34a-169a283e17ec"
+  },
+  "period": {
+    "start": "2027-12-30T10:00:00.000+00:00",
+    "end": "2027-12-31T23:59:59.000+00:00"
+  }
+}

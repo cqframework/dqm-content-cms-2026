@@ -1,0 +1,35 @@
+{
+  "resourceType": "Procedure",
+  "id": "5794bf7a-6270-4e8e-928b-6425ba7fdf71",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.199"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "233578004",
+        "display": "Continuous hemodialysis (procedure)"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/efbf5ebd-c928-43c0-aac8-d198f8796b2e"
+  },
+  "encounter": {
+    "reference": "Encounter/7c57ad17-d447-4a8d-83a5-5ea9e8288f7b"
+  },
+  "performedPeriod": {
+    "start": "2028-03-30T14:00:00.000+00:00",
+    "end": "2028-03-30T16:00:00.000+00:00"
+  }
+}

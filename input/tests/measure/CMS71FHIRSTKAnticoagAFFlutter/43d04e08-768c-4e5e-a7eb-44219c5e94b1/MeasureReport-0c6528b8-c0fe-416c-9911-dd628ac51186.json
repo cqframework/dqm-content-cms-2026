@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0c6528b8-c0fe-416c-9911-dd628ac51186",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "8d33c908-4d75-4847-83ae-33f259bd6c6d-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "43d04e08-768c-4e5e-a7eb-44219c5e94b1"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#8d33c908-4d75-4847-83ae-33f259bd6c6d-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "\"Afib as a Diagnosis Datatype, starts at OccurA EndDate\nEdge case to test timing boundaries of diagnosis. \"\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/43d04e08-768c-4e5e-a7eb-44219c5e94b1"
+    },
+    {
+      "reference": "Condition/d498b993-bbff-4d13-bb66-ae4ccca7392e"
+    },
+    {
+      "reference": "Encounter/0a204112-83dd-4588-88f5-c44a597f5db1"
+    },
+    {
+      "reference": "Claim/b443718c-0529-47b7-9ffb-2739096ed075"
+    },
+    {
+      "reference": "Coverage/3855171c-b8f4-445c-a53c-e12ffdcdb5b5"
+    },
+    {
+      "reference": "Condition/86a12c68-ce1e-484c-a9bc-f9df9696175d"
+    },
+    {
+      "reference": "Organization/ff8c95dd-8b59-4834-a58a-0739d520b80a"
+    },
+    {
+      "reference": "Practitioner/b86b535c-f186-45c4-8329-a6c690704521"
+    }
+  ]
+}

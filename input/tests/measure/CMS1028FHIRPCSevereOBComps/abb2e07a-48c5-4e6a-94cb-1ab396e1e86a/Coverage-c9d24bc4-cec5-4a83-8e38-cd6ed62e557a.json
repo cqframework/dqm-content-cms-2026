@@ -1,0 +1,16 @@
+{
+  "resourceType": "Coverage",
+  "id": "c9d24bc4-cec5-4a83-8e38-cd6ed62e557a",
+  "status": "active",
+  "beneficiary": {
+    "reference": "Patient/abb2e07a-48c5-4e6a-94cb-1ab396e1e86a"
+  },
+  "period": {
+    "start": "2007-02-01T08:00:00.000Z"
+  },
+  "payor": [
+    {
+      "reference": "Organization/44e7bd16-fea9-42d6-a32d-a85934b66d84"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "resourceType": "Encounter",
+  "id": "3fc93a1d-74c9-4206-8c77-4a46027e67b9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+        "valueUri": "http://terminology.hl7.org/ValueSet/v3-ActEncounterCode"
+      }
+    ],
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ],
+          "system": "http://snomed.info/sct",
+          "code": "442281000124108",
+          "display": "Emergency hospital admission from observation unit (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/bfd1e304-b8f5-4515-a5ce-db65629e2406"
+  },
+  "period": {
+    "start": "2028-06-20T00:00:00.000+00:00",
+    "end": "2028-06-27T12:00:00.000+00:00"
+  },
+  "reasonReference": [
+    {
+      "reference": "Condition/13e0c351-f02e-42f3-a629-011faa9b8e5b"
+    }
+  ]
+}

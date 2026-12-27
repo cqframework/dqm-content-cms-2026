@@ -1,0 +1,23 @@
+{
+  "resourceType": "Practitioner",
+  "id": "6406c785-809d-4e54-9f7e-7b32d9e46c15",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9999999896"
+    }
+  ],
+  "name": [
+    {
+      "family": "DENEXPass",
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ]
+}

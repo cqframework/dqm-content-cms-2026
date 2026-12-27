@@ -1,0 +1,23 @@
+{
+  "resourceType": "Practitioner",
+  "id": "9927a2de-f064-4e73-91db-3e8c098994f1",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9999999896"
+    }
+  ],
+  "name": [
+    {
+      "family": "DENEXFail",
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ]
+}

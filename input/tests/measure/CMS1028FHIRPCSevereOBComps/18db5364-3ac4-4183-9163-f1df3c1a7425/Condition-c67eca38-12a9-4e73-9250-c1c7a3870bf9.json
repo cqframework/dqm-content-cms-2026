@@ -1,0 +1,35 @@
+{
+  "resourceType": "Condition",
+  "id": "c67eca38-12a9-4e73-9250-c1c7a3870bf9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "version": "2023",
+        "code": "E08.00",
+        "display": "PreExisting Diabetes",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/18db5364-3ac4-4183-9163-f1df3c1a7425"
+  },
+  "recordedDate": "2028-10-26T08:00:00.000+00:00"
+}

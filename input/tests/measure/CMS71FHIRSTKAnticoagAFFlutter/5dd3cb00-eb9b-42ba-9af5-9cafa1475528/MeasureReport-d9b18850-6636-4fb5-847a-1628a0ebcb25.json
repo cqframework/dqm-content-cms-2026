@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d9b18850-6636-4fb5-847a-1628a0ebcb25",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ff9c3b60-2b79-43d8-96eb-d332aa6c194c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "5dd3cb00-eb9b-42ba-9af5-9cafa1475528"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ff9c3b60-2b79-43d8-96eb-d332aa6c194c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Procedure performed Atrial Ablation starts at same time as OccA start time\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/5dd3cb00-eb9b-42ba-9af5-9cafa1475528"
+    },
+    {
+      "reference": "Coverage/47258449-8efd-4494-b527-e7e8f0ce28ce"
+    },
+    {
+      "reference": "Claim/cf5df3a4-9a83-4ed3-8988-f9ab67fa85cf"
+    },
+    {
+      "reference": "Encounter/6fde4bcc-32a3-4d56-9d7b-b6560e5e4745"
+    },
+    {
+      "reference": "Coverage/b577c78f-d312-422c-9f16-43e431b86a72"
+    },
+    {
+      "reference": "Procedure/2094cdb6-d233-457b-a728-c2d065b8bbe7"
+    },
+    {
+      "reference": "Condition/d50bdf67-2ef7-42a1-801c-a9ab629135c4"
+    },
+    {
+      "reference": "Organization/9193f8cd-58e9-4497-8b93-3d4dda610954"
+    },
+    {
+      "reference": "Practitioner/4904ce9f-f9c1-4a86-b4db-f20c50b08c5c"
+    }
+  ]
+}

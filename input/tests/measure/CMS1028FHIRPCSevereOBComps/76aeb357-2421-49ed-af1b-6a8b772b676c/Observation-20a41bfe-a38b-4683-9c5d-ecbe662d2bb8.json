@@ -1,0 +1,42 @@
+{
+  "resourceType": "Observation",
+  "id": "20a41bfe-a38b-4683-9c5d-ecbe662d2bb8",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam",
+          "display": "exam",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11778-8",
+        "display": "Delivery date Estimated",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/76aeb357-2421-49ed-af1b-6a8b772b676c"
+  },
+  "effectiveDateTime": "2027-04-13T08:00:00.000+00:00",
+  "performer": [
+    {
+      "reference": "Organization/c86d7046-f765-4a1a-8be9-fe86ee0db691"
+    }
+  ],
+  "valueDateTime": "2028-02-01T08:00:00.000+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "resourceType": "Practitioner",
+  "id": "42e2d201-d193-45e1-9d40-8cd9c2d2aed9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9999999896"
+    }
+  ],
+  "name": [
+    {
+      "family": "IPPass",
+      "prefix": [
+        "Dr"
+      ]
+    }
+  ]
+}

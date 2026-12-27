@@ -1,0 +1,35 @@
+{
+  "resourceType": "Condition",
+  "id": "b3f164fd-0af0-4229-8e98-7dd73e3cde8c",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "version": "2023",
+        "code": "Z3A.21",
+        "display": "21 weeks gestation",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/34de40ad-a4f3-471b-be6d-825e2b4df485"
+  },
+  "recordedDate": "2028-10-26T08:00:00.000Z"
+}

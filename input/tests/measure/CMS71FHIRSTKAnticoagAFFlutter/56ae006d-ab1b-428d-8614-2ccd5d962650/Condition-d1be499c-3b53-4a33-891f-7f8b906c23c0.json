@@ -1,0 +1,39 @@
+{
+  "resourceType": "Condition",
+  "id": "d1be499c-3b53-4a33-891f-7f8b906c23c0",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+    ]
+  },
+  "verificationStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+        "code": "confirmed"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "problem-list-item"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "429508000"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/56ae006d-ab1b-428d-8614-2ccd5d962650"
+  },
+  "onsetDateTime": "2028-11-18T06:00:00.000Z"
+}

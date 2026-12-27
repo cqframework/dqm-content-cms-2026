@@ -1,0 +1,31 @@
+{
+  "resourceType": "Procedure",
+  "id": "a218381d-c38a-4ac3-90d5-6d6f685de76d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded",
+      "valueDateTime": "2028-02-01T04:01:00.000Z"
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "11397000"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/66beff7a-68d0-4040-8558-b9bdd5b00120"
+  },
+  "performedPeriod": {
+    "start": "2028-02-06T00:00:00.000Z",
+    "end": "2028-02-06T11:59:00.000Z"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "9c2f8a83-9653-439b-9775-f702aad65427",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "1a427214-008e-4fe7-91f5-816e71827250-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "c640ff8f-5b2a-448e-85a2-e739af7a8dc4"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#1a427214-008e-4fe7-91f5-816e71827250-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Med Reason coverage for Med Discharge"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS71FHIRSTKAnticoagAFFlutter",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/c640ff8f-5b2a-448e-85a2-e739af7a8dc4"
+    },
+    {
+      "reference": "Encounter/d60f6738-f686-4ae3-b683-9538de1255b8"
+    },
+    {
+      "reference": "MedicationRequest/90d3f4b6-912c-4e22-bcc6-72b3198c8deb"
+    },
+    {
+      "reference": "Claim/d8695ffa-5c8b-40ae-a4b5-e34934fff7b0"
+    },
+    {
+      "reference": "Coverage/b71e75f2-da07-414d-a7d9-2347cce8c5b6"
+    },
+    {
+      "reference": "Procedure/4128aa13-fe39-445c-977f-32d694bbaeca"
+    },
+    {
+      "reference": "Condition/f2140170-f0f0-4fd6-97d0-d853565c6816"
+    },
+    {
+      "reference": "Organization/e4881b0b-8699-4269-8680-f42df05df055"
+    },
+    {
+      "reference": "Practitioner/b59edac2-5226-4802-8031-eef4b3d6be6d"
+    }
+  ]
+}

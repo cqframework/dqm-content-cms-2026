@@ -1,0 +1,41 @@
+{
+  "resourceType": "Observation",
+  "id": "a338ac9b-33f5-47bc-81c1-0c177f48a3ea",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "laboratory",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "version": "2.73",
+        "code": "26464-8",
+        "display": "Leukocytes [#/volume] in Blood",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/17479eda-9d6a-47c4-95d3-55e3b1bacb68"
+  },
+  "effectiveDateTime": "2028-02-01T08:00:00.000Z",
+  "issued": "2028-02-01T08:00:00.000Z",
+  "valueQuantity": {
+    "unit": "10*3/u"
+  }
+}

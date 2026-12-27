@@ -1,0 +1,241 @@
+{
+  "resourceType": "Claim",
+  "id": "721573e8-6c83-497d-be83-157baebc3cba",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/8aa26bdd-4a8f-40c0-b79f-4e0df2748ab7"
+  },
+  "created": "2028-12-01",
+  "provider": {
+    "reference": "Organization/7e387cea-fd7f-428f-8639-dc87eaa80416"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "careTeam": [
+    {
+      "sequence": 1,
+      "provider": {
+        "reference": "Practitioner/7de23429-24b2-4f94-a8e5-4b3ef8a59fde"
+      }
+    }
+  ],
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "Z37.0"
+          }
+        ]
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+              "code": "principal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/3e9e8ebc-8073-42e0-99ce-b917377d4571"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        1
+      ],
+      "procedureSequence": [
+        1
+      ],
+      "category": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/ex-benefitcategory"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+            "code": "1",
+            "display": "Medical Care"
+          }
+        ]
+      },
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555"
+          }
+        ]
+      },
+      "modifier": [
+        {
+          "coding": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                  "valueUri": "http://hl7.org/fhir/ValueSet/claim-modifiers"
+                }
+              ],
+              "system": "http://terminology.hl7.org/CodeSystem/modifiers",
+              "code": "c",
+              "display": "TMJ treatment"
+            }
+          ]
+        }
+      ],
+      "programCode": [
+        {
+          "coding": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                  "valueUri": "http://hl7.org/fhir/ValueSet/ex-program-code"
+                }
+              ],
+              "system": "http://terminology.hl7.org/CodeSystem/ex-programcode",
+              "code": "none",
+              "display": "None"
+            }
+          ]
+        }
+      ],
+      "servicedPeriod": {
+        "start": "2028-02-01T08:00:00Z",
+        "end": "2028-02-05T08:15:00Z"
+      },
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/service-place"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-serviceplace",
+            "code": "12",
+            "display": "Home"
+          }
+        ]
+      },
+      "bodySite": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/tooth"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-tooth",
+            "code": "1",
+            "display": "1"
+          }
+        ]
+      },
+      "subSite": [
+        {
+          "coding": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                  "valueUri": "http://hl7.org/fhir/ValueSet/surface"
+                }
+              ],
+              "system": "http://terminology.hl7.org/CodeSystem/FDI-surface",
+              "code": "V",
+              "display": "Ventral"
+            }
+          ]
+        }
+      ],
+      "encounter": [
+        {
+          "reference": "Encounter/07c40892-4dde-41b0-8110-cd293e3bf9d4"
+        }
+      ],
+      "detail": [
+        {
+          "sequence": 1,
+          "productOrService": {
+            "coding": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                    "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+                  }
+                ],
+                "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+                "code": "99555",
+                "display": "Expense"
+              }
+            ]
+          },
+          "subDetail": [
+            {
+              "sequence": 1,
+              "productOrService": {
+                "coding": [
+                  {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                        "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+                      }
+                    ],
+                    "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+                    "code": "99555",
+                    "display": "Expense"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

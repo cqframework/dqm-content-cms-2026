@@ -1,0 +1,41 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "b473674c-9f6e-4982-81ac-290325ce5ae3",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "completed",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+          "code": "community",
+          "display": "Community",
+          "userSelected": true
+        }
+      ]
+    }
+  ],
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "version": "2022-01",
+        "code": "308351",
+        "display": "2.5 ML argatroban 100 MG/ML Injection",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/f07b7d1a-b0da-4d44-acc6-eb2a6dfa0da3"
+  },
+  "authoredOn": "2028-11-24T08:00:00.000Z",
+  "requester": {
+    "reference": "Practitioner/d139ceb2-36d9-42b3-8d1b-88a3c752dba3"
+  }
+}

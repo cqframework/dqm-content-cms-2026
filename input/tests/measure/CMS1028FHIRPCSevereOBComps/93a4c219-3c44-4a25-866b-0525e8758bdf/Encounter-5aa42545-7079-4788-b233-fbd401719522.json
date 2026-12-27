@@ -1,0 +1,50 @@
+{
+  "resourceType": "Encounter",
+  "id": "5aa42545-7079-4788-b233-fbd401719522",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+        "valueUri": "http://terminology.hl7.org/ValueSet/v3-ActEncounterCode"
+      }
+    ],
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "ACUTE",
+    "display": "inpatient acute"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "183452005"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/93a4c219-3c44-4a25-866b-0525e8758bdf"
+  },
+  "period": {
+    "start": "2028-02-01T08:00:00.000+00:00",
+    "end": "2028-02-05T08:15:00.000+00:00"
+  },
+  "diagnosis": [
+    {
+      "condition": {
+        "reference": "Condition/be55f216-745e-4103-b939-cc25902e6201"
+      }
+    },
+    {
+      "condition": {
+        "reference": "Condition/bb7886f3-8e33-491b-b4e8-2b361fea7382"
+      }
+    }
+  ]
+}

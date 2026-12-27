@@ -10,17 +10,17 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
-include CQMElements version '0.6.000' called CQMElements // Round 2: was version '0.5.000' (#21)
-include CQMInferences version '0.6.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.7.000-draft' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include CQMElements version '0.7.000-draft' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.7.000-draft' called CQMInferences // Round 2: was version '0.5.000' (#21)
 
 codesystem "LOINC": 'http://loinc.org' 
 
 valueset "Delivery Procedures": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.59' 
 valueset "ED Visit and OB Triage": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.369'
-valueset "Encounter Inpatient": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307' 
+// Round 2: removed valueset "Encounter Inpatient", no longer used: the inpatient encounters come from CQMInferences
 valueset "Estimated Gestational Age at Delivery": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.26'
-valueset "Observation Services": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143'
+// Round 2: removed valueset "Observation Services", no longer used: the observation encounters come from CQMElements
 
 code "Date and time of obstetric delivery": '93857-1' from "LOINC" display 'Date and time of obstetric delivery'
 code "Delivery date Estimated": '11778-8' from "LOINC" display 'Delivery date Estimated'
@@ -28,44 +28,28 @@ code "Delivery date Estimated": '11778-8' from "LOINC" display 'Delivery date Es
 parameter "Measurement Period" Interval<DateTime>
 
 context Patient
-/* testing issue when using the following definitions and functions
+
+// Round 2: the hospitalization logic drafted here (commented out, "testing issue when using the following definitions and functions") is enabled, using CQMElements."Inpatient Hospitalization Encounters" in place of "Hospitalization Encounters" with a filter on the type of the last encounter in each chain
 define "Emergency and OB Triage Encounter":
   [USQualityCore.Encounter:  "ED Visit and OB Triage"] EDOBTriage
     where EDOBTriage.status =  'finished'
 
+// Round 2: each inpatient encounter with its ED, OB triage and observation encounters, from CQMElements
 define "Hospitalization Encounter with OB Triage":
-  (CQMElements."Hospitalization Encounters"(
-    CQMElements."Inpatient Encounter"
+  (CQMElements."Inpatient Hospitalization Encounters"(
+    CQMInferences."Inpatient Encounter During Measurement Period",
+    "Emergency and OB Triage Encounter"
       union CQMElements."Observation Encounter"
-      union "Emergency and OB Triage Encounter"
-  )) HospitalizationEncounter
-    where HospitalizationEncounter.type in CQMConcepts."Encounter Inpatient"
-      and HospitalizationEncounter.period ends during day of "Measurement Period"
+  ))
 
+// Round 2: hospitalization() from CQMElements, on the encounters from "Hospitalization Encounter with OB Triage", in place of linking at most one observation visit and one ED or OB triage visit, each ending in the hour before the next encounter starts, from raw retrieves
 define fluent function hospitalizationWithEDOBTriageObservation (TheEncounter USQualityCore.Encounter ):
+ /*hospitalizationWithEDOBTriageObservation returns the total interval from the start of any immediately prior emergency department, OB Triage or observation visits to the discharge of the given encounter*/
   TheEncounter.hospitalization()
-*/
-
-define fluent function hospitalizationWithEDOBTriageObservation (TheEncounter USQualityCore.Encounter ):
- /*hospitalizationWithEDOBTriageObservation returns the total interval from the start of any immediately prior emergency department visit or OB Triage visit through the observation visit to the discharge of the given encounter*/
-  TheEncounter Visit
-    let ObsVisit: Last([USQualityCore.Encounter: "Observation Services"] LastObs
-        where LastObs.period ends 1 hour or less on or before start of Visit.period
-          and LastObs.status = 'finished'
-        sort by 
-        end of period
-    ),
-    VisitStart: Coalesce(start of ObsVisit.period, start of Visit.period),
-    EDOBTriageVisit: Last([USQualityCore.Encounter: "ED Visit and OB Triage"] LastEDOBTriage
-        where LastEDOBTriage.period ends 1 hour or less on or before VisitStart
-          and LastEDOBTriage.status = 'finished'
-        sort by 
-        end of period
-    )
-    return Interval[Coalesce(start of EDOBTriageVisit.period, VisitStart), end of Visit.period]
 
 define "Encounter With Age Range":
- CQMInferences."Inpatient Encounter During Measurement Period" InpatientEncounter
+ // Round 2: from "Hospitalization Encounter with OB Triage", in place of CQMInferences."Inpatient Encounter During Measurement Period", so that hospitalizationWithEDOBTriageObservation() has the linked encounters
+ "Hospitalization Encounter with OB Triage" InpatientEncounter
                       where AgeInYearsAt(date from start of InpatientEncounter.period) in Interval[ 8, 65 )
 
 define "Delivery Encounter With Age Range":

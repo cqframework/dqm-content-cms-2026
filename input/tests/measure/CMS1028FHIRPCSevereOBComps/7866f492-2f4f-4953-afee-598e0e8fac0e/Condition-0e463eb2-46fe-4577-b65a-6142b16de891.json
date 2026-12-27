@@ -1,0 +1,35 @@
+{
+  "resourceType": "Condition",
+  "id": "0e463eb2-46fe-4577-b65a-6142b16de891",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "encounter-diagnosis",
+          "display": "Encounter Diagnosis"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "version": "2023",
+        "code": "O22.30",
+        "display": "Obstetrical VTE",
+        "userSelected": true
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/7866f492-2f4f-4953-afee-598e0e8fac0e"
+  },
+  "recordedDate": "2028-10-26T08:00:00.000+00:00"
+}

@@ -1,0 +1,77 @@
+{
+  // Test configuration for the CQL VS Code extension (Execute CQL) and cql-mcp test runs.
+  "parameters": [
+    {
+      // NHSNHOB has no default measurement period. Its test cases are built for January 2026 (see
+      // input/tests/NHSNHOB/README.md), matching the MeasureReport periods; MADiE uses the measure's
+      // own measurement period instead.
+      "library": "NHSNHOB",
+      "parameters": [
+        {
+          "name": "Measurement Period",
+          "type": "Interval<DateTime>",
+          "value": "Interval[@2026-01-01T00:00:00.000, @2026-01-31T23:59:59.999]"
+        }
+      ]
+    },
+    {
+      // HOBNHSN runs the NHSN-supplied test cases, which are specified for January 2025
+      // (input/tests/HOBNHSN/HOBNHSN.md)
+      "library": "HOBNHSN",
+      "parameters": [
+        {
+          "name": "Measurement Period",
+          "type": "Interval<DateTime>",
+          "value": "Interval[@2025-01-01T00:00:00.000, @2025-01-31T23:59:59.999]"
+        }
+      ]
+    },
+    {
+      // CMS71's test cases (input/tests/measure/CMS71FHIRSTKAnticoagAFFlutter, exported from MADiE)
+      // are for calendar 2028, the period in their MeasureReports
+      "library": "CMS71FHIRSTKAnticoagAFFlutter",
+      "parameters": [
+        {
+          "name": "Measurement Period",
+          "type": "Interval<DateTime>",
+          "value": "Interval[@2028-01-01T00:00:00.000, @2028-12-31T23:59:59.999]"
+        }
+      ]
+    },
+    {
+      // CMS1028's test cases (input/tests/measure/CMS1028FHIRPCSevereOBComps, exported from MADiE)
+      // are for calendar 2028, the period in their MeasureReports
+      "library": "CMS1028FHIRPCSevereOBComps",
+      "parameters": [
+        {
+          "name": "Measurement Period",
+          "type": "Interval<DateTime>",
+          "value": "Interval[@2028-01-01T00:00:00.000, @2028-12-31T23:59:59.999]"
+        }
+      ]
+    },
+    {
+      // CMS877's test cases (input/tests/measure/CMS877HHARMBFHIR, exported from MADiE)
+      // are for calendar 2028, the period in their MeasureReports
+      "library": "CMS877HHARMBFHIR",
+      "parameters": [
+        {
+          "name": "Measurement Period",
+          "type": "Interval<DateTime>",
+          "value": "Interval[@2028-01-01T00:00:00.000, @2028-12-31T23:59:59.999]"
+        }
+      ]
+    },
+    {
+      // HOBSupplement's test cases are built for January 2026, its former default
+      "library": "HOBSupplement",
+      "parameters": [
+        {
+          "name": "Measurement Period",
+          "type": "Interval<DateTime>",
+          "value": "Interval[@2026-01-01T00:00:00.000, @2026-01-31T23:59:59.999]"
+        }
+      ]
+    }
+  ]
+}

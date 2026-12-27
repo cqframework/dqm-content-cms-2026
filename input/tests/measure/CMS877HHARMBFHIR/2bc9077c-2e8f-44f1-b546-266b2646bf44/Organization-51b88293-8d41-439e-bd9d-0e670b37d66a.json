@@ -1,0 +1,11 @@
+{
+  "resourceType": "Organization",
+  "id": "51b88293-8d41-439e-bd9d-0e670b37d66a",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-organization"
+    ]
+  },
+  "active": true,
+  "name": "Blue Cross Blue Shield"
+}
