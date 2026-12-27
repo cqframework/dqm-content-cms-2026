@@ -1,12 +1,12 @@
 /*
 Draft CQL representation of Hospital Onset Bacteremia and Fungemia Surveillance Measure
 
-This is HOB with one difference: the organism taxonomy comes from the SNOMED CT CodeSystem
-supplement (HOBOrganismTaxonomySupplement, which retrieves it as data, so each test case includes
-it) instead of the CQL list in HOBOrganismTaxonomy. It is included under the alias
-HOBOrganismTaxonomy so the logic is otherwise identical to HOB; keep the two in step.
+This is a direct copy of NHSNHOB with one difference, it uses the HOBOrganismTaxonomySupplement library
+
+This measure is in development, the draft is available in MADiE:
+https://madie.cms.gov/measures/6aebe4b2d1505ab04b034482/edit/details/
 */
-library HOBSupplement
+library HOBSupplement version '0.1.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -15,49 +15,28 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 
-include CQMConcepts version '0.6.000' called CQMConcepts
-include CQMElements version '0.6.000' called CQMElements
-include HOBOrganismTaxonomySupplement called HOBOrganismTaxonomy
+include CQMConcepts version '0.7.000-draft' called CQMConcepts
+include CQMElements version '0.7.000-draft' called CQMElements
+include HOBOrganismTaxonomySupplement version '0.4.000-draft' called HOBOrganismTaxonomy
 
-codesystem SNOMEDCT: 'http://snomed.info/sct'
-
-code "Specimen Type - Blood": '119297000' from SNOMEDCT display 'Blood specimen (specimen)'
-
-valueset "Bacterial Skin Commensals": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281' // version '20240918' // Was 20241003, verify
-//valueset "Community-associated Organisms - HOB Specific": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1170' // version '20250930'
-// TODO: This value set is not yet available in VSAC
-//valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1231' // version '20220721'
-valueset "Bacterial and Fungal Blood Culture Tests": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.63' // version '20220721'
-valueset "Enteral Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.74' // version '20240618'
-valueset "Intravenous Medication Route": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.75' // version '20240618'
-// TODO: This value set is not yet available in VSAC - Using a direct-reference code as a stand-in
-//valueset "Specimen Type - Blood": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.315' // version '20250929'
-// TODO: This value set is not yet available in VSAC
-//valueset "Absolute Neutrophils": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1173' // version '20250913'
-// TODO: This value set is not yet available in VSAC
-//valueset "Antimicrobial Medications - I.V Antibacterials": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1215' // version '20260122'
-// TODO: This value set is not yet available in VSAC
-//valueset "Antimicrobial Medications - Oral Antibacterials": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1214' // version '20250813'
-// TODO: This value set is not yet available in VSAC
-//valueset "Antimicrobials for Bacteremia and Fungemia Surveillance Module": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1220' //version '20260205'
+valueset "Bacterial Skin Commensals": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281' // version '20240918' is released
+valueset "Blood Culture Tests for Bacteremia and Fungemia Reporting": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1231' // version '20261205', confirmed released
+valueset "Specimen Type Blood (Blood Culture)" : 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1352' // version '20261209'
 
 parameter "Measurement Period" Interval<DateTime> 
-  default Interval[@2026-01-01T00:00:00.0, @2026-01-31T23:59:59.999]
 
 context Patient
 
 define "Bacterial and Fungal Blood Culture Test Results":
-  [USQualityCore.LaboratoryResultObservation: "Bacterial and Fungal Blood Culture Tests"] O
+  [USQualityCore.LaboratoryResultObservation: "Blood Culture Tests for Bacteremia and Fungemia Reporting"] O
     where O.isResulted()
 
 define "Blood Specimen":
-  [USCore.SpecimenProfile: "Specimen Type - Blood"] S
+  [USCore.SpecimenProfile: "Specimen Type Blood (Blood Culture)"] S
     where S.status = 'available'
 
 define "Bacteremia or Fungemia Result":
   "Bacterial and Fungal Blood Culture Test Results" R
-    // Equivalence (~) compares codes by code and system only; equality (and so `in` a list)
-    // would also require the coding's display to match the taxonomy's.
     where exists (
         HOBOrganismTaxonomy."Bacteria and Fungi - HOB Specific" Organism
           where Organism ~ (R.value as CodeableConcept)
@@ -108,10 +87,6 @@ define fluent function cultureSet(
           and start of RS.collectionTime() same as start of resultWithSpecimen.collectionTime()
       )
 
-// TODO: Consider this IP:
-// https://measures-ci.nhsnlink.org/Library-NHSNAcuteCareHospitalMonthlyInitialPopulation.html
-
-// TODO: Consider "Outpatient Surgery Encounter"?
 define "Hospital Stays":
   CQMElements."Hospitalization Encounters"(
     CQMElements."Inpatient Encounter"
@@ -316,73 +291,9 @@ define "HOB Incidence Density Numerator":
     where HOBEvent.indexDate during "Measurement Period"
     return HOBEvent.encounter
 
-// Just counting, so return 1
+// This observation function is only ever given numerator encounters that are known 
+// to be HOB events, so the result is 1 to indicate that the encounter is being counted 
+// in the numerator.
 define function "HOB Incidence Density Numerator Observation"(encounter USQualityCore.Encounter):
   1
 
-/*
-@description: Returns midnight at the start of the given date, as a DateTime with the
-precision and timezone offset of the given date time
-@comment: Hospital days are counted in the timezone of the hospitalization start, so
-midnight takes its offset, not the evaluation's.
-NOTE: Proposed for inclusion in CQMConcepts
-*/
-define function DateTimeWithSamePrecision(_date Date, _dateTime DateTime):
-  DateTime(
-    year from _date,
-    month from _date,
-    day from _date,
-    if hour from _dateTime is not null then 0 else null,
-    if minute from _dateTime is not null then 0 else null,
-    if second from _dateTime is not null then 0 else null,
-    if millisecond from _dateTime is not null then 0 else null,
-    timezoneoffset from _dateTime
-  )
-
-/*
-@description: Returns the interval of time covering the given hospital days, or null
-if the starting day begins after the hospitalization ends
-@comment: Hospital day 1 is the date the hospitalization starts, and each day starts at
-midnight. The interval starts at midnight on the starting day, or at the start of the
-hospitalization if that is later. It ends just before midnight after the ending day, or
-at the end of the hospitalization (inclusive) if that is earlier. A null endDayNumber
-means through the end of the hospitalization.
-
-NOTE: Proposed for inclusion in CQMConcepts
-*/
-define fluent function hospitalDays(hospitalization Interval<DateTime>, startDayNumber Integer, endDayNumber Integer):
-  hospitalization H
-    let
-      dayOne: DateTimeWithSamePrecision(date from start of H, start of H),
-      daysStart: dayOne + ((startDayNumber - 1) * 1 day),
-      daysEnd: dayOne + (endDayNumber * 1 day)
-    return
-      if daysStart > H.high then null
-      else if daysEnd is null or H.high < daysEnd then Interval[Max({ start of H, daysStart }), H.high]
-      else Interval[Max({ start of H, daysStart }), daysEnd)
-
-/*
-@description: Returns the interval of time covering the given hospital day, or null if
-the day begins after the hospitalization ends
-@comment: See hospitalDays.
-
-NOTE: Proposed for inclusion in CQMConcepts
-*/
-define fluent function hospitalDay(hospitalization Interval<DateTime>, dayNumber Integer):
-  hospitalization.hospitalDays(dayNumber, dayNumber)
-
-/*
-@description: Returns the hospital day number of the given date time: 1 on the date the
-hospitalization starts, 2 on the following date, and so on
-@comment: Uses difference in days between, which counts calendar dates, so a date time on
-the date before the hospitalization starts has a day number of 0. As the CQL specification
-defines for calculations at day precision, each date is taken in the timezone offset of its
-own value, so the result agrees with hospitalDay when the date time has the same timezone
-offset as the start of the hospitalization. Subtracting two day numbers and adding 1 gives
-the number of calendar hospital days from one to the other, inclusive.
-
-NOTE: Proposed for inclusion in CQMConcepts
-*/
-define fluent function hospitalDayNumber(hospitalization Interval<DateTime>, dateTime DateTime):
-  (difference in days between start of hospitalization and dateTime) + 1
-    

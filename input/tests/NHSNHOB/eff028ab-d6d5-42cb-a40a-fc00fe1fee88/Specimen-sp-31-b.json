@@ -1,0 +1,31 @@
+{
+  "resourceType": "Specimen",
+  "id": "sp-31-b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/specimen-identifiers",
+      "value": "sp-31-b"
+    }
+  ],
+  "status": "available",
+  "type": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "119297000",
+        "display": "Blood specimen (specimen)"
+      }
+    ]
+  },
+  "collection": {
+    "collectedDateTime": "2026-01-10T12:00:00.000+00:00"
+  },
+  "subject": {
+    "reference": "Patient/eff028ab-d6d5-42cb-a40a-fc00fe1fee88"
+  }
+}

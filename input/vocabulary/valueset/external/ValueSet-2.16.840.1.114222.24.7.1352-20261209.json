@@ -1,0 +1,165 @@
+{
+  "resourceType": "ValueSet",
+  "id": "2.16.840.1.114222.24.7.1352",
+  "meta": {
+    "versionId": "5",
+    "lastUpdated": "2026-12-14T17:48:07.000-05:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-valueset-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-valueset-cqfm"
+    ]
+  },
+  "language": "en",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/valueset-effectiveDate",
+      "valueDateTime": "2026-12-09"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/artifact-effectivePeriod",
+      "valuePeriod": {
+        "start": "2026-12-09"
+      }
+    }
+  ],
+  "url": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1352",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.114222.24.7.1352"
+    }
+  ],
+  "version": "20261209",
+  "name": "SpecimenTypeBloodBloodCulture",
+  "title": "Specimen Type Blood (Blood Culture)",
+  "status": "active",
+  "date": "2026-12-14T17:48:07-05:00",
+  "publisher": "CDC NHSN",
+  "expansion": {
+    "identifier": "urn:uuid:3592919b-1616-4ea6-be6c-18a79def53b2",
+    "timestamp": "2026-12-27T14:29:18-05:00",
+    "total": 18,
+    "offset": 0,
+    "parameter": [
+      {
+        "name": "count",
+        "valueInteger": 1000
+      },
+      {
+        "name": "offset",
+        "valueInteger": 0
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "119297000",
+        "display": "Blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "119298005",
+        "display": "Mixed venous blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122551003",
+        "display": "Peripheral blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122552005",
+        "display": "Arterial blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122553000",
+        "display": "Blood specimen obtained from umbilicus (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122554006",
+        "display": "Capillary blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122555007",
+        "display": "Venous blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122556008",
+        "display": "Cord blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122561005",
+        "display": "Blood specimen from patient (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "122562003",
+        "display": "Blood specimen from newborn (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "258580003",
+        "display": "Whole blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "446131002",
+        "display": "Blood specimen obtained for blood culture (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "703430008",
+        "display": "Arterial cord blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "703431007",
+        "display": "Venous cord blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "788707000",
+        "display": "Plasma specimen or serum specimen or whole blood specimen (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "866032008",
+        "display": "Blood specimen in anaerobic blood culture bottle (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "866033003",
+        "display": "Blood specimen in aerobic blood culture bottle (specimen)"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108/version/20260901",
+        "code": "878861003",
+        "display": "Blood specimen in blood culture bottle (specimen)"
+      }
+    ]
+  }
+}

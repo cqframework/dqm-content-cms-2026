@@ -1,0 +1,52 @@
+{
+  "resourceType": "Observation",
+  "id": "bc-31-b",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/observation-identifiers",
+      "value": "bc-31-b"
+    }
+  ],
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "600-7",
+        "display": "Bacteria identified in Blood by Culture"
+      }
+    ]
+  },
+  "effectiveDateTime": "2026-01-10T12:00:00.000+00:00",
+  "valueCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "409815006",
+        "display": "Abiotrophia para-adiacens"
+      }
+    ]
+  },
+  "specimen": {
+    "reference": "Specimen/sp-31-b"
+  },
+  "subject": {
+    "reference": "Patient/eff028ab-d6d5-42cb-a40a-fc00fe1fee88"
+  }
+}

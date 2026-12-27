@@ -1,0 +1,1293 @@
+{
+  "resourceType": "ValueSet",
+  "id": "2.16.840.1.114222.24.7.1231",
+  "meta": {
+    "versionId": "5",
+    "lastUpdated": "2026-12-14T17:48:07.000-05:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/shareablevalueset",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-valueset-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-valueset-cqfm"
+    ]
+  },
+  "language": "en",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/valueset-effectiveDate",
+      "valueDateTime": "2026-12-05"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/artifact-effectivePeriod",
+      "valuePeriod": {
+        "start": "2026-12-05"
+      }
+    }
+  ],
+  "url": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.1231",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.114222.24.7.1231"
+    }
+  ],
+  "version": "20261205",
+  "name": "BloodCultureTestsForBacteremiaAndFungemiaReporting",
+  "title": "Blood Culture Tests for Bacteremia and Fungemia Reporting",
+  "status": "active",
+  "date": "2026-12-14T17:48:07-05:00",
+  "publisher": "CDC NHSN",
+  "expansion": {
+    "identifier": "urn:uuid:b58c4e4c-4541-48e1-9b4c-1bd2f80c5c1e",
+    "timestamp": "2026-12-27T14:29:17-05:00",
+    "total": 206,
+    "offset": 0,
+    "parameter": [
+      {
+        "name": "count",
+        "valueInteger": 1000
+      },
+      {
+        "name": "offset",
+        "valueInteger": 0
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "101368-9",
+        "display": "Bacillus anthracis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "101369-7",
+        "display": "Bacillus anthracis plasmid pXO1 DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "101370-5",
+        "display": "Bacillus anthracis plasmid pXO2 DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "101371-3",
+        "display": "Yersinia pestis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "104349-6",
+        "display": "Borrelia recurrentis [Presence] in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "104553-3",
+        "display": "Microorganism identified by MS.MALDI-TOF in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105764-5",
+        "display": "Enterobacter spp DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105765-2",
+        "display": "Escherichia coli DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105766-0",
+        "display": "Klebsiella spp DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105767-8",
+        "display": "Proteus sp DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105768-6",
+        "display": "Salmonella spp DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105769-4",
+        "display": "Serratia spp DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105770-2",
+        "display": "Pseudomonas aeruginosa DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105771-0",
+        "display": "Neisseria meningitidis DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105772-8",
+        "display": "Haemophilus influenzae DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105773-6",
+        "display": "Acinetobacter calcoaceticus-baumannii complex DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105774-4",
+        "display": "Bacteroides fragilis DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105775-1",
+        "display": "Stenotrophomonas maltophilia DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105776-9",
+        "display": "Enterobacterales DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105785-0",
+        "display": "Bacterial Carbapenem resistance blaOXA-23 gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105786-8",
+        "display": "Bacterial carbapenem resistance blaOXA-24+blaOXA-40 gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105787-6",
+        "display": "Carbapenem resistance bla OXA-48-like gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105788-4",
+        "display": "Bacterial carbapenem resistance blaOXA-58 [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105789-2",
+        "display": "Pseudomonas aeruginosa regA gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105790-0",
+        "display": "Beta-lactam resistance ESBL blaSHV gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105791-8",
+        "display": "Bacterial carbapenem resistance SPM gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105792-6",
+        "display": "Bacterial beta-lactam resistance blaTEM gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105793-4",
+        "display": "Bacterial beta-lactam resistance blaVEB gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105794-2",
+        "display": "Carbapenem resistance blaVIM gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105795-9",
+        "display": "Micrococcus spp DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105796-7",
+        "display": "Staphylococcus aureus DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105797-5",
+        "display": "Staphylococcus epidermidis DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105798-3",
+        "display": "Staphylococcus lugdunensis DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105799-1",
+        "display": "Staphylococcus capitis+Staphylococcus hominis DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105800-7",
+        "display": "Streptococcus agalactiae DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105801-5",
+        "display": "Streptococcus anginosus group DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105802-3",
+        "display": "Streptococcus pneumoniae DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105803-1",
+        "display": "Streptococcus pyogenes DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105804-9",
+        "display": "Cryptococcus gattii+neoformans DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105805-6",
+        "display": "Fusarium sp DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105806-4",
+        "display": "Candida auris DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105807-2",
+        "display": "Aac(6') aph(2') gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105808-0",
+        "display": "Bacterial beta-lactam resistance blaZ gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105809-8",
+        "display": "Bacterial antimicrobial resistance CFR gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105810-6",
+        "display": "Bacterial macrolide resistance ErmA gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105811-4",
+        "display": "Bacterial macrolide resistance ErmC gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105812-2",
+        "display": "Bacterial antimicrobial resistance mecA gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105813-0",
+        "display": "Methicillin resistance mecC gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105814-8",
+        "display": "Tetracycline resistance tetK gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105815-5",
+        "display": "Tetracycline resistance tetM gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105816-3",
+        "display": "Vancomycin resistance vanA gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "105817-1",
+        "display": "Vancomycin resistance vanB gene [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "106410-4",
+        "display": "Candida spp. 1 DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "106411-2",
+        "display": "Candida spp. 2 DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "106905-3",
+        "display": "Gram negative bacteria DNA [Cycle Threshold #] in Positive blood culture by NAA with probe detection"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "107186-9",
+        "display": "Fungus # 2 identified in Blood by Culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "107187-7",
+        "display": "Fungus # 3 identified in Blood by Culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "14461-8",
+        "display": "Chlamydia trachomatis [Presence] in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17928-3",
+        "display": "Bacteria identified in Blood by Aerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17929-1",
+        "display": "Bacteria # 2 identified in Blood by Aerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17930-9",
+        "display": "Bacteria # 3 identified in Blood by Aerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17931-7",
+        "display": "Bacteria # 4 identified in Blood by Aerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17932-5",
+        "display": "Bacteria # 5 identified in Blood by Aerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17933-3",
+        "display": "Bacteria # 6 identified in Blood by Aerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17934-1",
+        "display": "Bacteria identified in Blood by Anaerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17935-8",
+        "display": "Bacteria # 2 identified in Blood by Anaerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "17936-6",
+        "display": "Bacteria # 3 identified in Blood by Anaerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "45275-5",
+        "display": "Bacteria identified in Blood by Aerobe culture 25 degree C incubation"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "45276-3",
+        "display": "Bacteria identified in Blood by Anaerobe culture 25 degree C incubation"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "48724-9",
+        "display": "Bacteria # 3 identified in Blood by Culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "48727-2",
+        "display": "Bacteria # 2 identified in Blood by Culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "533-0",
+        "display": "Mycobacterium sp identified in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "551-2",
+        "display": "Brucella sp identified in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "5878-4",
+        "display": "Rickettsia sp identified in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "600-7",
+        "display": "Bacteria identified in Blood by Culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "601-5",
+        "display": "Fungus identified in Blood by Culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "6330-5",
+        "display": "Campylobacter sp identified in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "64412-0",
+        "display": "Mycobacterium sp [Presence] in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "6453-5",
+        "display": "Leptospira sp identified in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "6578-9",
+        "display": "Vibrio sp identified in Blood by Organism specific culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "73558-9",
+        "display": "Staphylococcus aureus and Staphylococcus sp.coagulase negative rRNA [Identifier] by FISH in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "73961-5",
+        "display": "Escherichia coli and Klebsiella pneumoniae and Pseudomonas aeruginosa rRNA [Identifier] by FISH in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "73962-3",
+        "display": "Candida sp rRNA [Identifier] by FISH in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "73963-1",
+        "display": "Enterococcus faecalis and other enterococcus sp rRNA [Identifier] by FISH in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85761-5",
+        "display": "Klebsiella pneumoniae DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85763-1",
+        "display": "Listeria monocytogenes DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85764-9",
+        "display": "Staphylococcus sp DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85765-6",
+        "display": "Staphylococcus aureus DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85766-4",
+        "display": "Streptococcus sp DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85767-2",
+        "display": "Streptococcus agalactiae DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85768-0",
+        "display": "Streptococcus pneumoniae DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85769-8",
+        "display": "Streptococcus pyogenes DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85770-6",
+        "display": "Acinetobacter baumannii DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85771-4",
+        "display": "Enterobacteriaceae DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85772-2",
+        "display": "Enterobacter cloacae complex DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85773-0",
+        "display": "Escherichia coli DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85774-8",
+        "display": "Klebsiella oxytoca DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85775-5",
+        "display": "Enterococcus sp DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85776-3",
+        "display": "Proteus sp DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85777-1",
+        "display": "Serratia marcescens DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85778-9",
+        "display": "Haemophilus influenzae DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85779-7",
+        "display": "Neisseria meningitidis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85780-5",
+        "display": "Pseudomonas aeruginosa DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85781-3",
+        "display": "Candida albicans DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85782-1",
+        "display": "Candida glabrata DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85783-9",
+        "display": "Candida krusei DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85784-7",
+        "display": "Candida parapsilosis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "85785-4",
+        "display": "Candida tropicalis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "87954-4",
+        "display": "Bacteria identified in Cord blood by Aerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "87955-1",
+        "display": "Bacteria identified in Cord blood by Anaerobe culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88244-9",
+        "display": "Acinetobacter sp rpsA gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88254-8",
+        "display": "Citrobacter sp ompA+mrkC genes [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88255-5",
+        "display": "Enterobacter sp gyrB+metB genes [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88256-3",
+        "display": "Enterococcus faecalis hsp60 gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88257-1",
+        "display": "Enterococcus faecium hsp60 gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88258-9",
+        "display": "Escherichia coli oppA gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88259-7",
+        "display": "Gram negative bacteria identified [Interpretation] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88261-3",
+        "display": "Gram positive bacteria identified [Interpretation] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88263-9",
+        "display": "Klebsiella oxytoca ompA gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88264-7",
+        "display": "Klebsiella pneumoniae yggE gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88265-4",
+        "display": "Listeria sp tuf gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88266-2",
+        "display": "Mycobacterium sp rRNA [Identifier] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88267-0",
+        "display": "Proteus sp atpD gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88268-8",
+        "display": "Pseudomonas aeruginosa sodA gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88269-6",
+        "display": "Staphylococcus aureus gyrB gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88270-4",
+        "display": "Staphylococcus epidermidis hsp60 gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88271-2",
+        "display": "Staphylococcus lugdunensis sodA gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88272-0",
+        "display": "Staphylococcus sp tuf gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88273-8",
+        "display": "Streptococcus agalactiae hsp60 gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88274-6",
+        "display": "Streptococcus anginosus group gyrB gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88275-3",
+        "display": "Streptococcus pneumoniae gryB gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88276-1",
+        "display": "Streptococcus pyogenes hsp60 gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "88277-9",
+        "display": "Streptococcus sp tuf gene [Presence] by Probe in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92767-3",
+        "display": "Listeria sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92768-1",
+        "display": "Candida albicans+glabrata+krusei+parapsilosis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92769-9",
+        "display": "Gram negative bacteria DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92770-7",
+        "display": "Streptococcus pyogenes DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92771-5",
+        "display": "Streptococcus pneumoniae DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92772-3",
+        "display": "Streptococcus anginosus group DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92773-1",
+        "display": "Streptococcus agalactiae DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92774-9",
+        "display": "Streptococcus sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92775-6",
+        "display": "Staphylococcus lugdunensis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92776-4",
+        "display": "Staphylococcus epidermidis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92777-2",
+        "display": "Staphylococcus aureus DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92778-0",
+        "display": "Staphylococcus sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92779-8",
+        "display": "Micrococcus sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92780-6",
+        "display": "Listeria monocytogenes DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92781-4",
+        "display": "Lactobacillus sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92782-2",
+        "display": "Enterococcus faecium DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92783-0",
+        "display": "Enterococcus faecalis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92784-8",
+        "display": "Enterococcus sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92785-5",
+        "display": "Cutibacterium acnes DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92786-3",
+        "display": "Corynebacterium sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92787-1",
+        "display": "Bacillus subtilis group DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92788-9",
+        "display": "Bacillus cereus group DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92790-5",
+        "display": "Candida albicans DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92791-3",
+        "display": "Candida auris DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92792-1",
+        "display": "Candida dubliniensis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92793-9",
+        "display": "Candida famata DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92794-7",
+        "display": "Candida glabrata DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92795-4",
+        "display": "Candida guilliermondii DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92796-2",
+        "display": "Candida kefyr DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92797-0",
+        "display": "Candida krusei DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92798-8",
+        "display": "Candida lusitaniae DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92799-6",
+        "display": "Candida parapsilosis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92800-2",
+        "display": "Candida tropicalis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92801-0",
+        "display": "Cryptococcus gattii DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92802-8",
+        "display": "Cryptococcus neoformans DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92803-6",
+        "display": "Fusarium sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "92804-4",
+        "display": "Rhodotorula spp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93384-6",
+        "display": "Serratia sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93385-3",
+        "display": "Salmonella sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93386-1",
+        "display": "Pseudomonas aeruginosa DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93387-9",
+        "display": "Proteus mirabilis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93388-7",
+        "display": "Neisseria meningitidis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93389-5",
+        "display": "Gram positive bacteria DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93391-1",
+        "display": "Stenotrophomonas maltophilia DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93392-9",
+        "display": "Serratia marcescens DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93393-7",
+        "display": "Proteus sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93394-5",
+        "display": "Morganella morganii DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93395-2",
+        "display": "Klebsiella pneumoniae DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93396-0",
+        "display": "Fusobacterium nucleatum DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93397-8",
+        "display": "Haemophilus influenzae DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93398-6",
+        "display": "Klebsiella oxytoca DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93399-4",
+        "display": "Fusobacterium necrophorum DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93400-0",
+        "display": "Enterobacter aerogenes+Enterobacter amnigenus+Enterobacter gergoviae DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93401-8",
+        "display": "Escherichia coli DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93402-6",
+        "display": "Cronobacter sakazakii DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93403-4",
+        "display": "Citrobacter sp DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93404-2",
+        "display": "Enterobacter cloacae complex DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93405-9",
+        "display": "Bacteroides fragilis DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "93406-7",
+        "display": "Acinetobacter baumannii DNA [Presence] by NAA with probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96301-7",
+        "display": "Bacteroides fragilis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96302-5",
+        "display": "Candida auris DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96303-3",
+        "display": "Cryptococcus gattii+neoformans DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96304-1",
+        "display": "Enterococcus faecalis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96305-8",
+        "display": "Enterococcus faecium DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96306-6",
+        "display": "Enterobacterales DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96307-4",
+        "display": "Klebsiella pneumoniae+Klebsiella variicola+Klebsiella quasipneumoniae DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96308-2",
+        "display": "Klebsiella aerogenes DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96310-8",
+        "display": "Staphylococcus epidermidis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96311-6",
+        "display": "Staphylococcus lugdunensis DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96312-4",
+        "display": "Stenotrophomonas maltophilia DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "96313-2",
+        "display": "Salmonella sp DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "97050-9",
+        "display": "Acinetobacter calcoaceticus-baumannii complex DNA [Presence] by NAA with non-probe detection in Positive blood culture"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.83",
+        "code": "97758-7",
+        "display": "Fungus and Mycobacterium sp identified in Blood by Organism specific culture"
+      }
+    ]
+  }
+}

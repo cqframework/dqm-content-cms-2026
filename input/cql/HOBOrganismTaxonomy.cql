@@ -97,6 +97,18 @@ define "OrganismTaxonomy":
   { "snomed_preferred_term": 'Staphylococcus aureus ss. anaerobius', "snomed_concept_id": '50269000', "roll_up_genus_level": '1', "roll_up_genus_name": 'Staphylococcus', "roll_up_genus_conceptid": '65119002', "roll_up_species_level": '1', "roll_up_species_name": 'Staphylococcus aureus', "roll_up_species_conceptid": '3092008', "nhsn_community_associated": '0', "nhsn_skin_commensal": '0', "snomed_status": '1', "L": null as String }
 }
 
+define function ToSNOMEDConcept(code String, display String):
+  if code is null then null else
+    System.Concept {
+      codes: {
+        System.Code {
+          code: code,
+          system: 'http://snomed.info/sct',
+          display: display
+        }
+      }
+    }
+
 /*
 @description: The organisms identified at the genus level or more specifically, as codes
 @comment: The protocol requires final organism identification at the genus level or more
@@ -108,28 +120,31 @@ data set that include entries above the genus level.
 define "Bacteria and Fungi - HOB Specific":
   OrganismTaxonomy T
     where T.roll_up_genus_level = '1'
-    return System.Concept {
-      "codes": {
-        System.Code {
-          "code": T."snomed_concept_id",
-          "system": 'http://snomed.info/sct',
-          "display": T."snomed_preferred_term"
-        }
-      }
-    } 
+    return ToSNOMEDConcept(T.snomed_concept_id, T.snomed_preferred_term)
 
 define fluent function species(organism Concept):
-  OrganismTaxonomy T
-    where exists (organism.codes C where C.system = 'http://snomed.info/sct' and C.code = T.snomed_concept_id)
-    return T.roll_up_species_conceptid
+  singleton from (
+    OrganismTaxonomy T
+      let taxonomyConcept: ToSNOMEDConcept(T.snomed_concept_id, T.snomed_preferred_term)
+      where taxonomyConcept ~ organism
+      return T.roll_up_species_conceptid
+  )
 
 define fluent function genus(organism Concept):
-  OrganismTaxonomy T
-    where exists (organism.codes C where C.system = 'http://snomed.info/sct' and C.code = T.snomed_concept_id)
-    return T.roll_up_genus_conceptid
+  singleton from (
+    OrganismTaxonomy T
+      let taxonomyConcept: ToSNOMEDConcept(T.snomed_concept_id, T.snomed_preferred_term)
+      where taxonomyConcept ~ organism
+      return T.roll_up_genus_conceptid
+  )
 
 define fluent function organismMatches(organismA Concept, organismB Concept):
-  organismA ~ organismB
+  exists (
+    organismA.codes CodeA
+      with organismB.codes CodeB
+        such that CodeA.system = 'http://snomed.info/sct'
+          and CodeA ~ CodeB
+  )
     or organismA.species() = organismB.species()
     or (
       organismA.species() is null 

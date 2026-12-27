@@ -1,0 +1,52 @@
+{
+  "resourceType": "Observation",
+  "id": "bc-30-a",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/observation-identifiers",
+      "value": "bc-30-a"
+    }
+  ],
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "600-7",
+        "display": "Bacteria identified in Blood by Culture"
+      }
+    ]
+  },
+  "effectiveDateTime": "2026-01-06T12:00:00.000+00:00",
+  "valueCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "113961008",
+        "display": "Staphylococcus aureus ss aureus"
+      }
+    ]
+  },
+  "specimen": {
+    "reference": "Specimen/sp-30-a"
+  },
+  "subject": {
+    "reference": "Patient/beefb070-7fca-4761-b3b6-1030e5a56e4c"
+  }
+}

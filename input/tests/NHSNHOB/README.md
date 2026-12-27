@@ -80,6 +80,8 @@ references to `Patient/<guid>` and a key identifier each.
 | B | `396950003` Acetobacter aceti | A different genus from A |
 | L1, L2 | `266186009`, `154315008` Legionella | Same genus, no species |
 | C | `103494005` Staphylococcus lugdunensis | Skin commensal (not in the HOB-specific value set either) |
+| A2 | `409815006` Abiotrophia para-adiacens | The same genus as A, a different species |
+| S1, S2 | `113961008`, `50269000` Staphylococcus aureus ss aureus, ss. anaerobius | Different codes, the same species (Staphylococcus aureus) |
 
 ## Cases
 
@@ -120,3 +122,5 @@ reference; it isn't in the MeasureReports.
 | 27 | HOB-After-Excluded-Set | `f0cde16a-a409-4b81-9da2-a40dbdbb5d9d` | As 26, plus a second specimen on day 6 (16:00) growing only B | – | 1/1/1 | 1/1/1 | 3 | The later set doesn't match the COB organism: HOB event, indexed at the later set |
 | 28 | HOB-Excluded-Set-No-Specimen | `7bf58fb9-6088-49d6-b9eb-106054a53302` | Standard stay; culture A day 2; cultures A and B on day 6, no specimen, same time | – | 1/1/1 | 1/1/0 | 9 | Without a specimen, the same collection time makes one set: A matches the COB organism, so no HOB event |
 | 29 | Organism-Display-Differs | `2a6b3630-479e-4450-89cf-77b896dea5bc` | Standard stay; culture A day 6, coded with the display `Abiotrophia defectiva (organism)` | – | 1/1/0 | 1/1/1 | 3 | Organisms are matched on code and system, not display: still an HOB event |
+| 30 | HOB-Excluded-Species-Match | `beefb070-7fca-4761-b3b6-1030e5a56e4c` | Standard stay; culture S1 day 2, S2 day 6 | – | 1/1/1 | 1/1/0 | 9 | Species match (different codes, the same species): no HOB event |
+| 31 | HOB-Same-Genus-Different-Species | `eff028ab-d6d5-42cb-a40a-fc00fe1fee88` | Standard stay; culture A day 2, A2 day 6 | – | 1/1/1 | 1/1/1 | 3 | Organisms identified to species match only on species, not genus: COB and HOB events |

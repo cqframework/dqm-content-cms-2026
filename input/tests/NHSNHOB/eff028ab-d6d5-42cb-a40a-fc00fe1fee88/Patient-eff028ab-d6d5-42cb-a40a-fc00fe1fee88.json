@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "eff028ab-d6d5-42cb-a40a-fc00fe1fee88",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "31-HOB-Same-Genus-Different-Species"
+    }
+  ],
+  "name": [
+    {
+      "family": "HOBTest",
+      "given": [
+        "31-HOB-Same-Genus-Different-Species"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

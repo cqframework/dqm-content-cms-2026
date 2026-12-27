@@ -31,6 +31,18 @@ define function "OrganismTaxonomySupplement"():
       where C.url = 'https://example.org/fhir/CodeSystem/hob-organism-taxonomy'
   )
 
+define function ToSNOMEDConcept(code String, display String):
+  if code is null then null else
+    System.Concept {
+      codes: {
+        System.Code {
+          code: code,
+          system: 'http://snomed.info/sct',
+          display: display
+        }
+      }
+    }
+
 /*
 @description: The organisms identified at the genus level or more specifically, as codes
 @comment: The protocol requires final organism identification at the genus level or more
@@ -43,33 +55,22 @@ HOB Specific".
 define "Bacteria and Fungi - HOB Specific":
   ("OrganismTaxonomySupplement"().concept) C
     where exists (C.property P where P.code = 'roll-up-genus')
-    return System.Concept {
-      codes: {
-        System.Code {
-          code: C.code.value,
-          system: 'http://snomed.info/sct',
-          display: C.display.value
-        }
-      }
-    }
+    return ToSNOMEDConcept(C.code, C.display)
 
-// Returns the code of a Coding-valued rollup property ('roll-up-genus' /
-// 'roll-up-species') for the taxonomy concept matching the given organism.
-// Mirrors the inline-table version: a list with one entry per matching concept,
-// whose value is null when the property is absent (e.g. species for a genus-level
-// concept, which omits the roll-up-species property).
 define fluent function taxonomyRollup(organism Concept, propertyCode String):
-  ("OrganismTaxonomySupplement"().concept) CSC
-    where exists (
-      organism.codes C
-        where C.system = 'http://snomed.info/sct'
-          and C.code = CSC.code
-    )
-    return singleton from (
-      CSC.property P
-        where P.code = propertyCode
-        return (P.value as FHIR.Coding).code.value
-    )
+  singleton from (
+    ("OrganismTaxonomySupplement"().concept) CSC
+      where exists (
+        organism.codes C
+          where C.system = 'http://snomed.info/sct'
+            and C.code = CSC.code
+      )
+      return singleton from (
+        CSC.property P
+          where P.code = propertyCode
+          return (P.value as FHIR.Coding).code.value
+      )
+  )
 
 define fluent function species(organism Concept):
   organism.taxonomyRollup('roll-up-species')
@@ -78,7 +79,12 @@ define fluent function genus(organism Concept):
   organism.taxonomyRollup('roll-up-genus')
 
 define fluent function organismMatches(organismA Concept, organismB Concept):
-  organismA ~ organismB
+  exists (
+    organismA.codes CodeA
+      with organismB.codes CodeB
+        such that CodeA.system = 'http://snomed.info/sct'
+          and CodeA ~ CodeB
+  )
     or organismA.species() = organismB.species()
     or (
       organismA.species() is null
