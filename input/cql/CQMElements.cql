@@ -8,7 +8,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMEleme
 NOTE: This library is currently in draft in MADiE:
 https://madie.cms.gov/cql-libraries/6b2ffa1fc637ab95a77a742f/edit/details
 */
-library CQMElements version '0.7.000-draft'
+library CQMElements version '0.7.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
