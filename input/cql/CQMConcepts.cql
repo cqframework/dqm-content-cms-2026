@@ -26,10 +26,10 @@ meaning, so `isScreeningAssessment()` is drafted for those.
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMConcepts.cql
 
-NOTE: This library is currently released in MADiE:
-https://madie.cms.gov/cql-libraries/6b2227e3c637ab95a77a741d/edit/details
+NOTE: This library is currently in draft in MADiE:
+https://madie.cms.gov/cql-libraries/6b2ff9e7c637ab95a77a742e/edit/details
 */
-library CQMConcepts version '0.6.000'
+library CQMConcepts version '0.7.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -409,12 +409,14 @@ as determined by the active parameter.
 @comment: The ending boundary of the interval returned will be closed unless isActive is false and the
 end date is null. These semantics ensure that an unknown ending boundary is preserved.
 
-The starting boundary follows FHIR semantics, where a missing start is unknown: if the start date is
-null, the interval returned is open and null at the start (e.g. Interval(null, end]). As well, if
-isActive is false and there is an end date, the start date is used only if it is known to be on or
-before the end date. Otherwise (the start date is after the end date, or cannot be compared with it,
-such as a time and a date on the same day) the starting boundary is unknown, so that an invalid
-interval (a start after the end) is never constructed.
+If isActive is true and the start date is null, the interval returned is closed and null at the
+start (i.e. Interval[null, null]), so an active period with no start is treated as present from the
+beginning of time. Otherwise, the starting boundary follows FHIR semantics, where a missing start is
+unknown: if the start date is null, the interval returned is open and null at the start (e.g.
+Interval(null, end]). As well, if isActive is false and there is an end date, the start date is used
+only if it is known to be on or before the end date. Otherwise (the start date is after the end date,
+or cannot be compared with it, such as a time and a date on the same day) the starting boundary is
+unknown, so that an invalid interval (a start after the end) is never constructed.
 
 Note that the CQL Interval that this function returns differs from the 
 FHIR.Period datatype in that CQL intervals may have open boundaries while 
@@ -426,9 +428,9 @@ NOTE: This function is being promoted to FHIRCommon in 3.0.0
 */
 define function Period(start System.DateTime, end System.DateTime, isActive System.Boolean):
   if isActive then
-    if start is null then Interval(null as DateTime, null] else Interval[start, null]
+    Interval[start, null]
   else if end is null then
-    if start is null then Interval(null as DateTime, null) else Interval[start, null)
+    if start is null then Interval(start, end) else Interval[start, end)
   else if start <= end then
     Interval[start, end]
   else
@@ -444,6 +446,8 @@ The starting boundary also follows FHIR semantics, where a missing start is unkn
 start date is null, the interval returned is open and null at the start. As well, if
 there is an end date, the start date is used only if it is known to be on or
 before the end date. Otherwise, the starting boundary is unknown.
+
+NOTE: This function is being promoted to FHIRCommon in 3.0.0
 */
 define function Period(start System.DateTime, end System.DateTime):
   if start is null then
@@ -460,6 +464,8 @@ starting boundary, this function returns null whenever the starting boundary is 
 Under FHIR semantics a missing start is unknown. It is used for onset: FHIRCommon's toInterval()
 returns an interval with a closed null start for an onset Range with no low value, where the onset is
 only known to be at or before the high age.
+
+NOTE: This function is being promoted to FHIRCommon in 3.0.0
 */
 define fluent function knownStart(period Interval<DateTime>):
   if period.low is null then null else start of period
@@ -468,10 +474,10 @@ define fluent function knownStart(period Interval<DateTime>):
 @description: Given an interval, returns true if the interval has a starting boundary specified
 (i.e. the starting boundary of the interval is not null, and the start of the interval is not the minimum DateTime value)
 
-NOTE: This function is correcting an issue with the FHIRCommon version.
+NOTE: This function is correcting an issue with the FHIRCommon version of hasStart.
 It will be corrected in the next publication, but until then, use hasKnownStart, not hasStart
 
-NOTE: This function has been corrected in the Using CQL With FHIR STU 3 publication
+NOTE: The hasStart function has been corrected in the Using CQL With FHIR STU 3 publication
 */
 define fluent function hasKnownStart(period Interval<DateTime>):
   not (
@@ -483,10 +489,10 @@ define fluent function hasKnownStart(period Interval<DateTime>):
 @description: Given an interval, returns true if the interval has an ending boundary specified
 (i.e. the ending boundary of the interval is not null, and the end of the interval is not the maximum DateTime value)
 
-NOTE: This function is correcting an issue with the FHIRCommon version.
+NOTE: This function is correcting an issue with the FHIRCommon version of hasEnd.
 It will be corrected in the next publication, but until then, use hasKnownEnd, not hasEnd
 
-NOTE: This function has been corrected in the Using CQL With FHIR STU 3 publication
+NOTE: The hasEnd has been corrected in the Using CQL With FHIR STU 3 publication
 */
 define fluent function hasKnownEnd(period Interval<DateTime>):
   not (
@@ -686,9 +692,12 @@ NOTE: This function will move to FHIRCommon in the STU 3 Publication
 */
 define fluent function toDayNumbers(period Interval<DateTime>):
   if not period.hasKnownStart() or not period.hasKnownEnd() then null
-  else if duration in days between start of period and end of period < 1 then List<Integer>{}
   else
-    ( expand { Interval[1, duration in days between start of period and end of period] } ) DayNumber
+    // The difference in days is counted on the recorded dates (timezone offsets are not normalized at day precision),
+    // which can understate the elapsed time by up to two days when the start and end have different timezone offsets
+    // (at most 26 hours apart), so the candidate day numbers extend two days further, and the condition below keeps
+    // only the complete 24-hour periods
+    ( expand { Interval[1, Max({ (difference in days between start of period and end of period) + 2, 1 })] } ) DayNumber
       where start of period + (24 hours * end of DayNumber) <= end of period
       return end of DayNumber
 
@@ -712,6 +721,103 @@ define fluent function daysInPeriod(period Interval<DateTime>):
       dayIndex: DayIndex,
       dayPeriod: Interval[start of period + (24 hours * (DayIndex - 1)), start of period + (24 hours * DayIndex))
     }
+
+/*
+@description: Returns midnight at the start of the date of the given date time, with the precision and timezone offset
+of the given date time
+@comment: The date is the date of the given value in its own timezone offset, so the result is midnight where the value
+was recorded, not where the logic is evaluated. Preserving the precision of the given date time ensures that comparing
+the result with date times at that precision does not produce an uncertain result. A date time with less than day
+precision is returned unchanged, and a null date time returns null. For example,
+`@2024-01-10T20:30:00.000-05:00.startOfDay()` is `@2024-01-10T00:00:00.000-05:00`, and
+`@2024-01-10T20:30-05:00.startOfDay()` is `@2024-01-10T00:00-05:00`.
+*/
+define fluent function startOfDay(dateTime DateTime):
+  if dateTime is null then null
+  else DateTime(
+    year from dateTime,
+    month from dateTime,
+    day from dateTime,
+    if hour from dateTime is not null then 0 else null,
+    if minute from dateTime is not null then 0 else null,
+    if second from dateTime is not null then 0 else null,
+    if millisecond from dateTime is not null then 0 else null,
+    timezoneoffset from dateTime
+  )
+
+/*
+@description: Returns the last instant of the date of the given date time, at the precision and with the timezone offset
+of the given date time
+@comment: The date is the date of the given value in its own timezone offset (see `startOfDay()`). The result is the
+latest value on that date at the precision of the given date time, so that `Interval[dateTime.startOfDay(),
+dateTime.endOfDay()]` covers the whole date. A date time with less than day precision is returned unchanged, and a
+null date time returns null. For example, `@2024-01-10T20:30:00.000-05:00.endOfDay()` is
+`@2024-01-10T23:59:59.999-05:00`, and `@2024-01-10T20:30-05:00.endOfDay()` is `@2024-01-10T23:59-05:00`.
+*/
+define fluent function endOfDay(dateTime DateTime):
+  if dateTime is null then null
+  else DateTime(
+    year from dateTime,
+    month from dateTime,
+    day from dateTime,
+    if hour from dateTime is not null then 23 else null,
+    if minute from dateTime is not null then 59 else null,
+    if second from dateTime is not null then 59 else null,
+    if millisecond from dateTime is not null then 999 else null,
+    timezoneoffset from dateTime
+  )
+
+/*
+@description: Returns the interval covering the given hospital days of the given hospitalization, or null if the
+given days do not overlap the hospitalization
+@comment: Hospital day 1 is the calendar date on which the hospitalization starts, and each subsequent hospital day
+starts at midnight, in the timezone offset of the start of the hospitalization (see `startOfDay()`). The interval
+starts at midnight on the starting day, or at the start of the hospitalization if that is later, and ends just before
+midnight after the ending day, or at the end of the hospitalization (inclusive) if that is earlier. A null
+`startDayNumber` means from the start of the hospitalization, and a null `endDayNumber` means through the end of the
+hospitalization. The hospitalization is typically the result of the `hospitalization()` function.
+
+The result is null if the given days do not overlap the hospitalization: if the starting day begins after the
+hospitalization ends, if the ending day ends before the hospitalization starts (such as day 0, the date before the
+hospitalization starts, or a negative day number), or if the ending day number is less than the starting day number.
+The result is also null if the hospitalization has no starting boundary specified (see the `hasKnownStart()`
+function), since the hospital days can't be determined.
+*/
+define fluent function hospitalDays(hospitalization Interval<DateTime>, startDayNumber Integer, endDayNumber Integer):
+  hospitalization H
+    let
+      // Null if there is no starting boundary (the guard below returns null in that case). Day arithmetic on the
+      // minimum DateTime can underflow, which CQL defines as null, but some engines raise an error instead
+      // (e.g. "The year: 0 falls below the accepted bounds"), so it is avoided
+      dayOne: if H.hasKnownStart() then (start of H).startOfDay() else null,
+      daysStart: dayOne + ((startDayNumber - 1) * 1 day),
+      daysEnd: dayOne + (endDayNumber * 1 day),
+      intervalStart: Max({ start of H, daysStart })
+    return
+      if not H.hasKnownStart() or daysStart after end of H or intervalStart same or after daysEnd then null
+      else if daysEnd is null or end of H before daysEnd then Interval[intervalStart, end of H]
+      else Interval[intervalStart, daysEnd)
+
+/*
+@description: Returns the interval covering the given hospital day of the given hospitalization, or null if the day
+does not overlap the hospitalization (such as day 0, or a day after the hospitalization ends)
+@comment: Equivalent to `hospitalDays(dayNumber, dayNumber)`; see `hospitalDays()`.
+*/
+define fluent function hospitalDay(hospitalization Interval<DateTime>, dayNumber Integer):
+  hospitalization.hospitalDays(dayNumber, dayNumber)
+
+/*
+@description: Returns the hospital day number of the given date time within the given hospitalization: 1 on the date
+the hospitalization starts, 2 on the following date, and so on
+@comment: Uses `difference in days between`, which counts the calendar dates from the start of the hospitalization to
+the given date time, so a date time on the date before the hospitalization starts has a day number of 0. As the CQL
+specification defines for calculations at day precision, each date is taken in the timezone offset of its own value,
+so the result agrees with `hospitalDay()` when the date time has the same timezone offset as the start of the
+hospitalization. Subtracting two day numbers and adding 1 gives the number of calendar hospital days from one date time
+to the other, counting both, so the number of hospital days in a hospitalization is the day number of its end.
+*/
+define fluent function hospitalDayNumber(hospitalization Interval<DateTime>, dateTime DateTime):
+  (difference in days between start of hospitalization and dateTime) + 1
 
 /*
 @description: TESTING SUPPORT ONLY

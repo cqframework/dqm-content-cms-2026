@@ -1,0 +1,65 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "14a56702-d74e-4c88-8076-525be7f22eb2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "063a6c38-ed73-46ec-8bdf-de1202c88bdc-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "063a6c38-ed73-46ec-8bdf-de1202c88bdc"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#063a6c38-ed73-46ec-8bdf-de1202c88bdc-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "An observation encounter within an inpatient encounter: the hospitalization starts at the earliest start of its encounters, not at the start of the first one to end"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

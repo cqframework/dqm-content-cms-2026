@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "063a6c38-ed73-46ec-8bdf-de1202c88bdc",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "12-Observation-Within-Inpatient"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMElementsTests",
+      "given": [
+        "12-Observation-Within-Inpatient"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}

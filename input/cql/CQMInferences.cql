@@ -5,10 +5,10 @@
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMInferences.cql
 
-NOTE: This library is currently released in MADiE:
-https://madie.cms.gov/cql-libraries/6b2227d6c637ab95a77a741b/edit/details
+NOTE: This library is currently draft in MADiE:
+https://madie.cms.gov/cql-libraries/6b2ffad9c637ab95a77a7430/edit/details
 */
-library CQMInferences version '0.6.000'
+library CQMInferences version '0.7.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -17,7 +17,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
-include CQMElements version '0.6.000' called CQMElements
+include CQMElements version '0.7.000-draft' called CQMElements
 
 parameter "Measurement Period" Interval<DateTime>
   default Interval[@2026-01-01T00:00:00.000Z, @2027-01-01T00:00:00.000Z)

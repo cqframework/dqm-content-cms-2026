@@ -34,10 +34,10 @@ as a passing Boolean test, so it is not covered here.
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMConceptsTests.cql
 
-NOTE: This measure is released in MADiE:
-https://madie.cms.gov/measures/6b222aec5b2a42e93507a717/edit/details/
+NOTE: This measure is in draft in MADiE:
+https://madie.cms.gov/measures/6b2ffb115b2a42e93507c84e/edit/details/
 */
-library CQMConceptsTests version '0.2.000'
+library CQMConceptsTests version '0.3.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -45,7 +45,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include CQMConcepts version '0.6.000'
+include CQMConcepts version '0.7.000-draft'
 include FHIRBuilders version '0.2.000' called Build
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
@@ -241,6 +241,14 @@ define function "Has Unknown End From"(period Interval<DateTime>, start DateTime
   start of period = start
     and not period.highClosed
     and end of period is null
+
+// Closed null boundaries at both ends: an active period with no start, present from the beginning of
+// time and ongoing. This doesn't test `start of` or `end of`, which cql-execution (MADiE) evaluates to
+// null for an interval whose boundaries are both null (see TestPeriodActiveNullStartBoundaries).
+define function "Is Ongoing From Beginning"(period Interval<DateTime>):
+  period is not null
+    and period.lowClosed
+    and period.highClosed
 
 // An open null start boundary: the start is unknown, so start of returns null
 define function "Has Unknown Start To"(period Interval<DateTime>, end DateTime):
@@ -722,12 +730,20 @@ define TestPeriodStartAfterEnd:
 define TestPeriodStartOrderUncertain:
   "Has Unknown Start To"(CQMConcepts.Period(@2024-06-01T12:00:00.000Z, DateTime(2024, 6, 1), false), DateTime(2024, 6, 1))
 
-// A null start is unknown for an active period too: the start boundary is open and null, the end unbounded
+// An active period with no start is present from the beginning of time (as prevalenceInterval() was in
+// earlier versions), not unknown: both boundaries are closed and null
 define TestPeriodActiveNullStart:
-  not CQMConcepts.Period(null, null, true).lowClosed
-    and start of CQMConcepts.Period(null, null, true) is null
-    and CQMConcepts.Period(null, null, true).highClosed
+  "Is Ongoing From Beginning"(CQMConcepts.Period(null, null, true))
+
+// ... even with an end, which an active period ignores
+define TestPeriodActiveNullStartIgnoresEnd:
+  "Is Ongoing From Beginning"(CQMConcepts.Period(null, "Abatement Date", true))
+
+// The boundaries of an active period with no start are the minimum and maximum DateTime
+define TestPeriodActiveNullStartBoundaries:
+  start of CQMConcepts.Period(null, null, true) = minimum DateTime
     and end of CQMConcepts.Period(null, null, true) = maximum DateTime
+    and CQMConcepts.Period(null, null, true) contains "Onset Date"
 
 // ... and for an inactive period with no end: both boundaries are open and null
 define TestPeriodInactiveNullStartUnknownEnd:
@@ -988,6 +1004,196 @@ define TestDaysInPeriodNull:
   (null as Interval<DateTime>).daysInPeriod() is null
 
 /*
+ * startOfDay, endOfDay
+ * The date is the date of the value in its own timezone offset, and the result keeps the value's precision
+ * and offset. `=` is true only when both sides have the same precision (otherwise it is null), so these
+ * tests also check the precision. Equality normalizes offsets, so the offset is checked separately.
+ */
+
+define TestStartOfDay:
+  @2026-01-10T20:30:00.000-05:00.startOfDay() = @2026-01-10T00:00:00.000-05:00
+
+// 22:00 at -05:00 is 03:00 on the next date in UTC: the date is taken in the value's own offset
+define TestStartOfDayKeepsOffset:
+  @2026-01-10T22:00:00.000-05:00.startOfDay() = @2026-01-10T00:00:00.000-05:00
+    and timezoneoffset from @2026-01-10T22:00:00.000-05:00.startOfDay() = -5.0
+
+define TestStartOfDayMinutePrecision:
+  @2026-01-10T20:30-05:00.startOfDay() = @2026-01-10T00:00-05:00
+
+define TestStartOfDayHourPrecision:
+  @2026-01-10T20-05:00.startOfDay() = @2026-01-10T00-05:00
+
+define TestStartOfDayDayPrecision:
+  @2026-01-10T.startOfDay() = @2026-01-10T
+
+define TestStartOfDayMonthPrecision:
+  @2026-01T.startOfDay() = @2026-01T
+
+define TestStartOfDayNull:
+  (null as DateTime).startOfDay() is null
+
+define TestEndOfDay:
+  @2026-01-10T20:30:00.000-05:00.endOfDay() = @2026-01-10T23:59:59.999-05:00
+
+define TestEndOfDayKeepsOffset:
+  @2026-01-10T22:00:00.000-05:00.endOfDay() = @2026-01-10T23:59:59.999-05:00
+    and timezoneoffset from @2026-01-10T22:00:00.000-05:00.endOfDay() = -5.0
+
+define TestEndOfDayMinutePrecision:
+  @2026-01-10T20:30-05:00.endOfDay() = @2026-01-10T23:59-05:00
+
+define TestEndOfDayMonthPrecision:
+  @2026-01T.endOfDay() = @2026-01T
+
+define TestEndOfDayNull:
+  (null as DateTime).endOfDay() is null
+
+define TestStartAndEndOfDayCoverDate:
+  Interval[@2026-01-10T20:30:00.000-05:00.startOfDay(), @2026-01-10T20:30:00.000-05:00.endOfDay()]
+    contains @2026-01-10T00:00:00.000-05:00
+    and Interval[@2026-01-10T20:30:00.000-05:00.startOfDay(), @2026-01-10T20:30:00.000-05:00.endOfDay()]
+      contains @2026-01-10T23:59:59.999-05:00
+    and not (
+      Interval[@2026-01-10T20:30:00.000-05:00.startOfDay(), @2026-01-10T20:30:00.000-05:00.endOfDay()]
+        contains @2026-01-11T00:00:00.000-05:00
+    )
+
+/*
+ * hospitalDays, hospitalDay, hospitalDayNumber
+ * Hospital day 1 is the date the hospitalization starts; each later day starts at midnight, in the
+ * timezone offset of the start of the hospitalization. "Hospital Stay" starts on day 1 in the evening
+ * and ends on day 4 in the morning.
+ */
+
+define "Hospital Stay": Interval[@2026-01-10T20:30:00.000-05:00, @2026-01-13T08:00:00.000-05:00]
+
+// The first day starts at the start of the hospitalization, not at midnight
+define TestHospitalDayFirst:
+  "Hospital Stay".hospitalDay(1) = Interval[@2026-01-10T20:30:00.000-05:00, @2026-01-11T00:00:00.000-05:00)
+
+define TestHospitalDay:
+  "Hospital Stay".hospitalDay(2) = Interval[@2026-01-11T00:00:00.000-05:00, @2026-01-12T00:00:00.000-05:00)
+
+// The last day ends at the end of the hospitalization, inclusive
+define TestHospitalDayLast:
+  "Hospital Stay".hospitalDay(4) = Interval[@2026-01-13T00:00:00.000-05:00, @2026-01-13T08:00:00.000-05:00]
+
+define TestHospitalDayAfterEnd:
+  "Hospital Stay".hospitalDay(5) is null
+
+// Day 0 is the date before the hospitalization starts, so it doesn't overlap the hospitalization
+define TestHospitalDayZero:
+  "Hospital Stay".hospitalDay(0) is null
+
+// Day 0 is null even when the hospitalization starts at midnight, where day 0 ends
+define TestHospitalDayZeroStartAtMidnight:
+  Interval[@2026-01-10T00:00:00.000-05:00, @2026-01-13T08:00:00.000-05:00].hospitalDay(0) is null
+    and Interval[@2026-01-10T00:00:00.000-05:00, @2026-01-13T08:00:00.000-05:00].hospitalDay(1)
+      = Interval[@2026-01-10T00:00:00.000-05:00, @2026-01-11T00:00:00.000-05:00)
+
+define TestHospitalDayNegative:
+  "Hospital Stay".hospitalDay(-1) is null
+
+// Consecutive days meet without overlapping
+define TestHospitalDaysMeet:
+  "Hospital Stay".hospitalDay(1) meets before "Hospital Stay".hospitalDay(2)
+    and "Hospital Stay".hospitalDay(3) meets before "Hospital Stay".hospitalDay(4)
+
+// A hospitalization that ends at midnight has a last day of a single point
+define TestHospitalDayEndsAtMidnight:
+  Interval[@2026-01-10T20:30:00.000-05:00, @2026-01-12T00:00:00.000-05:00].hospitalDay(3)
+    = Interval[@2026-01-12T00:00:00.000-05:00, @2026-01-12T00:00:00.000-05:00]
+
+define TestHospitalDayOngoing:
+  Interval[@2026-01-10T20:30:00.000-05:00, null].hospitalDay(2)
+    = Interval[@2026-01-11T00:00:00.000-05:00, @2026-01-12T00:00:00.000-05:00)
+
+define TestHospitalDayMinutePrecision:
+  Interval[@2026-01-10T20:30-05:00, @2026-01-13T08:00-05:00].hospitalDay(2)
+    = Interval[@2026-01-11T00:00-05:00, @2026-01-12T00:00-05:00)
+
+// Across the start of daylight saving time, days stay in the offset of the start of the hospitalization
+define TestHospitalDayDaylightSavingStart:
+  Interval[@2026-03-07T20:00:00.000-05:00, @2026-03-10T08:00:00.000-04:00].hospitalDay(3)
+    = Interval[@2026-03-09T00:00:00.000-05:00, @2026-03-10T00:00:00.000-05:00)
+
+define TestHospitalDayNull:
+  (null as Interval<DateTime>).hospitalDay(1) is null
+
+define TestHospitalDays:
+  "Hospital Stay".hospitalDays(1, 2) = Interval[@2026-01-10T20:30:00.000-05:00, @2026-01-12T00:00:00.000-05:00)
+
+// A null ending day is through the end of the hospitalization
+define TestHospitalDaysThroughEnd:
+  "Hospital Stay".hospitalDays(2, null) = Interval[@2026-01-11T00:00:00.000-05:00, @2026-01-13T08:00:00.000-05:00]
+
+define TestHospitalDaysPastEnd:
+  "Hospital Stay".hospitalDays(2, 10) = Interval[@2026-01-11T00:00:00.000-05:00, @2026-01-13T08:00:00.000-05:00]
+
+define TestHospitalDaysAfterEnd:
+  "Hospital Stay".hospitalDays(5, 6) is null
+
+define TestHospitalDaysReversed:
+  "Hospital Stay".hospitalDays(3, 2) is null
+    and "Hospital Stay".hospitalDays(4, 1) is null
+
+// Days that end before the hospitalization starts don't overlap it
+define TestHospitalDaysBeforeStart:
+  "Hospital Stay".hospitalDays(-2, 0) is null
+
+// A range that starts before day 1 starts at the start of the hospitalization
+define TestHospitalDaysFromBeforeStart:
+  "Hospital Stay".hospitalDays(0, 1) = Interval[@2026-01-10T20:30:00.000-05:00, @2026-01-11T00:00:00.000-05:00)
+
+// A null starting day is from the start of the hospitalization
+define TestHospitalDaysFromStart:
+  "Hospital Stay".hospitalDays(null, 2) = Interval[@2026-01-10T20:30:00.000-05:00, @2026-01-12T00:00:00.000-05:00)
+
+define TestHospitalDaysWholeHospitalization:
+  "Hospital Stay".hospitalDays(null, null) = "Hospital Stay"
+
+define TestHospitalDaysOngoingThroughEnd:
+  start of Interval[@2026-01-10T20:30:00.000-05:00, null].hospitalDays(2, null) = @2026-01-11T00:00:00.000-05:00
+    and Interval[@2026-01-10T20:30:00.000-05:00, null].hospitalDays(2, null) contains @2100-01-01T00:00:00.000Z
+
+define TestHospitalDaysNull:
+  (null as Interval<DateTime>).hospitalDays(1, 2) is null
+
+// An unknown start (an open null boundary, as FHIRHelpers gives for a Period with no start) has no hospital days
+define TestHospitalDaysUnknownStart:
+  Interval(null as DateTime, @2026-01-13T08:00:00.000-05:00].hospitalDay(1) is null
+    and Interval(null as DateTime, @2026-01-13T08:00:00.000-05:00].hospitalDays(null, null) is null
+
+// A closed null start is the minimum DateTime, which hasKnownStart() also treats as no starting boundary
+define TestHospitalDaysClosedNullStart:
+  Interval[null as DateTime, @2026-01-13T08:00:00.000-05:00].hospitalDay(1) is null
+    and Interval[null as DateTime, @2026-01-13T08:00:00.000-05:00].hospitalDays(2, null) is null
+
+define TestHospitalDaysMinimumStart:
+  Interval[minimum DateTime, @2026-01-13T08:00:00.000-05:00].hospitalDay(1) is null
+
+define TestHospitalDayNumber:
+  "Hospital Stay".hospitalDayNumber(@2026-01-10T23:59:59.999-05:00) = 1
+    and "Hospital Stay".hospitalDayNumber(@2026-01-11T00:00:00.000-05:00) = 2
+
+// The number of hospital days is the day number of the end of the hospitalization
+define TestHospitalDayNumberEnd:
+  "Hospital Stay".hospitalDayNumber(end of "Hospital Stay") = 4
+
+define TestHospitalDayNumberBeforeStart:
+  "Hospital Stay".hospitalDayNumber(@2026-01-09T12:00:00.000-05:00) = 0
+
+// In the same offset as the start, the day numbered by hospitalDayNumber() contains the date time
+define TestHospitalDayNumberAgreesWithHospitalDay:
+  "Hospital Stay".hospitalDay("Hospital Stay".hospitalDayNumber(@2026-01-12T15:00:00.000-05:00))
+    contains @2026-01-12T15:00:00.000-05:00
+
+define TestHospitalDayNumberNull:
+  "Hospital Stay".hospitalDayNumber(null) is null
+    and (null as Interval<DateTime>).hospitalDayNumber(@2026-01-11T00:00:00.000-05:00) is null
+
+/*
  * prevalencePeriod(Condition)
  * These are case 03 tests, true for any other case. Data that doesn't conform to the profiles isn't
  * tested, since the retrieve is expected to return conforming data: an active condition with an
@@ -1096,6 +1302,17 @@ define TestConditionRelevantPeriodOnsetRangeNoLow:
   "Periods Case" implies
     "Find Condition"('cond-resolved-onset-range-high').relevantPeriod() = Interval["Asserted Date", "Abatement Date"]
 
+// An active condition with no onset is present from the beginning of time
+define TestConditionPrevalencePeriodActiveNoOnset:
+  "Periods Case" implies
+    "Is Ongoing From Beginning"("Find Condition"('cond-active-asserted').prevalencePeriod())
+      and "Is Ongoing From Beginning"("Find Condition"('cond-active-no-dates').prevalencePeriod())
+
+// ... and with no relevant date either
+define TestConditionRelevantPeriodActiveNoDates:
+  "Periods Case" implies
+    "Is Ongoing From Beginning"("Find Condition"('cond-active-no-dates').relevantPeriod())
+
 /*
  * prevalencePeriod(AllergyIntolerance)
  * Case 03 tests, like the Condition ones. AllergyIntolerance has no abatement element; FHIRCommon reads
@@ -1176,6 +1393,17 @@ define TestAllergyRelevantPeriodResolved:
 define TestAllergyRelevantPeriodResolvedUnknownAbatement:
   "Periods Case" implies
     "Has Unknown End From"("Find AllergyIntolerance"('ai-resolved-no-abatement').relevantPeriod(), "Onset Date")
+
+// An active allergy with no onset is present from the beginning of time
+define TestAllergyPrevalencePeriodActiveNoOnset:
+  "Periods Case" implies
+    "Is Ongoing From Beginning"("Find AllergyIntolerance"('ai-active-asserted').prevalencePeriod())
+      and "Is Ongoing From Beginning"("Find AllergyIntolerance"('ai-active-no-dates').prevalencePeriod())
+
+// ... and with no relevant date either
+define TestAllergyRelevantPeriodActiveNoDates:
+  "Periods Case" implies
+    "Is Ongoing From Beginning"("Find AllergyIntolerance"('ai-active-no-dates').relevantPeriod())
 
 /*
  * Terminology
@@ -1300,7 +1528,7 @@ define TestProfiledPractitionerNpi:
   AllTrue([USQualityCore.Practitioner] P return Count(P.npi()) <= Count(P.identifier))
 
 // Period() always returns an interval, even when every input is null: an interval with null boundaries
-// (e.g. Interval(null, null] for an active resource with no start date) is not null. Java engines before
+// (e.g. Interval[null, null] for an active resource with no start date) is not null. Java engines before
 // 5.9.0 evaluate an interval whose boundaries are both null to null instead, so these fail there for an
 // active resource with no start date (case 03's `cond-active-no-dates`, `cond-active-asserted`, ...)
 // (https://github.com/cqframework/clinical_quality_language/issues/1850). Engine 5.9.0 and cql-execution
@@ -1417,10 +1645,12 @@ define _Passed:
     and TestPeriodNullStart
     and TestPeriodStartAfterEnd
     and TestPeriodStartOrderUncertain
-    // Excluded: TestPeriodActiveNullStart passes in the Java engine (5.9.0), but not in cql-execution
-    // (MADiE): cql-execution 3.3.2 returns null for the end of an interval whose boundaries are both null,
-    // rather than the maximum DateTime for a closed null end.
-    // and TestPeriodActiveNullStart
+    and TestPeriodActiveNullStart
+    and TestPeriodActiveNullStartIgnoresEnd
+    // Excluded: TestPeriodActiveNullStartBoundaries passes in the Java engine (5.9.0), but not in
+    // cql-execution (MADiE): cql-execution 3.3.2 returns null for the end of an interval whose boundaries
+    // are both null, rather than the maximum DateTime for a closed null end.
+    // and TestPeriodActiveNullStartBoundaries
     and TestPeriodInactiveNullStartUnknownEnd
     and TestPeriodFHIR
     and TestPeriodFHIRSameStartAndEnd
@@ -1472,6 +1702,51 @@ define _Passed:
     and TestDaysInPeriodLessThanADay
     and TestDaysInPeriodOngoing
     and TestDaysInPeriodNull
+    and TestStartOfDay
+    and TestStartOfDayKeepsOffset
+    and TestStartOfDayMinutePrecision
+    and TestStartOfDayHourPrecision
+    and TestStartOfDayDayPrecision
+    and TestStartOfDayMonthPrecision
+    and TestStartOfDayNull
+    and TestEndOfDay
+    and TestEndOfDayKeepsOffset
+    and TestEndOfDayMinutePrecision
+    and TestEndOfDayMonthPrecision
+    and TestEndOfDayNull
+    and TestStartAndEndOfDayCoverDate
+    and TestHospitalDayFirst
+    and TestHospitalDay
+    and TestHospitalDayLast
+    and TestHospitalDayAfterEnd
+    and TestHospitalDayZero
+    and TestHospitalDayZeroStartAtMidnight
+    and TestHospitalDayNegative
+    and TestHospitalDaysMeet
+    and TestHospitalDayEndsAtMidnight
+    and TestHospitalDayOngoing
+    and TestHospitalDayMinutePrecision
+    and TestHospitalDayDaylightSavingStart
+    and TestHospitalDayNull
+    and TestHospitalDays
+    and TestHospitalDaysThroughEnd
+    and TestHospitalDaysPastEnd
+    and TestHospitalDaysAfterEnd
+    and TestHospitalDaysReversed
+    and TestHospitalDaysBeforeStart
+    and TestHospitalDaysFromBeforeStart
+    and TestHospitalDaysFromStart
+    and TestHospitalDaysWholeHospitalization
+    and TestHospitalDaysOngoingThroughEnd
+    and TestHospitalDaysNull
+    and TestHospitalDaysUnknownStart
+    and TestHospitalDaysClosedNullStart
+    and TestHospitalDaysMinimumStart
+    and TestHospitalDayNumber
+    and TestHospitalDayNumberEnd
+    and TestHospitalDayNumberBeforeStart
+    and TestHospitalDayNumberAgreesWithHospitalDay
+    and TestHospitalDayNumberNull
     and TestConditionPrevalencePeriodActive
     and TestConditionPrevalencePeriodRecurrence
     and TestConditionPrevalencePeriodRelapse
@@ -1496,6 +1771,8 @@ define _Passed:
     and TestConditionRelevantPeriodResolvedUnknownAbatement
     and TestConditionRelevantPeriodNoDates
     and TestConditionRelevantPeriodOnsetRangeNoLow
+    and TestConditionPrevalencePeriodActiveNoOnset
+    and TestConditionRelevantPeriodActiveNoDates
     and TestAllergyPrevalencePeriodActive
     and TestAllergyPrevalencePeriodActiveIgnoresAbatement
     and TestAllergyPrevalencePeriodResolved
@@ -1514,6 +1791,8 @@ define _Passed:
     and TestAllergyRelevantPeriodActiveFromRecorded
     and TestAllergyRelevantPeriodResolved
     and TestAllergyRelevantPeriodResolvedUnknownAbatement
+    and TestAllergyPrevalencePeriodActiveNoOnset
+    and TestAllergyRelevantPeriodActiveNoDates
     and TestOxygenSaturationCodes
     and TestEmergencyCodes
     and TestEmergencyDepartmentVisitValueSet

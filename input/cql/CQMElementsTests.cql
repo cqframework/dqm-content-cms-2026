@@ -26,10 +26,10 @@ codes that are members of them.
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElementsTests.cql
 
-NOTE: This measure is released in MADiE:
-https://madie.cms.gov/measures/6b222ae65b2a42e93507a712/edit/details/
+NOTE: This measure is draft in MADiE:
+https://madie.cms.gov/measures/6b2ffb435b2a42e93507c85c/edit/details/
 */
-library CQMElementsTests version '0.2.000'
+library CQMElementsTests version '0.3.000-draft'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -38,8 +38,8 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
-include CQMConcepts version '0.6.000'
-include CQMElements version '0.6.000'
+include CQMConcepts version '0.7.000-draft'
+include CQMElements version '0.7.000-draft'
 
 codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
 
@@ -140,6 +140,8 @@ define "Inpatient Hospitalization":
     when '05-Gap-Exactly-One-Hour' then "Find"("Hospitalizations", 'inp-05')
     when '06-Gap-One-Hour-One-Minute' then "Find"("Hospitalizations", 'inp-06')
     when '07-Inpatient-Two-ICU-Stays' then "Find"("Hospitalizations", 'inp-07')
+    when '12-Observation-Within-Inpatient' then "Find"("Hospitalizations", 'inp-12')
+    when '13-ED-Ongoing-Inpatient' then "Find"("Hospitalizations", 'inp-13')
     else null
   end
 
@@ -206,6 +208,10 @@ define TestHospitalizationEncounters:
     when '10-ED-Inpatient-Transfer' then "HasEncounterKeys"("Hospitalizations", { 'inp-b-10' })
     // An encounter within an hour after discharge joins the hospitalization, and ends it
     when '11-ED-After-Discharge' then "HasEncounterKeys"("Hospitalizations", { 'ed-11' })
+    // An encounter within another is part of its hospitalization, which ends with the encounter that ends last
+    when '12-Observation-Within-Inpatient' then "HasEncounterKeys"("Hospitalizations", { 'inp-12' })
+    // An ongoing encounter (no end) ends the hospitalization, though it started before the ED visit ended
+    when '13-ED-Ongoing-Inpatient' then "HasEncounterKeys"("Hospitalizations", { 'inp-13' })
     else true
   end
 
@@ -217,6 +223,10 @@ define TestHospitalizationEncountersContainedInOrder:
     // The function does not filter by status, so a cancelled encounter in the input is included
     when '04-Cancelled-ED-Inpatient' then "ContainedKeys"("Inpatient Hospitalization".contained) = { 'ed-04', 'inp-04' }
     when '05-Gap-Exactly-One-Hour' then "ContainedKeys"("Inpatient Hospitalization".contained) = { 'ed-05', 'inp-05' }
+    // Included encounters are in order of their end, so the nested observation comes first
+    when '12-Observation-Within-Inpatient' then "ContainedKeys"("Inpatient Hospitalization".contained) = { 'obs-12', 'inp-12' }
+    // An ongoing encounter is last
+    when '13-ED-Ongoing-Inpatient' then "ContainedKeys"("Inpatient Hospitalization".contained) = { 'ed-13', 'inp-13' }
     else true
   end
 
@@ -397,6 +407,14 @@ define TestNormalizeEncountersPeriodSpansEpisode:
     when '01-ED-Observation-Inpatient' then
       "Find Normalized"('inp-01').period.start.value = @2024-03-01T08:00:00.000Z
         and "Find Normalized"('inp-01').period.end.value = @2024-03-05T10:00:00.000Z
+    // Starts at the earliest start, not at the start of the first encounter to end
+    when '12-Observation-Within-Inpatient' then
+      "Find Normalized"('inp-12').period.start.value = @2024-12-15T08:00:00.000Z
+        and "Find Normalized"('inp-12').period.end.value = @2024-12-18T10:00:00.000Z
+    // An ongoing episode has no end
+    when '13-ED-Ongoing-Inpatient' then
+      "Find Normalized"('inp-13').period.start.value = @2024-12-20T10:00:00.000Z
+        and "Find Normalized"('inp-13').period.end is null
     else true
   end
 
@@ -418,6 +436,9 @@ define TestNormalizeEncountersFlattensLocations:
     when '03-Surgery-Inpatient' then
       (("Find Normalized"('inp-03').location) L return all "ResolveKey"(L.location))
         = { 'ward-03' }
+    when '13-ED-Ongoing-Inpatient' then
+      (("Find Normalized"('inp-13').location) L return all "ResolveKey"(L.location))
+        = { 'er-13', 'ward-13' }
     else true
   end
 
@@ -540,6 +561,14 @@ define TestHospitalization:
       "Inpatient Hospitalization".hospitalization() = Interval[@2024-08-01T06:00:00.000Z, @2024-08-03T10:00:00.000Z]
     when '05-Gap-Exactly-One-Hour' then
       "Inpatient Hospitalization".hospitalization() = Interval[@2024-10-01T08:00:00.000Z, @2024-10-02T10:00:00.000Z]
+    // Starts at the earliest start of the included encounters (the inpatient encounter), not at the start of the
+    // first included encounter, which is the nested observation encounter because they are in order of their end
+    when '12-Observation-Within-Inpatient' then
+      "Inpatient Hospitalization".hospitalization() = Interval[@2024-12-15T08:00:00.000Z, @2024-12-18T10:00:00.000Z]
+    // Ongoing: the hospitalization has no end
+    when '13-ED-Ongoing-Inpatient' then
+      start of "Inpatient Hospitalization".hospitalization() = @2024-12-20T10:00:00.000Z
+        and "Inpatient Hospitalization".hospitalization() contains @2100-01-01T00:00:00.000Z
     else true
   end
 
@@ -552,6 +581,9 @@ define TestHospitalizationLocations:
     when '03-Surgery-Inpatient' then
       (("Inpatient Hospitalization".hospitalizationLocations()) L return all "ResolveKey"(L.location))
         = { 'ward-03' }
+    when '13-ED-Ongoing-Inpatient' then
+      (("Inpatient Hospitalization".hospitalizationLocations()) L return all "ResolveKey"(L.location))
+        = { 'er-13', 'ward-13' }
     else true
   end
 
@@ -559,6 +591,7 @@ define TestHospitalizationLengthOfStay:
   case "Case"
     when '01-ED-Observation-Inpatient' then "Inpatient Hospitalization".hospitalizationLengthOfStay() = 4
     when '02-ED-Inpatient-Gap-Over-Hour' then "Inpatient Hospitalization".hospitalizationLengthOfStay() = 2
+    when '12-Observation-Within-Inpatient' then "Inpatient Hospitalization".hospitalizationLengthOfStay() = 3
     // Same-day ED visit
     when '06-Gap-One-Hour-One-Minute' then "Find"("Hospitalizations", 'ed-06').hospitalizationLengthOfStay() = 0
     else true
@@ -587,6 +620,7 @@ define TestHospitalArrivalTime:
     // Arrival is read from locations, and the surgery has none, so arrival is the start of the inpatient
     // location, later than the admission time
     when '03-Surgery-Inpatient' then "Inpatient Hospitalization".hospitalArrivalTime() = @2024-08-01T10:30:00.000Z
+    when '13-ED-Ongoing-Inpatient' then "Inpatient Hospitalization".hospitalArrivalTime() = @2024-12-20T10:00:00.000Z
     else true
   end
 
@@ -594,6 +628,9 @@ define TestHospitalDepartureTime:
   case "Case"
     when '01-ED-Observation-Inpatient' then "Inpatient Hospitalization".hospitalDepartureTime() = @2024-03-05T10:00:00.000Z
     when '02-ED-Inpatient-Gap-Over-Hour' then "Inpatient Hospitalization".hospitalDepartureTime() = @2024-06-03T09:00:00.000Z
+    // The ward location is ongoing (no end), so it is the last location even though the ED location ends
+    // later than the ward location starts, and the departure time is the end of an ongoing period
+    when '13-ED-Ongoing-Inpatient' then "Inpatient Hospitalization".hospitalDepartureTime() after @2100-01-01T00:00:00.000Z
     else true
   end
 

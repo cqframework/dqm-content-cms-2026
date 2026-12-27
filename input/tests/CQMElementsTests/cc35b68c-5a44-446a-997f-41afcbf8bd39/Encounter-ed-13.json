@@ -1,0 +1,51 @@
+{
+  "resourceType": "Encounter",
+  "id": "ed-13",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/encounter-identifiers",
+      "value": "ed-13"
+    }
+  ],
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "EMER",
+    "display": "emergency"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "4525004",
+          "display": "Emergency department patient visit (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/cc35b68c-5a44-446a-997f-41afcbf8bd39"
+  },
+  "period": {
+    "start": "2024-12-20T10:00:00.000Z",
+    "end": "2024-12-20T14:00:00.000Z"
+  },
+  "location": [
+    {
+      "location": {
+        "reference": "Location/er-13"
+      },
+      "status": "completed",
+      "period": {
+        "start": "2024-12-20T10:00:00.000Z",
+        "end": "2024-12-20T14:00:00.000Z"
+      }
+    }
+  ]
+}

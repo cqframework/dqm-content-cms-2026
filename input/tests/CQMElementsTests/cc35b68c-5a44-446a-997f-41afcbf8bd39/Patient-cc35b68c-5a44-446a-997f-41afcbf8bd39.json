@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "cc35b68c-5a44-446a-997f-41afcbf8bd39",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "13-ED-Ongoing-Inpatient"
+    }
+  ],
+  "name": [
+    {
+      "family": "CQMElementsTests",
+      "given": [
+        "13-ED-Ongoing-Inpatient"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1970-01-01"
+}
