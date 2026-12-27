@@ -37,7 +37,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMConce
 NOTE: This measure is in draft in MADiE:
 https://madie.cms.gov/measures/6b2ffb115b2a42e93507c84e/edit/details/
 */
-library CQMConceptsTests version '0.3.000-draft'
+library CQMConceptsTests version '0.3.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -45,7 +45,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include CQMConcepts version '0.7.000-draft'
+include CQMConcepts version '0.7.000'
 include FHIRBuilders version '0.2.000' called Build
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
