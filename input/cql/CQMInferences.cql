@@ -8,7 +8,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMInfer
 NOTE: This library is currently draft in MADiE:
 https://madie.cms.gov/cql-libraries/6b2ffad9c637ab95a77a7430/edit/details
 */
-library CQMInferences version '0.7.000-draft'
+library CQMInferences version '0.7.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
