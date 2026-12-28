@@ -29,7 +29,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMEleme
 NOTE: This measure is draft in MADiE:
 https://madie.cms.gov/measures/6b2ffb435b2a42e93507c85c/edit/details/
 */
-library CQMElementsTests version '0.3.000-draft'
+library CQMElementsTests version '0.3.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -39,7 +39,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
 include CQMConcepts version '0.7.000'
-include CQMElements version '0.7.000'
+include CQMElements version '0.8.000'
 
 codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
 

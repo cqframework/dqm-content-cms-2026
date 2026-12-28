@@ -8,7 +8,7 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMEleme
 NOTE: This library is currently in draft in MADiE:
 https://madie.cms.gov/cql-libraries/6b2ffa1fc637ab95a77a742f/edit/details
 */
-library CQMElements version '0.7.000'
+library CQMElements version '0.8.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -50,7 +50,13 @@ define function "Hospitalization Encounters"(encounters List<USQualityCore.Encou
     let 
       includedEncounters: (
         encounters N
-          where N.period during NormalizedPeriod
+          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so
+          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails
+          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local
+          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a
+          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period
+          // ends at.
+          where start of N.period during NormalizedPeriod
           sort by end of period
       ),
       hospitalizationEncounter: Last(includedEncounters)
@@ -170,7 +176,13 @@ define function "Normalize Encounters"(encounters List<USQualityCore.Encounter>)
     let 
       included: (
         encounters N
-          where N.period during NormalizedPeriod
+          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so
+          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails
+          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local
+          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a
+          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period
+          // ends at.
+          where start of N.period during NormalizedPeriod
           sort by end of period
       ),
       primaryEncounter: Last(included)
