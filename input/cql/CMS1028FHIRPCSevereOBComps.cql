@@ -16,7 +16,7 @@ include SupplementalDataElements version '6.2.000' called SDE // Round 2: was ve
 include PCMaternal version '5.34.000-proposed' called PCMaternal // Round 2: proposed version, was '5.33.000'
 include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
 include CQMElements version '0.9.000' called CQMElements // Round 2: was version '0.5.000' (#21)
-include CQMInferences version '0.7.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.8.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
 include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
 include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
 // Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)

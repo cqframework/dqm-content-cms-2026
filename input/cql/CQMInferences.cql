@@ -5,10 +5,10 @@
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMInferences.cql
 
-NOTE: This library is currently draft in MADiE:
-https://madie.cms.gov/cql-libraries/6b2ffad9c637ab95a77a7430/edit/details
+NOTE: This library is in MADiE:
+https://madie.cms.gov/cql-libraries/6b36a9542f13952d15990efe/edit/details
 */
-library CQMInferences version '0.7.000'
+library CQMInferences version '0.8.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'

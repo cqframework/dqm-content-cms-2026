@@ -22,10 +22,10 @@ are members of them.
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMInferencesTests.cql
 
-NOTE: This measure is currently draft in MADiE:
-https://madie.cms.gov/measures/6b2ffb825b2a42e93507c862/edit/details/
+NOTE: This measure is in MADiE:
+https://madie.cms.gov/measures/6b36a931d3ca5798eba67d7e/edit/details/
 */
-library CQMInferencesTests version '0.3.000'
+library CQMInferencesTests version '0.4.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -33,7 +33,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 
-include CQMInferences version '0.7.000'
+include CQMInferences version '0.8.000'
 
 context Patient
 
