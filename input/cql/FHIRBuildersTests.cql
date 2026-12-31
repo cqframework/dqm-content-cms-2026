@@ -37,7 +37,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 
-include FHIRBuilders version '0.2.000' called Build
+include FHIRBuilders version '0.3.000' called Build
 
 context Patient
 

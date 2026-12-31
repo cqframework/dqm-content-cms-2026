@@ -7,16 +7,15 @@ NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/FHIRBuilders.cql
 
 NOTE: This library is currently released in MADiE:
-https://madie.cms.gov/cql-libraries/6b2227e9c637ab95a77a741e/edit/details
+https://madie.cms.gov/cql-libraries/6b36a0302f13952d15990efc/edit/details
 */
-library FHIRBuilders version '0.2.000'
+library FHIRBuilders version '0.3.000'
 
 using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
-// NOTE: This is not technically required for this library, but MADiE requires a context of Patient
 context Patient
 
 // The primitive builders are named for the FHIR type they build (e.g. string()), and the complex type
@@ -25,6 +24,14 @@ context Patient
 // The fluent forms can't be named toString(), toBoolean(), ... because those are FHIRPath functions, and a
 // fluent call with one of those names resolves to the system conversion operator rather than to a library
 // function. The toFHIR prefix is used for every fluent form, including those without a conflict.
+//
+// Workaround for https://github.com/cqframework/clinical_quality_language/issues/2041: from translator
+// 5.8.0 until the fix for that issue is released, gathering data requirements overflows the stack when a
+// function here passes an expression on its operand to another function here whose operand has the same
+// name, as Coding(value) did with uri(value.system). The builders called from other builders therefore
+// name their operand after themselves (decimalValue, codeValue, stringValue, uriValue, dateTimeValue,
+// codingValue).
+// Operand names aren't part of a function's signature, so this changes nothing for callers.
 //
 // Every builder returns null for a null input. The String-valued builders also return null for an empty
 // string, since FHIR does not allow empty string values, and string() also returns null for a
@@ -66,9 +73,9 @@ define fluent function toFHIRCanonical(value String):
   else
     null
   
-define function code(value String):
-  if value is not null and value != '' then
-    FHIR.code { value: value }
+define function code(codeValue String):
+  if codeValue is not null and codeValue != '' then
+    FHIR.code { value: codeValue }
   else
     null
 
@@ -90,9 +97,9 @@ define fluent function toFHIRDate(value Date):
   else
     null
 
-define function dateTime(value DateTime):
-  if value is not null then
-    FHIR.dateTime { value: value }
+define function dateTime(dateTimeValue DateTime):
+  if dateTimeValue is not null then
+    FHIR.dateTime { value: dateTimeValue }
   else
     null
 
@@ -102,9 +109,9 @@ define fluent function toFHIRDateTime(value DateTime):
   else
     null
 
-define function decimal(value Decimal):
-  if value is not null then
-    FHIR.decimal { value: value }
+define function decimal(decimalValue Decimal):
+  if decimalValue is not null then
+    FHIR.decimal { value: decimalValue }
   else
     null
 
@@ -150,9 +157,9 @@ define fluent function toFHIRInteger(value Integer):
   else
     null
 
-define function string(value String):
-  if value is not null and not Matches(value, '^\\s*$') then
-    FHIR.string { value: value }
+define function string(stringValue String):
+  if stringValue is not null and not Matches(stringValue, '^\\s*$') then
+    FHIR.string { value: stringValue }
   else
     null
 
@@ -174,9 +181,9 @@ define fluent function toFHIRTime(value Time):
   else
     null
 
-define function uri(value String):
-  if value is not null and value != '' then
-    FHIR.uri { value: value }
+define function uri(uriValue String):
+  if uriValue is not null and uriValue != '' then
+    FHIR.uri { value: uriValue }
   else
     null
 
@@ -260,13 +267,13 @@ define function Quantity(value System.Quantity):
   else
     null
 
-define function Coding(value System.Code):
-  if value is not null then
+define function Coding(codingValue System.Code):
+  if codingValue is not null then
     FHIR.Coding {
-      system: uri(value.system),
-      version: string(value.version),
-      code: code(value.code),
-      display: string(value.display)
+      system: uri(codingValue.system),
+      version: string(codingValue.version),
+      code: code(codingValue.code),
+      display: string(codingValue.display)
     }
   else
     null
