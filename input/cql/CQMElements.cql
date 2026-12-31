@@ -5,10 +5,10 @@
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElements.cql
 
-NOTE: This library is currently in draft in MADiE:
-https://madie.cms.gov/cql-libraries/6b2ffa1fc637ab95a77a742f/edit/details
+NOTE: This library is in MADiE:
+https://madie.cms.gov/cql-libraries/6b36a53a2f13952d15990efd/edit/details
 */
-library CQMElements version '0.8.000'
+library CQMElements version '0.9.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -18,7 +18,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
 include CQMConcepts version '0.7.000'
-include FHIRBuilders version '0.2.000' called Build
+include FHIRBuilders version '0.3.000' called Build
 
 context Patient
 
@@ -48,7 +48,7 @@ encounters.
 define function "Hospitalization Encounters"(encounters List<USQualityCore.Encounter>):
   (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod
     let 
-      includedEncounters: (
+      included: (
         encounters N
           // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so
           // testing its start gives the same grouping as testing its period. Testing the period with `during` fails
@@ -59,13 +59,13 @@ define function "Hospitalization Encounters"(encounters List<USQualityCore.Encou
           where start of N.period during NormalizedPeriod
           sort by end of period
       ),
-      hospitalizationEncounter: Last(includedEncounters)
+      hospitalizationEncounter: Last(included)
     return USQualityCore.Encounter {
       id: hospitalizationEncounter.id,
       meta: hospitalizationEncounter.meta,
-      contained: includedEncounters,
+      contained: included,
       extension: 
-        includedEncounters IE
+        included IE
           return FHIR.Extension {
             url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),
             value: FHIR.Reference { reference: Build.string('#' + IE.id) }

@@ -11,7 +11,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
-include CQMElements version '0.8.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMElements version '0.9.000' called CQMElements // Round 2: was version '0.5.000' (#21)
 include CQMInferences version '0.7.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
 
 codesystem "LOINC": 'http://loinc.org' 

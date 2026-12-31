@@ -13,7 +13,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 
 include CQMConcepts version '0.7.000' called CQMConcepts
-include CQMElements version '0.8.000' called CQMElements
+include CQMElements version '0.9.000' called CQMElements
 include HOBOrganismTaxonomy version '0.4.000-draft'
 
 valueset "Bacterial Skin Commensals": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281' // version '20240918' is released
